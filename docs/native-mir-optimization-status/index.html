@@ -129,7 +129,7 @@ measurements provide intermediate feedback.</p>
 </tr>
 <tr>
 <td>Dynamic String splitting</td>
-<td>The runtime reuses fragment byte lengths as point counts when the source header proves every decoding unit has width one, including malformed bytes. Other sources use bounded decoding. The full-result path can derive the larger fragment’s point count when there is exactly one ASCII delimiter. If MIR proves that a fresh Array is observed only through its size and constant nonnegative reads, the runtime copies just the inclusive range between the smallest and largest index read. It still scans all fields and preserves the full Array length, bounds checks and ownership of visible strings.</td>
+<td>The runtime reuses fragment byte lengths as point counts when the source header proves every decoding unit has width one, including malformed bytes. Other sources use bounded decoding. The full-result path can derive the larger fragment’s point count when there is exactly one ASCII delimiter. If MIR proves that a fresh Array is observed only through its size and constant nonnegative reads, the runtime copies just the inclusive range between the smallest and largest index read. It scans all fields and preserves the full Array length and checked reads. If a field is immediately parsed as an Integer and the projected reads consume the current split in its defining block or its exclusive successor, the compiler can keep byte spans in a bounded stack workspace. The virtual Array carries the managed source, text reads publish live roots and materialize owned Strings, and numeric reads parse bounded bytes directly.</td>
 </tr>
 <tr>
 <td>String concatenation chains</td>
