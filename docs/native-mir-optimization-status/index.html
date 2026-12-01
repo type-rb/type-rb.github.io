@@ -136,6 +136,10 @@ measurements provide intermediate feedback.</p>
 <td>Same-block, single-use concatenations separated only by literal materialization have verified ordered fragment and intermediate-elision plans. Root liveness retains every original fragment through the final allocation. The adapter copies each byte once without changing observable String values or crossing calls, allocation, mutation, I/O, failure or CFG edges.</td>
 </tr>
 <tr>
+<td>Integer formatting in String concatenations</td>
+<td>MIR verifies that a decimal String has one immediate binary concat consumer with a nonempty literal. Ordinary concatenation copies the operands, and a fused Hash probe reads them before returning. Uncached decimal text can therefore share one stack slot within the function. Escaping values and fused concat chains keep their ordinary storage.</td>
+</tr>
+<tr>
 <td>Managed Arrays</td>
 <td>Supported scalar and managed element Arrays, including nominal records and their nesting, retain semantic element identity. Literals, live size, checked indexing, assignment, compound assignment and push use typed operations with allocation/mutation/failure effects. Admitted parameters, returns, rebinding and loop/branch values share managed liveness. Assignment captures its checked logical position before RHS evaluation, then reloads storage for the final store. A verified within-block plan reuses that position for the same Array until an effect can change collection state.</td>
 </tr>
