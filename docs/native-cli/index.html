@@ -181,9 +181,15 @@ the project's normal executable destination. Install Go on <code>PATH</code> for
 execution and executable builds.</p>
 <p>Go mode currently supports modules with ordinary functions, imported scalar
 functions, scalar control flow and output, and selected Integer, Boolean and
-String operations. Unsupported operations report a source diagnostic before
-the Go tool is launched. Project assets and external package integrations
-are outside this subset. Go project tests can run scalar assertions through the same backend.</p>
+String operations. Functions can pass and return nullable values and enum
+variants with supported payload types. For example, a parser can accept a
+<code>String?</code> and return <code>Result&lt;Integer, String&gt;</code>. Callers can use <code>try</code> to
+propagate an error or <code>case</code> to handle <code>Ok(value)</code> and <code>Err(error)</code>.
+Hashes keyed by String or Integer support literals, reads, writes,
+<code>key?</code>, <code>size</code> and <code>empty?</code> with supported value types.
+Unsupported operations report a source diagnostic before the Go tool is
+launched. Project assets and external package integrations
+are outside this subset.</p>
 <p>For a Go-mode application, add <code>--debug</code> to <code>build --compile</code> to retain
 authored statement locations in the executable. The binary can be opened with
 Delve after the temporary Go module is removed. Use <code>--outfile</code> to give each
@@ -233,7 +239,14 @@ C driver and the project's Native dependencies.</p>
 executable. File and directory selection, assertion locations and the JSON
 reporter use the same checked test declarations as Native mode. Integer,
 Boolean and String assertions support equality, inequality and scalar
-predicates. Broader assertion value types require additional Go output support.</p>
+predicates. Nullable scalars support equality by payload and assertions for
+absence. Boolean predicates distinguish a plain Boolean from a present
+<code>Boolean?</code> value. Use <code>expect_ok</code> and <code>expect_err</code> to extract
+supported Result payloads in tests. A wrong variant reports the authored
+assertion location and the actual payload. Structural assertions compare
+supported arrays, typed hashes, records, enums and concrete class values.
+Diagnostics preserve TypeRB field names and declaration order, sort hash
+keys and mark cycles. See the <a href="/docs/guides/testing/">testing guide</a> for examples.</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> test</span><span style="color:#A5D6FF"> src/first_test.trb</span><span style="color:#79C0FF"> --reporter</span><span style="color:#A5D6FF"> json</span></span>
 <span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> test</span><span style="color:#79C0FF"> --compile</span><span style="color:#79C0FF"> --debug</span><span style="color:#79C0FF"> --outfile</span><span style="color:#A5D6FF"> bin/debug-tests</span></span>
 <span class="line"></span></code></pre>
