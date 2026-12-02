@@ -164,6 +164,10 @@ measurements provide intermediate feedback.</p>
 <td>Typed operations cover construction, lookup, update, deletion, copies and collection projections, including empty-Hash inference and managed carriers. Source-bound plans remain for checking and the REPL; QBE consumes only value/block MIR.</td>
 </tr>
 <tr>
+<td>Hash key and value Arrays</td>
+<td>A verified immediate shallow duplicate takes ownership of a fresh keys or values Array when it is the sole use anywhere in the function. Both projected element types retain the original managed descriptor and root publication.</td>
+</tr>
+<tr>
 <td>Range and iteration</td>
 <td>Construction, captured bounds/receiver, live Array length, lexical transfers and Array/Range carriers use the general value/block route. Source-bound shapes are shared by checking and the REPL.</td>
 </tr>
