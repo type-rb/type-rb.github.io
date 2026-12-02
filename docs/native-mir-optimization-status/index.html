@@ -144,6 +144,10 @@ measurements provide intermediate feedback.</p>
 <td>Supported scalar and managed element Arrays, including nominal records and their nesting, retain semantic element identity. Literals, live size, checked indexing, assignment, compound assignment and push use typed operations with allocation/mutation/failure effects. Admitted parameters, returns, rebinding and loop/branch values share managed liveness. Assignment captures its checked logical position before RHS evaluation, then reloads storage for the final store. A verified within-block plan reuses that position for the same Array until an effect can change collection state.</td>
 </tr>
 <tr>
+<td>Natural String Array sorting</td>
+<td>A verified mutation mode sorts bounded, mixed-order private copies with stable byte passes. Inputs that reach this operation fall back to the existing merge when its size or width checks fail or a deadline is active. See <a href="https://github.com/type-rb/type-rb/blob/main/docs/decisions/0072-array-sorting-mir.md">stable natural Array sorting</a>.</td>
+</tr>
+<tr>
 <td>Single-use String Array joins</td>
 <td>Independently verified same-block plans elide a bounded intermediate container, preserve canonical operations and directly root its String fragments. The adapter reuses one prologue pointer table and the shared byte-joining runtime. Unsupported uses and effects retain ordinary materialization.</td>
 </tr>
