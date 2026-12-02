@@ -168,7 +168,7 @@ already exists. Errors can leave already-created ancestors in place. These
 static operations use ambient paths. Opened/anchored directory capabilities and
 cooperative locking remain separate coverage work.</p>
 <p>The backend uses the platform C runtime for descriptor and directory operations;
-it adds no separate filesystem library. See the <a href="https://type-rb.github.io/type-rb-native/dependencies/">dependency register</a>.</p>
+it adds no separate filesystem library. See the <a href="https://type-rb.github.io/dependencies/">dependency register</a>.</p>
 <h2 id="validation-boundary">Validation boundary</h2>
 <p><code>tools/native-filesystem-abi-test.py</code> checks constants, layouts and the actual
 header-selected <code>fstat</code>, <code>stat</code>, <code>lstat</code> and <code>readdir</code> symbols on the four
