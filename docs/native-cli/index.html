@@ -88,7 +88,7 @@ interactive REPL shows the same version at startup.</p>
 <p><code>trbn</code> is TypeRB Native's command-line executable. Its default mode is
 <code>trb</code>, including a standalone file, a configuration without <code>mode</code>, and the
 REPL. An explicit configuration mode is authoritative. Go mode supports
-scalar project builds and execution. Ruby and TypeScript execution report an
+scalar project builds, execution and tests. Ruby and TypeScript execution report an
 unsupported-mode error. Checking, portable package installation and Web contract
 generation accept every declared mode.</p>
 <p>Compiled Web projects can call <code>Web.serve</code> using the pinned
@@ -183,7 +183,7 @@ execution and executable builds.</p>
 functions, scalar control flow and output, and selected Integer, Boolean and
 String operations. Unsupported operations report a source diagnostic before
 the Go tool is launched. Project assets and external package integrations
-are outside this subset. Source-mode test runners are still in development.</p>
+are outside this subset. Go project tests can run scalar assertions through the same backend.</p>
 <p>For a Go-mode application, add <code>--debug</code> to <code>build --compile</code> to retain
 authored statement locations in the executable. The binary can be opened with
 Delve after the temporary Go module is removed. Use <code>--outfile</code> to give each
@@ -192,9 +192,9 @@ TypeRB line. Delve can inspect immutable parameters by name and, in
 straight-line functions, immutable locals after their declaration. These
 names must be ASCII Go identifiers available in the generated function.
 For a Go application the official VS Code extension offers Run on the
-top-level <code>main()</code> declaration and Debug on a standalone entry. Source
-debugging of mutable bindings, locals across control-flow blocks, and
-compiled tests is still in development.</p>
+top-level <code>main()</code> declaration and Debug on a standalone entry. Go test
+executables also retain authored breakpoints. Mutable bindings and
+locals across control-flow blocks still have limited debugger visibility.</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> build</span><span style="color:#79C0FF"> --config</span><span style="color:#A5D6FF"> trbconfig.jsonc</span><span style="color:#79C0FF"> --compile</span><span style="color:#79C0FF"> --debug</span><span style="color:#79C0FF"> --outfile</span><span style="color:#A5D6FF"> bin/debug</span></span>
 <span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> build</span><span style="color:#79C0FF"> --mode</span><span style="color:#A5D6FF"> go</span><span style="color:#79C0FF"> --compile</span><span style="color:#79C0FF"> --debug</span><span style="color:#79C0FF"> --outfile</span><span style="color:#A5D6FF"> bin/file-debug</span><span style="color:#A5D6FF"> example.trb</span></span>
 <span class="line"></span></code></pre>
@@ -226,18 +226,27 @@ Assertion failures retain their call location; supported runtime failures use
 the test declaration's location. Later cases continue after a caught failure,
 and the process exits with status 1 if any case failed. Fatal runtime failures
 remain terminal. Tests share one compiled process and its module state.</p>
-<p><code>test --compile</code> writes a standalone test executable to
-<code>bin/&lt;project-name&gt;.test</code> by default. <code>--outfile</code> chooses another location,
-relative to the current directory. Compile mode cannot be combined with path
-selection or the JSON reporter. Compilation checks the complete selected source
-before replacing an existing output; temporary build files are removed after
-execution or a failed build. Test compilation uses the same QBE, C driver and
-package dependency installations as application compilation.</p>
+<p>In Native mode, <code>test --compile</code> writes <code>bin/&lt;project-name&gt;.test</code> by default.
+A relative <code>--outfile</code> uses the current directory. Compilation uses QBE, the
+C driver and the project's Native dependencies.</p>
+<p>In Go mode, <code>test</code> invokes the Go toolchain on <code>PATH</code> and runs the resulting
+executable. File and directory selection, assertion locations and the JSON
+reporter use the same checked test declarations as Native mode. Integer,
+Boolean and String assertions support equality, inequality and scalar
+predicates. Broader assertion value types require additional Go output support.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> test</span><span style="color:#A5D6FF"> src/first_test.trb</span><span style="color:#79C0FF"> --reporter</span><span style="color:#A5D6FF"> json</span></span>
+<span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> test</span><span style="color:#79C0FF"> --compile</span><span style="color:#79C0FF"> --debug</span><span style="color:#79C0FF"> --outfile</span><span style="color:#A5D6FF"> bin/debug-tests</span></span>
+<span class="line"></span></code></pre>
+<p>The default Go test executable is <code>bin/&lt;project-name&gt;-test</code>. A relative
+<code>--outfile</code> uses the project root. The VS Code test debugger can select a
+file and exact case names when it launches the compiled binary. The two
+compile modes check their sources before replacing an existing executable
+and remove temporary build files after success or failure.</p>
 <p>Name selection with <code>-t</code> or <code>--test-name-pattern</code> is an
 <a href="https://github.com/type-rb/type-rb-native/issues/643">approved v0.5 deferral</a>.
 Both flags report an error directing the caller to file or directory selection.
-<code>test --debug</code> and test execution in source-backend modes remain unavailable.
-<code>expect</code> provides deep equality, inequality and scalar predicates, and
+Ruby and TypeScript project test execution still require their source backends.
+In Native mode, <code>expect</code> provides deep equality, inequality and scalar predicates, and
 <code>expect_ok</code>/<code>expect_err</code> return typed Result payloads. Failure messages use TypeRB
 names and declaration-order fields, including nested collections, enums and
 classes. Hashes have deterministic key order. Rendering does not call authored
