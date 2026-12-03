@@ -87,9 +87,8 @@ repository also provide the <code>trbn</code> launcher.</p>
 interactive REPL shows the same version at startup.</p>
 <p><code>trbn</code> is TypeRB Native's command-line executable. Its default mode is
 <code>trb</code>, including a standalone file, a configuration without <code>mode</code>, and the
-REPL. An explicit configuration mode is authoritative. Go mode supports
-scalar project builds, execution and tests. Ruby and TypeScript execution report an
-unsupported-mode error. Checking, portable package installation and Web contract
+REPL. An explicit configuration mode is authoritative. Go, Ruby and TypeScript modes support project builds, execution and tests
+for the source subsets described below. Checking, portable package installation and Web contract
 generation accept every declared mode.</p>
 <p>Compiled Web projects can call <code>Web.serve</code> using the pinned
 <a href="/docs/native-network/">HTTP network libraries</a>. Install those libraries once and
@@ -190,6 +189,20 @@ Hashes keyed by String or Integer support literals, reads, writes,
 Unsupported operations report a source diagnostic before the Go tool is
 launched. Project assets and external package integrations
 are outside this subset.</p>
+<p>In mode <code>ruby</code> or <code>typescript</code>, build a project with a top-level <code>main()</code> to
+generate a bundled source entry at <code>&lt;outDir&gt;/trb/entry/application/main.rb</code>
+or <code>main.ts</code>. The entry includes checked functions from imported modules.
+It supports Integer arithmetic, Boolean control flow, String output, and
+selected array and record operations. Project assets, individual library
+exports and package runtime integration remain open.</p>
+<p>Run the project with <code>trb run</code>. Ruby uses <code>ruby</code> on <code>PATH</code>. TypeScript
+uses the configured <code>typescript.runtime</code>, which defaults to Node. Bun
+projects use <code>bun run</code>. Browser projects produce a TypeScript entry for
+an application or bundler and report an error for process execution.
+A standalone entry can import local files and select its runtime explicitly.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> run</span><span style="color:#79C0FF"> --mode</span><span style="color:#A5D6FF"> ruby</span><span style="color:#A5D6FF"> report.trb</span></span>
+<span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> run</span><span style="color:#79C0FF"> --mode</span><span style="color:#A5D6FF"> typescript</span><span style="color:#79C0FF"> --runtime</span><span style="color:#A5D6FF"> bun</span><span style="color:#A5D6FF"> report.trb</span></span>
+<span class="line"></span></code></pre>
 <p>For a Go-mode application, add <code>--debug</code> to <code>build --compile</code> to retain
 authored statement locations in the executable. The binary can be opened with
 Delve after the temporary Go module is removed. Use <code>--outfile</code> to give each
@@ -258,7 +271,10 @@ and remove temporary build files after success or failure.</p>
 <p>Name selection with <code>-t</code> or <code>--test-name-pattern</code> is an
 <a href="https://github.com/type-rb/type-rb-native/issues/643">approved v0.5 deferral</a>.
 Both flags report an error directing the caller to file or directory selection.
-Ruby and TypeScript project test execution still require their source backends.
+Ruby, Node and Bun projects use the same test selection and reporters.
+The runner supports Integer, Boolean and String assertions and preserves
+the authored locations of failing assertions. Browser projects reject test
+execution. Source-mode test executable builds require Go.
 In Native mode, <code>expect</code> provides deep equality, inequality and scalar predicates, and
 <code>expect_ok</code>/<code>expect_err</code> return typed Result payloads. Failure messages use TypeRB
 names and declaration-order fields, including nested collections, enums and
