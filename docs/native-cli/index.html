@@ -186,6 +186,15 @@ variants with supported payload types. For example, a parser can accept a
 propagate an error or <code>case</code> to handle <code>Ok(value)</code> and <code>Err(error)</code>.
 Hashes keyed by String or Integer support literals, reads, writes,
 <code>key?</code>, <code>size</code> and <code>empty?</code> with supported value types.
+Go applications and tests can use module constants and mutable file-level
+bindings with supported Go output types. Imports determine initializer order.
+For example, a catalog can initialize a pricing record once and use a
+mutable counter to number invoices. All calls within the running program
+share that counter. A fresh process starts with the declared value.
+An interface-typed binding can hold different implementations. For
+example, a queue can call the configured adapter, replace it, and send
+the next job to the new adapter. Named arguments keep their labels when
+an implementation declares them in a different order.
 Unsupported operations report a source diagnostic before the Go tool is
 launched. Project assets and external package integrations
 are outside this subset.</p>
@@ -217,8 +226,9 @@ encodes that name as <code>$trb$question$617661696c61626c653f</code> and uses
 unsupported public declarations with their source locations. Project assets,
 public nominal types, generated package manifests and package runtime
 integration remain open. The Web/ORM/Jobs report API runs as a Native
-executable. Its source-mode builds with the Native CLI currently stop at
-the <code>JOBS_ADAPTER</code> declaration in <code>src/config/jobs.trb</code>. See the
+executable. With the Native CLI, Go output reaches the transaction
+callback in <code>src/services/create_report.trb</code>. Ruby and TypeScript output
+stop at the <code>JOBS_ADAPTER</code> declaration in <code>src/config/jobs.trb</code>. See the
 <a href="/docs/tutorials/web-orm-jobs/">report API tutorial</a> for the runnable paths.</p>
 <p>Run the project with <code>trb run</code>. Ruby uses <code>ruby</code> on <code>PATH</code>. TypeScript
 uses the configured <code>typescript.runtime</code>, which defaults to Node. Bun
