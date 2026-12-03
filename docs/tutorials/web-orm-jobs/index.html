@@ -81,13 +81,14 @@
 			</aside>
 			<main class="docs-main">
 				<article class="markdown-body"><h1 id="build-a-report-api-with-web-orm-and-jobs">Build a report API with Web, ORM, and Jobs</h1>
-<p>This tutorial builds one portable backend slice: an HTTP endpoint stores a
+<p>An HTTP endpoint stores a
 report with <code>trb/orm</code>, enqueues durable work with <code>trb/jobs</code>, and a worker
-updates the same report. The TypeRB source is shared by the Go, Ruby, and
-TypeScript backends.</p>
+updates the same report. The example runs as a Native executable with
+<code>trb</code>. The Go companion, <code>trbg</code>, can also generate this application for
+Go, Ruby and TypeScript/Bun.</p>
 <p>The complete, executable project lives in
-<a href="https://github.com/type-rb/type-rb/tree/main/examples/tutorials/web-orm-jobs"><code>examples/tutorials/web-orm-jobs</code></a>.
-Repository tests run the request and worker flow in all three modes.</p>
+<a href="https://github.com/type-rb/type-rb-go/tree/main/examples/tutorials/web-orm-jobs"><code>examples/tutorials/web-orm-jobs</code></a>.
+The companion tests exercise the request and worker flow in each source mode.</p>
 <p>The application has this flow:</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span>POST /reports</span></span>
 <span class="line"><span>  -> Context#bind</span></span>
@@ -96,7 +97,7 @@ Repository tests run the request and worker flow in all three modes.</p>
 <span class="line"><span>  -> GenerateReportJob is enqueued</span></span>
 <span class="line"><span>  -> 202 Accepted</span></span>
 <span class="line"><span></span></span>
-<span class="line"><span>trb jobs start --once</span></span>
+<span class="line"><span>a worker starts with --once</span></span>
 <span class="line"><span>  -> GenerateReportJob#perform</span></span>
 <span class="line"><span>  -> report status becomes ready</span></span>
 <span class="line"><span></span></span>
@@ -104,8 +105,9 @@ Repository tests run the request and worker flow in all three modes.</p>
 <span class="line"><span>  -> returns the current report</span></span>
 <span class="line"><span></span></span></code></pre>
 <h2 id="prerequisites">Prerequisites</h2>
-<p>Install <code>trb</code>, the toolchain for the selected backend, and the <code>sqlite3</code>
-command-line program. The checked-in project defaults to Go mode.</p>
+<p>Install the <code>sqlite3</code> command-line program. For a Native executable, use
+<code>trb</code> and a system C toolchain. For source output, use <code>trbg</code> and the
+toolchain for the selected backend. The example defaults to Go mode.</p>
 <p>Copy the example or work in its directory:</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#79C0FF">cd</span><span style="color:#A5D6FF"> examples/tutorials/web-orm-jobs</span></span>
 <span class="line"><span style="color:#FFA657">mkdir</span><span style="color:#79C0FF"> -p</span><span style="color:#A5D6FF"> tmp</span></span>
@@ -151,10 +153,10 @@ command-line program. The checked-in project defaults to Go mode.</p>
 <span class="line"><span style="color:#FF7B72">  status</span><span style="color:#FF7B72"> TEXT</span><span style="color:#FF7B72"> NOT NULL</span></span>
 <span class="line"><span style="color:#E6EDF3">);</span></span>
 <span class="line"></span></code></pre>
-<p>The example also commits the generated <code>db/schema.lock.json</code>. Check that the
-lock still describes the SQL schema, then initialize a local database:</p>
-<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> db</span><span style="color:#A5D6FF"> check</span></span>
-<span class="line"><span style="color:#FFA657">sqlite3</span><span style="color:#A5D6FF"> tmp/application.sqlite3</span><span style="color:#FF7B72"> &#x3C;</span><span style="color:#A5D6FF"> db/schema.sql</span></span>
+<p>The example includes <code>db/schema.lock.json</code>. In the original Go
+configuration, <code>trbg db check</code> verifies it against the SQL schema.
+Initialize the application database and set the paths for both processes.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">sqlite3</span><span style="color:#A5D6FF"> tmp/application.sqlite3</span><span style="color:#FF7B72"> &#x3C;</span><span style="color:#A5D6FF"> db/schema.sql</span></span>
 <span class="line"><span style="color:#FF7B72">export</span><span style="color:#E6EDF3"> DATABASE_URL</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">$PWD</span><span style="color:#A5D6FF">/tmp/application.sqlite3"</span></span>
 <span class="line"><span style="color:#FF7B72">export</span><span style="color:#E6EDF3"> JOBS_DATABASE_URL</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">$PWD</span><span style="color:#A5D6FF">/tmp/jobs.sqlite3"</span></span>
 <span class="line"></span></code></pre>
@@ -372,10 +374,17 @@ segments take precedence when the router builds the file-routing table.</p>
 <span class="line"><span style="color:#FFA657">	Web</span><span style="color:#E6EDF3">.</span><span style="color:#D2A8FF">serve</span><span style="color:#E6EDF3">(</span><span style="color:#FFA657">Web</span><span style="color:#E6EDF3">::</span><span style="color:#79C0FF">ServerConfig</span><span style="color:#E6EDF3">.</span><span style="color:#D2A8FF">new</span><span style="color:#E6EDF3">(host: </span><span style="color:#A5D6FF">"127.0.0.1"</span><span style="color:#E6EDF3">, port: </span><span style="color:#79C0FF">3000</span><span style="color:#E6EDF3">))</span></span>
 <span class="line"><span style="color:#FF7B72">end</span></span>
 <span class="line"></span></code></pre>
-<p>Check the complete project, then start it:</p>
+<p>For a Native executable, set <code>&quot;mode&quot;: &quot;trb&quot;</code> in <code>trbconfig.jsonc</code> and
+remove the <code>&quot;go&quot;</code> object. Keep the database and jobs configuration above.
+Build and start the server with both database environment variables set.</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> check</span></span>
-<span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> lint</span></span>
-<span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> run</span></span>
+<span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> build</span><span style="color:#79C0FF"> --compile</span><span style="color:#79C0FF"> --outfile</span><span style="color:#A5D6FF"> tmp/report-api</span></span>
+<span class="line"><span style="color:#FFA657">./tmp/report-api</span></span>
+<span class="line"></span></code></pre>
+<p>The Go source version uses the example's original configuration.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">trbg</span><span style="color:#A5D6FF"> check</span></span>
+<span class="line"><span style="color:#FFA657">trbg</span><span style="color:#A5D6FF"> lint</span></span>
+<span class="line"><span style="color:#FFA657">trbg</span><span style="color:#A5D6FF"> run</span></span>
 <span class="line"></span></code></pre>
 <p>From another terminal with the same environment variables, create a report:</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#79C0FF"> -i</span><span style="color:#FF7B72"> \</span></span>
@@ -388,7 +397,8 @@ Job ID, and <code>&quot;status&quot;:&quot;pending&quot;</code>. Before the work
 pending report:</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> http://127.0.0.1:3000/reports/1</span></span>
 <span class="line"></span></code></pre>
-<p>Process one report Job, then repeat the GET request:</p>
+<p>For Native, process one report job with the following commands. For a
+source-mode project, run the same worker command with <code>trbg</code>.</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> jobs</span><span style="color:#A5D6FF"> start</span><span style="color:#79C0FF"> --once</span><span style="color:#79C0FF"> --queue</span><span style="color:#A5D6FF"> reports</span></span>
 <span class="line"><span style="color:#FFA657">curl</span><span style="color:#A5D6FF"> http://127.0.0.1:3000/reports/1</span></span>
 <span class="line"></span></code></pre>
@@ -438,15 +448,15 @@ pending report:</p>
 <span class="line"><span style="color:#FF7B72">	end</span></span>
 <span class="line"><span style="color:#FF7B72">end</span></span>
 <span class="line"></span></code></pre>
-<p>Run it against fresh local databases:</p>
-<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> test</span></span>
-<span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> jobs</span><span style="color:#A5D6FF"> start</span><span style="color:#79C0FF"> --once</span><span style="color:#79C0FF"> --queue</span><span style="color:#A5D6FF"> reports</span></span>
+<p>Run the source-mode request tests against fresh local databases.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">trbg</span><span style="color:#A5D6FF"> test</span></span>
+<span class="line"><span style="color:#FFA657">trbg</span><span style="color:#A5D6FF"> jobs</span><span style="color:#A5D6FF"> start</span><span style="color:#79C0FF"> --once</span><span style="color:#79C0FF"> --queue</span><span style="color:#A5D6FF"> reports</span></span>
 <span class="line"></span></code></pre>
-<p>The repository's integration test goes further: for each of Go, Ruby, and
-TypeScript/Bun, it creates fresh databases, runs this request test, checks the
+<p>The companion integration test covers Go, Ruby, and
+TypeScript/Bun. It creates fresh databases, runs this request test, checks the
 pending row and queued Job, runs one worker, and checks the ready row and empty
 queue.</p>
-<h2 id="switch-backends">Switch backends</h2>
+<h2 id="switch-source-backends">Switch source backends</h2>
 <p>All files under <code>src/</code> and <code>db/</code> stay unchanged. Select one target in
 <code>trbconfig.jsonc</code>, replace the target-specific section, then synchronize its
 native manifest. For Ruby, use a <code>ruby</code> section and the <code>require_relative</code>
@@ -463,7 +473,7 @@ loader. For TypeScript server execution, select Bun:</p>
 <span class="line"><span style="color:#E6EDF3">  }</span></span>
 <span class="line"><span style="color:#E6EDF3">}</span></span>
 <span class="line"></span></code></pre>
-<p>Run <code>trb sync</code> and <code>trb install</code>, then repeat the same database, test, server,
+<p>Run <code>trbg sync</code> and <code>trbg install</code>, then repeat the same database, test, server,
 and worker commands. See
 <a href="/docs/configuration/">Project configuration</a> for the complete Go, Ruby, and
 TypeScript target settings.</p>

@@ -194,8 +194,32 @@ generate a bundled source entry at <code>&lt;outDir&gt;/trb/entry/application/ma
 or <code>main.ts</code>. The entry includes checked functions from imported modules.
 It supports Integer arithmetic, Boolean control flow, String output, and
 arrays, String- or Integer-keyed hashes, records, plain classes, nullable
-values and enum payloads. Project assets, individual library
-exports and package runtime integration remain open.</p>
+values and enum payloads.</p>
+<p>A Ruby or TypeScript project can also contain only library functions. For
+example, <code>src/prices/unit.trb</code> with <code>def quote(count: Integer): Integer</code>
+produces <code>&lt;outDir&gt;/prices/unit.rb</code> or <code>.ts</code>. Ruby callers can use
+<code>require_relative &quot;dist/prices/unit&quot;</code> and call <code>quote(40)</code>. TypeScript
+callers can use <code>import { quote } from &quot;./dist/prices/unit.ts&quot;</code>.
+Each generated module includes the private helpers and imported functions
+its exports call. A host can load the authored main module and call
+<code>__trb_start()</code> explicitly. Running the bundled application entry starts
+the program immediately.</p>
+<p><code>trb build src/prices</code> writes the selected modules. To stream a single
+library module without writing the output tree, use
+<code>trb build --stdout src/prices/unit.trb</code>. A library with one source file
+also supports <code>trb build --stdout</code>. An application with a <code>main()</code> needs
+the generated entry and uses a tree build.</p>
+<p>The host-facing functions accept fixed positional parameters and use
+<code>Integer</code>, <code>String</code>, <code>Boolean</code>, arrays of those values, or a <code>Void</code>
+return. Ruby retains callable suffixes such as <code>available?</code>. TypeScript
+encodes that name as <code>$trb$question$617661696c61626c653f</code> and uses
+<code>$trb$bang$</code> for the corresponding bang suffix. Library-only builds report
+unsupported public declarations with their source locations. Project assets,
+public nominal types, generated package manifests and package runtime
+integration remain open. The Web/ORM/Jobs report API runs as a Native
+executable. Its source-mode builds with the Native CLI currently stop at
+the <code>JOBS_ADAPTER</code> declaration in <code>src/config/jobs.trb</code>. See the
+<a href="/docs/tutorials/web-orm-jobs/">report API tutorial</a> for the runnable paths.</p>
 <p>Run the project with <code>trb run</code>. Ruby uses <code>ruby</code> on <code>PATH</code>. TypeScript
 uses the configured <code>typescript.runtime</code>, which defaults to Node. Bun
 projects use <code>bun run</code>. Browser projects produce a TypeScript entry for
