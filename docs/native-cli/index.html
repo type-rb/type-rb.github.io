@@ -200,6 +200,13 @@ are supported by Go output. A transaction callback can take a record and
 return a <code>Result</code> with either a receipt or an error. A returned callback
 keeps its captured values after its creator returns. Callbacks created
 in the same scope share writes to a captured mutable binding.
+Go output supports String case conversion, whitespace trimming, prefix,
+suffix and substring tests, and <code>index</code> and <code>rindex</code>. Indexed searches
+report Unicode code-point positions. Literal predicates compare bytes.
+For example, a header parser can split fields, trim whitespace, normalize
+names with <code>downcase</code> and join selected fields. It can also use <code>chars</code>,
+<code>codepoints</code>, <code>reverse</code> and literal <code>replace_all</code>. An empty split separator
+or replacement pattern fails after its arguments have been evaluated.
 Unsupported operations report a source diagnostic before the Go tool is
 launched. Project assets and external package integrations
 are outside this subset.</p>
@@ -231,8 +238,9 @@ encodes that name as <code>$trb$question$617661696c61626c653f</code> and uses
 unsupported public declarations with their source locations. Project assets,
 public nominal types, generated package manifests and package runtime
 integration remain open. The Web/ORM/Jobs report API runs as a Native
-executable. With the Native CLI, Go output reaches cookie name
-normalization (<code>String#downcase</code>) in <code>trb/web</code>. Ruby and TypeScript output
+executable. With the Native CLI, Go output processes the cookie validation code in
+<code>trb/web</code> and stops at the <code>Any</code> parameter of <code>trb/orm.enum_column</code>.
+Ruby and TypeScript output
 stop at the <code>JOBS_ADAPTER</code> declaration in <code>src/config/jobs.trb</code>. See the
 <a href="/docs/tutorials/web-orm-jobs/">report API tutorial</a> for the runnable paths.</p>
 <p>Run the project with <code>trb run</code>. Ruby uses <code>ruby</code> on <code>PATH</code>. TypeScript
