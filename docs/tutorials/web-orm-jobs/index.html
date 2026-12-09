@@ -456,6 +456,17 @@ source-mode project, run the same worker command with <code>trbg</code>.</p>
 TypeScript/Bun. It creates fresh databases, runs this request test, checks the
 pending row and queued Job, runs one worker, and checks the ready row and empty
 queue.</p>
+<h3 id="submit-from-native-generated-go">Submit from Native-generated Go</h3>
+<p>The Native compiler can run the example's request tests directly with its
+original Go-mode configuration and <code>src/main.trb</code>. Start with fresh
+databases and run <code>trb test src/report_api_test.trb</code>. The test runner
+dispatches requests in-process. POST persists the pending report and
+queues <code>GenerateReportJob</code>. GET returns the stored record.</p>
+<p>Point a Native-mode worker project containing the same job at the same
+<code>DATABASE_URL</code> and <code>JOBS_DATABASE_URL</code>. Run
+<code>trb jobs start --once --queue reports</code> in that project. The worker
+changes the status to <code>ready</code> and removes the completed job. The
+listening server and worker command in this configuration run in Native mode.</p>
 <h2 id="switch-source-backends">Switch source backends</h2>
 <p>All files under <code>src/</code> and <code>db/</code> stay unchanged. Select one target in
 <code>trbconfig.jsonc</code>, replace the target-specific section, then synchronize its
