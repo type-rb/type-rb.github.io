@@ -266,7 +266,11 @@ generate a bundled source entry at <code>&lt;outDir&gt;/trb/entry/application/ma
 or <code>main.ts</code>. The entry includes checked functions from imported modules.
 It supports Integer arithmetic, Boolean control flow, String output, and
 arrays, String- or Integer-keyed hashes, records, plain classes, nullable
-values and enum payloads.</p>
+values and enum payloads. Ruby and TypeScript output support Unicode whitespace
+trimming, literal replacement, prefix/suffix/substring tests, and code-point
+offsets from <code>String#index</code> and <code>rindex</code>. Integer ranges support iteration and
+inclusive or exclusive Unicode code-point slices. Both outputs also support strict
+decimal <code>to_i</code> and <code>try_to_i</code> within the portable Integer range.</p>
 <p>A Ruby or TypeScript project can also contain only library functions. For
 example, <code>src/prices/unit.trb</code> with <code>def quote(count: Integer): Integer</code>
 produces <code>&lt;outDir&gt;/prices/unit.rb</code> or <code>.ts</code>. Ruby callers can use
@@ -283,7 +287,10 @@ also supports <code>trb build --stdout</code>. An application with a <code>main(
 the generated entry and uses a tree build.</p>
 <p>The host-facing functions accept fixed positional parameters and use
 <code>Integer</code>, <code>String</code>, <code>Boolean</code>, arrays of those values, or a <code>Void</code>
-return. Ruby retains callable suffixes such as <code>available?</code>. TypeScript
+return. A nullable parameter or result around a supported scalar or array
+uses Ruby <code>nil</code> or TypeScript <code>null</code> for absence. Present values, including
+<code>false</code>, zero and an empty string, pass through as ordinary host values.
+Ruby retains callable suffixes such as <code>available?</code>. TypeScript
 encodes that name as <code>$trb$question$617661696c61626c653f</code> and uses
 <code>$trb$bang$</code> for the corresponding bang suffix. Library-only builds report
 unsupported public declarations with their source locations. Project assets,
