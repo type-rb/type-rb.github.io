@@ -621,6 +621,12 @@ execution of browser APIs in Native programs.</p>
 dependency-management options remain unimplemented and fail explicitly. Configuration JSON Unicode
 escapes retain their current limitations; package manifests and locks decode
 JSON Unicode escapes separately.</p>
+<p>Import <code>trb/std/unicode</code> to use <code>Unicode</code>. An alias such as
+<code>import trb/std/unicode as Runes</code> provides the same class methods.
+Native executables and Go output use Unicode 17.0.0 for letter, decimal digit,
+case, whitespace and identifier predicates. <code>valid_scalar</code> rejects surrogates
+and values outside the Unicode range. <code>from_codepoint</code> returns a one-scalar
+String for valid input and raises a runtime error on invalid input.</p>
 <p><code>trb/std/path</code> provides <code>Path</code> and validated <code>RelativePath</code> values. Validation,
 composition, parent lookup and private construction follow the portable source.
 <code>Path#join</code> preserves its parent text and appends the validated descendant using
