@@ -450,6 +450,25 @@ error rolls back before the caller's <code>catch</code> runs.</p>
 <span class="line"><span style="color:#FF7B72">    end</span></span>
 <span class="line"><span style="color:#FF7B72">end</span></span>
 <span class="line"></span></code></pre>
+<p>For a one-to-many relation, place the two model declarations in the same
+directory. The locked table for the related model must have a foreign key to
+the owner's key. For example, with <code>posts.user_id</code> referencing <code>users.id</code>:</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> { </span><span style="color:#FFA657">Model</span><span style="color:#E6EDF3">, has_many } </span><span style="color:#FF7B72">from</span><span style="color:#A5D6FF"> trb/orm</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">class</span><span style="color:#FFA657"> User</span><span style="color:#FF7B72"> &#x3C;</span><span style="color:#FFA657"> Model</span></span>
+<span class="line"><span style="color:#D2A8FF">    has_many</span><span style="color:#E6EDF3">(</span><span style="color:#FFA657">Post</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#D2A8FF">    has_many</span><span style="color:#E6EDF3">(</span><span style="color:#FFA657">Post</span><span style="color:#E6EDF3">, name: </span><span style="color:#79C0FF">:published_posts</span><span style="color:#E6EDF3">) </span><span style="color:#FF7B72">do</span><span style="color:#FF7B72"> |</span><span style="color:#E6EDF3">posts</span><span style="color:#FF7B72">|</span></span>
+<span class="line"><span style="color:#E6EDF3">        posts.</span><span style="color:#D2A8FF">where</span><span style="color:#E6EDF3">(published: </span><span style="color:#79C0FF">true</span><span style="color:#E6EDF3">).</span><span style="color:#D2A8FF">order</span><span style="color:#E6EDF3">(id: </span><span style="color:#79C0FF">:desc</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">    end</span></span>
+<span class="line"><span style="color:#FF7B72">end</span></span>
+<span class="line"></span></code></pre>
+<p><code>try user.posts</code> and <code>try user.published_posts</code> return arrays of the related
+model. A successful read is cached on that owner, including an empty result.
+<code>user.published_posts_query()</code> builds a fresh query with the same owner and
+scope. It uses the owner's transaction when the row came from a transaction.
+The supported scope is a chain of named literal equality filters and column
+orders. Use <code>name</code>, <code>foreign_key</code> and <code>references</code> for explicit names. Further
+association kinds, preloading and dependent writes remain open.</p>
 <p>Build a read query from the model or its transaction scope. Equality filters
 accept scalar values (including <code>nil</code> for nullable columns), integer ranges
 and single-column subqueries.
