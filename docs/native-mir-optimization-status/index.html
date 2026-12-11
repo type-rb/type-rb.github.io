@@ -141,7 +141,7 @@ measurements provide intermediate feedback.</p>
 </tr>
 <tr>
 <td>Managed Arrays</td>
-<td>Supported scalar and managed element Arrays, including nominal records and their nesting, retain semantic element identity. Literals, live size, checked indexing, assignment, compound assignment and push use typed operations with allocation/mutation/failure effects. Admitted parameters, returns, rebinding and loop/branch values share managed liveness. Assignment captures its checked logical position before RHS evaluation, then reloads storage for the final store. A verified within-block plan reuses that position for the same Array until an effect can change collection state.</td>
+<td>Supported scalar and managed element Arrays, including nominal records and their nesting, retain semantic element identity. Literals, live size, checked indexing, assignment, compound assignment and push use typed operations with allocation/mutation/failure effects. Admitted parameters, returns, rebinding and loop/branch values share managed liveness. Assignment captures its checked logical position before RHS evaluation, then reloads storage for the final store. A verified within-block plan reuses that position for the same Array until an effect can change collection state. A zero-based loop that copies an Integer or Float prefix between proven in-bounds Arrays can emit four ordered load/store pairs per iteration. The original scalar loop handles the tail and the checked fallback.</td>
 </tr>
 <tr>
 <td>Natural String Array sorting</td>
