@@ -563,8 +563,24 @@ every declared mode. It writes reference-compatible <code>trb.lock</code> metada
 uses a content-addressed <code>.trb/packages</code> cache. Git must be installed and on
 <code>PATH</code>; TypeRB passes argument vectors to it without a shell. Git handles normal
 SSH/HTTPS credentials. Password-bearing URLs, URL queries/fragments and
-unsupported version ranges are rejected before acquisition. Host-language
-dependencies and executable package providers remain separate capabilities.</p>
+unsupported version ranges are rejected before acquisition.</p>
+<p>For managed TypeScript projects, <code>trb install</code> merges the
+<code>nativeDependencies.typescript</code> requirements of direct and transitive TypeRB
+packages with the project's npm dependencies. Matching versions can be shared.
+A conflicting requirement reports the package name and both versions. Existing
+development dependencies stay in <code>devDependencies</code>, as do new <code>@types/</code>
+requirements. Other target groups are skipped. For example, a package with
+<code>&quot;nativeDependencies&quot;: {&quot;typescript&quot;: {&quot;uuid&quot;: &quot;11.1.0&quot;}}</code> adds <code>uuid</code> to the
+application's generated <code>package.json</code>.</p>
+<p>If a lock produced by an older Native compiler contains a path or manifest
+value with <code>&lt;</code>, <code>&gt;</code> or <code>&amp;</code>, run <code>trb install</code> once before using <code>--frozen</code>.
+This refreshes its checksum with the encoding used by the Go implementation.</p>
+<p>Install invokes the configured npm or Bun package manager at the project root.
+Its registry and offline settings apply to that invocation. Managed TypeScript
+builds also write the manifest beside the generated source in <code>outDir</code>.
+With <code>&quot;packageManagement&quot;: &quot;external&quot;</code>, the host project manages its own npm
+manifest and installation. TypeScript declaration indexing and executable
+package adapters remain separate capabilities.</p>
 <p>Git requirements accept exact semantic-version tags, <code>latest</code> (the greatest
 semantic-version tag), or a commit revision. Exact refs retain short versions
 and build metadata, such as <code>v1.2</code> and <code>v1.2.3+build.9</code>; version precedence is
