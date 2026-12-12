@@ -269,8 +269,8 @@ own <code>go.mod</code> can add the pinned requirements with
 <code>go get modernc.org/sqlite@v1.53.0 modernc.org/libc@v1.73.4</code>.</p>
 <p>Generated Go can use <code>Database.transaction</code>, nested savepoints and
 <code>Model.using(tx)</code>. A callback failure rolls back its changes. A Go process
-can also enqueue a SQLite job with <code>perform_later</code>. Use a Native worker
-configured for the same queue database to process it.</p>
+can also enqueue a SQLite job with <code>perform_later</code>. Process it with <code>trbn jobs start</code>
+in the same Go project or with a Native worker on the same queue.</p>
 <p>Unsupported operations report a source diagnostic before the Go tool is launched.</p>
 <p>In mode <code>ruby</code> or <code>typescript</code>, build a project with a top-level <code>main()</code> to
 generate a bundled source entry at <code>&lt;outDir&gt;/trb/entry/application/main.rb</code>
@@ -315,7 +315,7 @@ handles HEAD, unsupported methods and handler failures.
 The tutorial's Go tests dispatch requests in-process. POST creates a pending
 report in a transaction, queues its job and returns 202. GET reads the
 persisted report and returns 200, 404 for a missing row, or 400 for an
-invalid ID. One Native worker changes the report to <code>ready</code> and removes
+invalid ID. A Go or Native worker changes the report to <code>ready</code> and removes
 the job from the queue. The same routes can receive real HTTP requests
 through <code>Web.serve</code> in a compiled Go application.
 Ruby and TypeScript output
@@ -526,7 +526,7 @@ connection selected by <code>using(tx)</code>.</p>
 inner failure lets the outer transaction continue with its earlier changes.
 Unscoped model calls use their own connection.</p>
 <h3 id="sqlite-jobs">SQLite Jobs</h3>
-<p>Use <code>trbn jobs start</code> from a Native project with <code>jobs.configuration</code> and a
+<p>Use <code>trbn jobs start</code> from a Native or Go project with <code>jobs.configuration</code> and a
 SQLite <code>JOBS_ADAPTER</code>. <code>--config PATH</code> selects the project explicitly,
 <code>--queue NAME</code> limits acquisition to one queue, and <code>--once</code> processes up to
 one eligible job. The initial worker dispatches Integer, String, Float and
@@ -562,7 +562,13 @@ The first interrupt or termination request stops acquisition and gives the
 handler 30 seconds to finish. A repeated request or grace expiry terminates
 and reaps the active handler, preserving its lease for recovery. The CLI waits
 for the worker to exit before removing its temporary build directory.</p>
-<p>SQLite Jobs links the pinned static bundle beside QBE in <code>sqlite/</code> or from
+<p>In Go mode, the CLI uses the configured module and Go toolchain to compile
+a temporary worker entry. The application entry and its published files are
+left alone. A separate handler process verifies the running job ID and its
+owner before loading the payload from SQLite. The CLI never passes payloads
+on the command line. The SQLite driver uses the same module versions and
+checksums as generated Go applications.</p>
+<p>In Native mode, SQLite Jobs links the pinned static bundle beside QBE in <code>sqlite/</code> or from
 <code>TRBN_SQLITE_LIB_DIR</code>. A development checkout can build the bundle with
 <code>python3 tools/build-sqlite-dependencies.py --output bin/sqlite</code>.</p>
 <p>Configurations follow the reference schema and validation, including <code>lint</code>,
