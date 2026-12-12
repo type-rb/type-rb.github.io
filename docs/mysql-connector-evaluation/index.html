@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light">
+		<meta name="theme-color" content="#ffffff">
+		<meta name="description" content="MySQL connector evaluation — TypeRB documentation">
+		<link rel="icon" href="data:,">
+		<link rel="stylesheet" href="/assets/site.css">
+		<script defer src="/assets/docs.js"></script>
+		
+		<link rel="canonical" href="https://type-rb.github.io/docs/mysql-connector-evaluation/">
+		<title>MySQL connector evaluation — TypeRB</title>
+	</head>
+	<body class="docs-page">
+		<header class="site-header">
+			<a class="site-brand" href="/" aria-label="TypeRB home">
+				<span class="brand-mark" aria-hidden="true">trb</span>
+				<span class="brand-name">TypeRB</span>
+				<span class="alpha-pill">alpha</span>
+			</a>
+			<nav class="site-nav" aria-label="Primary navigation">
+				<a class="active" href="/docs/">Docs</a>
+				<a href="/tour/">Tour (paused)</a>
+				<a href="/play/">Playground (paused)</a>
+				<a href="https://github.com/type-rb/type-rb">GitHub</a>
+			</nav>
+		</header>
+		<div class="docs-layout">
+			<aside class="docs-sidebar">
+				<nav class="docs-navigation" aria-label="Documentation navigation">
+					
+					<section>
+						<h2>Get started</h2>
+						<a href="/docs/">Documentation</a><a href="/docs/getting-started/">Getting started</a><a href="/docs/learning/">Learning path</a><a href="/docs/language/">Language guide</a>
+					</section>
+					
+					<section>
+						<h2>Build applications</h2>
+						<a href="/docs/tutorials/web-orm-jobs/">Web &#43; ORM &#43; Jobs tutorial</a><a href="/docs/containers/">Containers</a><a href="/docs/guides/packages/">Packages</a><a href="/docs/guides/native-package-adapters/">Native adapters</a><a href="/docs/guides/cli-applications/">CLI applications</a><a href="/docs/guides/web/">Web</a><a href="/docs/guides/http/">HTTP values</a><a href="/docs/guides/authentication/">Authentication</a><a href="/docs/guides/browser-http/">Browser HTTP</a><a href="/docs/guides/database/">Database workflow</a><a href="/docs/guides/orm/">ORM</a><a href="/docs/guides/jobs/">Jobs</a><a href="/docs/guides/react/">React and JSX</a><a href="/docs/guides/testing/">Testing</a>
+					</section>
+					
+					<section>
+						<h2>Tooling</h2>
+						<a href="/docs/native-cli/">Native command line</a><a href="/docs/cli/">Go command line</a><a href="/docs/configuration/">Configuration</a><a href="/docs/editor-support/">Editor support</a><a href="/docs/guides/linting/">Linting</a><a href="/docs/lint-rules/">Lint rules</a><a href="/docs/guides/compiler-tooling/">Compiler tooling</a><a href="/docs/ai-assisted-development/">AI-assisted development</a>
+					</section>
+					
+					<section>
+						<h2>Reference</h2>
+						<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">1.0 capabilities</a><a href="/docs/status/">Current status</a><a href="/docs/roadmap/">Roadmap</a>
+					</section>
+					
+				</nav>
+				<details class="docs-menu">
+					<summary>Documentation menu</summary>
+					<nav aria-label="Documentation navigation">
+						
+						<section>
+							<h2>Get started</h2>
+							<a href="/docs/">Documentation</a><a href="/docs/getting-started/">Getting started</a><a href="/docs/learning/">Learning path</a><a href="/docs/language/">Language guide</a>
+						</section>
+						
+						<section>
+							<h2>Build applications</h2>
+							<a href="/docs/tutorials/web-orm-jobs/">Web &#43; ORM &#43; Jobs tutorial</a><a href="/docs/containers/">Containers</a><a href="/docs/guides/packages/">Packages</a><a href="/docs/guides/native-package-adapters/">Native adapters</a><a href="/docs/guides/cli-applications/">CLI applications</a><a href="/docs/guides/web/">Web</a><a href="/docs/guides/http/">HTTP values</a><a href="/docs/guides/authentication/">Authentication</a><a href="/docs/guides/browser-http/">Browser HTTP</a><a href="/docs/guides/database/">Database workflow</a><a href="/docs/guides/orm/">ORM</a><a href="/docs/guides/jobs/">Jobs</a><a href="/docs/guides/react/">React and JSX</a><a href="/docs/guides/testing/">Testing</a>
+						</section>
+						
+						<section>
+							<h2>Tooling</h2>
+							<a href="/docs/native-cli/">Native command line</a><a href="/docs/cli/">Go command line</a><a href="/docs/configuration/">Configuration</a><a href="/docs/editor-support/">Editor support</a><a href="/docs/guides/linting/">Linting</a><a href="/docs/lint-rules/">Lint rules</a><a href="/docs/guides/compiler-tooling/">Compiler tooling</a><a href="/docs/ai-assisted-development/">AI-assisted development</a>
+						</section>
+						
+						<section>
+							<h2>Reference</h2>
+							<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">1.0 capabilities</a><a href="/docs/status/">Current status</a><a href="/docs/roadmap/">Roadmap</a>
+						</section>
+						
+					</nav>
+				</details>
+			</aside>
+			<main class="docs-main">
+				<article class="markdown-body"><h1 id="mysql-connector-evaluation">MySQL connector evaluation</h1>
+<p><a href="https://github.com/type-rb/type-rb-native/issues/1401">Task 1401</a> evaluates a
+candidate for <a href="https://github.com/type-rb/type-rb/blob/main/docs/decisions/0086-production-web-application-path.md">M6</a>. The
+compiler, runtime and application archives do not use this client. The C probe
+exercises only the public connector interface. It has no TypeRB entry points.</p>
+<h2 id="run-the-15-groups">Run the 15 groups</h2>
+<p>Run on Darwin arm64, Linux arm64 or Linux amd64 with Docker, Python 3.12 or
+later, a C compiler, Perl, Make, CMake and the OpenSSL CLI. Linux needs
+<code>patchelf</code>. macOS needs the command line developer tools and an OpenSSL CLI
+with <code>req -addext</code>. The fixture publishes a random loopback port and uses a
+temporary data directory in memory. Run from the repository root with
+<code>TARGET</code> set to <code>darwin-arm64</code>, <code>linux-arm64</code> or <code>linux-amd64</code>.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#E6EDF3">(</span></span>
+<span class="line"><span style="color:#79C0FF">  set</span><span style="color:#79C0FF"> -eu</span></span>
+<span class="line"><span style="color:#E6EDF3">  stage</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">$(</span><span style="color:#FFA657">mktemp</span><span style="color:#79C0FF"> -d</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#79C0FF">  trap</span><span style="color:#A5D6FF"> 'rm -rf "$stage"'</span><span style="color:#A5D6FF"> EXIT</span></span>
+<span class="line"><span style="color:#FFA657">  python3</span><span style="color:#79C0FF"> -B</span><span style="color:#A5D6FF"> tools/mysql-connector-spike.py</span><span style="color:#79C0FF"> --prepare</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">    --target</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$TARGET</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF"> --connector-build</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$stage</span><span style="color:#A5D6FF">/build"</span><span style="color:#79C0FF"> --tls-prefix</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$stage</span><span style="color:#A5D6FF">/tls"</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">    --server-image</span><span style="color:#A5D6FF"> mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">    --report</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$stage</span><span style="color:#A5D6FF">/report.json"</span></span>
+<span class="line"><span style="color:#FFA657">  cat</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$stage</span><span style="color:#A5D6FF">/report.json"</span></span>
+<span class="line"><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span></code></pre>
+<p>The <a href="../tools/mysql/build.py">builder</a> checks both source archives against
+SHA-256 pins. It builds Connector/C 3.4.12 as a shared library with the
+<code>caching_sha2_password</code> plugin compiled into it. The separate shared TLS
+profile uses the existing OpenSSL 3.5.9 source pin. A fixed installation
+prefix and staged install keep temporary paths out of the relocated libraries.
+The probe initializes OpenSSL with <code>OPENSSL_INIT_NO_LOAD_CONFIG</code> and selects
+an explicit test CA. The static Native CLI profile stays separate.</p>
+<table>
+<thead>
+<tr>
+<th>Groups</th>
+<th>Observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–3</td>
+<td>The original library establishes two encrypted connections. A separate replacement build marks full and cached authentication branches after a password change. Only the branch names are recorded.</td>
+</tr>
+<tr>
+<td>4–5</td>
+<td>Both an untrusted root and a mismatched host must produce a TLS error.</td>
+</tr>
+<tr>
+<td>6–7</td>
+<td>Bind 65,535 parameters as nulls, empty strings and distinct integers. Verify integer order, multiple rows and a subsequent command.</td>
+</tr>
+<tr>
+<td>8–10</td>
+<td>Interrupt an outstanding insert at 250 ms for the two autocommit controls and 100 ms in a transaction. Both prepared calls use the same connector execution primitive. The query control also checks the absence of result metadata. Return within 500 ms, reject reuse and check effects in a fresh session.</td>
+</tr>
+<tr>
+<td>11–13</td>
+<td>Close a statement with unread rows and check the copied value. Check statement invalidation after connection close. Disconnect a live session and require ping and query failure without reconnecting.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Run three cohorts with 32 simultaneous transactions each. Verify distinct sessions, independent reads and rollback, with zero test sessions before and after each cohort.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Move the bundle, verify the loaded images, replace the shared client for the branch observation, restore the original files and ping again. Record binary and license file digests and sizes.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cancellation-and-ownership">Cancellation and ownership</h2>
+<p>The <a href="https://github.com/mariadb-corporation/mariadb-connector-c/blob/660ebb9518d6aad20d2aa09386909880a3d6ae06/man/mariadb_cancel.3">manual</a>
+describes zero as success. The pinned <a href="https://github.com/mariadb-corporation/mariadb-connector-c/blob/660ebb9518d6aad20d2aa09386909880a3d6ae06/plugins/pvio/pvio_socket.c#L972-L985">socket implementation</a>
+returns -1 after shutdown. A check that required zero failed on Darwin arm64.
+The report preserves the return code separately. The probe requires the
+outstanding operation to terminate with a lost connection, a failed ping,
+and no committed transaction row. The two autocommit controls can each
+leave one row after cancellation. Do not retry a write on this signal.</p>
+<p>For a future adapter, keep cancellation state with the operation, discard
+the interrupted connection and keep rows alive independently of a closed
+statement. This probe does not establish the adapter's lifetime semantics.
+The <a href="https://github.com/type-rb/type-rb-native/issues/1401">Go driver controls</a>
+retain two stock concurrency failures with a 32-session limit. Their
+supplemental cleanup experiment remains separate from group 14.</p>
+<h2 id="remaining-work">Remaining work</h2>
+<p>A passing report covers the isolated candidate on its named host. Adopting a
+provider still requires a decision on the cancellation contract, shared TLS
+integration across consumers, normalized connection options, deployment and
+redistribution review, and the full MySQL ORM suite. No production database,
+credential, test key or distributable archive is required or retained.</p>
+</article>
+				<footer class="docs-footer">
+					<span>TypeRB 0.5.0-alpha.4</span>
+					<a href="https://github.com/type-rb/type-rb/blob/main/docs/mysql-connector-evaluation.md">Edit this page on GitHub</a>
+				</footer>
+			</main>
+		</div>
+	</body>
+</html>
