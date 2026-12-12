@@ -93,8 +93,19 @@ generation accept every declared mode.</p>
 <p>Compiled Web projects can call <code>Web.serve</code> using the pinned
 <a href="/docs/native-network/">HTTP network libraries</a>. Install those libraries once and
 keep them in <code>network/</code> beside QBE, or set <code>TRBN_NETWORK_LIB_DIR</code> when building.
-The compiled server contains the HTTP libraries and needs no runtime override.
-The <a href="/docs/native-compression/">gzip middleware</a> additionally uses the pinned static
+The compiled server contains the HTTP libraries and needs no runtime override.</p>
+<p>Go projects using <code>Web.serve</code> use Go's <code>net/http</code> for connections and HTTP
+framing. The server loop processes one application request at a time while
+other connections can transfer data. It shares file routes and middleware with
+Native executables. No Native network libraries are needed for this output.
+Use <code>Process.argv()</code> to read the program arguments without the executable name.</p>
+<p>The official <code>trb/web/middleware/logger</code> runs in Native executables and generated
+Go applications. Register <code>Logger.middleware()</code> or call <code>Logger.call(context, next_handler)</code> from file-route middleware. Each completed request writes one
+JSON line with its method, path, status, level, UTC timestamp and elapsed
+milliseconds. Failures write status 500 before propagating. Pass
+<code>LoggerOptions.new(stderr: true, exclude_paths: [&quot;/health&quot;])</code> to select
+standard error and skip that exact path. The default stream is standard output.</p>
+<p>The <a href="/docs/native-compression/">gzip middleware</a> additionally uses the pinned static
 libdeflate installation in <code>compression/</code> beside QBE, or the build-time
 <code>TRBN_COMPRESSION_LIB_DIR</code> override. The compiler itself needs no gzip library.
 The <a href="/docs/native-crypto/">digest/HMAC provider</a> uses static OpenSSL <code>libcrypto</code>.
@@ -305,8 +316,8 @@ The tutorial's Go tests dispatch requests in-process. POST creates a pending
 report in a transaction, queues its job and returns 202. GET reads the
 persisted report and returns 200, 404 for a missing row, or 400 for an
 invalid ID. One Native worker changes the report to <code>ready</code> and removes
-the job from the queue. Building the listening application still reaches
-the network host's <code>start</code> call in <code>trb/internal/web_server</code>.
+the job from the queue. The same routes can receive real HTTP requests
+through <code>Web.serve</code> in a compiled Go application.
 Ruby and TypeScript output
 stop at the <code>JOBS_ADAPTER</code> declaration in <code>src/config/jobs.trb</code>. See the
 <a href="/docs/tutorials/web-orm-jobs/">report API tutorial</a> for the runnable paths.</p>
