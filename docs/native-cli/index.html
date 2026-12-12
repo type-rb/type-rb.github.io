@@ -596,8 +596,40 @@ This refreshes its checksum with the encoding used by the Go implementation.</p>
 Its registry and offline settings apply to that invocation. Managed TypeScript
 builds also write the manifest beside the generated source in <code>outDir</code>.
 With <code>&quot;packageManagement&quot;: &quot;external&quot;</code>, the host project manages its own npm
-manifest and installation. TypeScript declaration indexing and executable
-package adapters remain separate capabilities.</p>
+manifest and installation.</p>
+<p>A TypeScript package can declare <code>&quot;declarationAdapters&quot;: {&quot;typescript&quot;: &quot;declarations/typescript.json&quot;}</code> beside its native dependencies. Install
+validates the Protocol v2 modules, exports, supporting records and bridge
+metadata. Each module must belong to a declared dependency or its subpath.
+Contributions from separate packages can add distinct names to one module.
+Catalogs and optional <code>adapterTests.typescript.config</code> must be regular files
+below the package root. Run <code>trb adapter check [PACKAGE]</code> to validate an adapter
+without installation. These commands never run the adapter test command.
+The JSON report and explicit adapter test runner remain separate work.</p>
+<p>For example, a catalog for a package depending on <code>sample-text</code> can contain</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#E6EDF3">{</span></span>
+<span class="line"><span style="color:#7EE787">  "protocolVersion"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">2</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">  "modules"</span><span style="color:#E6EDF3">: {</span></span>
+<span class="line"><span style="color:#7EE787">    "sample-text"</span><span style="color:#E6EDF3">: {</span></span>
+<span class="line"><span style="color:#7EE787">      "exports"</span><span style="color:#E6EDF3">: {</span></span>
+<span class="line"><span style="color:#7EE787">        "render"</span><span style="color:#E6EDF3">: {</span></span>
+<span class="line"><span style="color:#7EE787">          "kind"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"function"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">          "type"</span><span style="color:#E6EDF3">: {</span><span style="color:#7EE787">"kind"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"string"</span><span style="color:#E6EDF3">, </span><span style="color:#7EE787">"name"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"String"</span><span style="color:#E6EDF3">},</span></span>
+<span class="line"><span style="color:#7EE787">          "parameters"</span><span style="color:#E6EDF3">: [{</span><span style="color:#7EE787">"kind"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"string"</span><span style="color:#E6EDF3">, </span><span style="color:#7EE787">"name"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"String"</span><span style="color:#E6EDF3">}],</span></span>
+<span class="line"><span style="color:#7EE787">          "required"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">1</span></span>
+<span class="line"><span style="color:#E6EDF3">        }</span></span>
+<span class="line"><span style="color:#E6EDF3">      }</span></span>
+<span class="line"><span style="color:#E6EDF3">    }</span></span>
+<span class="line"><span style="color:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:#E6EDF3">}</span></span>
+<span class="line"></span></code></pre>
+<p>Use <code>import { render } from &quot;sample-text&quot;</code> in a configured TypeScript project.
+Project check and build support direct functions with fixed, required
+<code>String</code>, <code>Integer</code> and <code>Boolean</code> parameters and scalar or <code>Void</code> results.
+The emitted module imports each reachable function from its declared package.
+Rerun install after editing a catalog. Even a frozen installation can refresh
+the local declaration checksums without changing the portable package lock.
+Automatic declaration-file indexing, imported object and generic signatures,
+JSX, Promise conversion and runtime adapters remain separate work.</p>
 <p>Git requirements accept exact semantic-version tags, <code>latest</code> (the greatest
 semantic-version tag), or a commit revision. Exact refs retain short versions
 and build metadata, such as <code>v1.2</code> and <code>v1.2.3+build.9</code>; version precedence is
