@@ -526,8 +526,26 @@ model. A successful read is cached on that owner, including an empty result.
 <code>user.published_posts_query()</code> builds a fresh query with the same owner and
 scope. It uses the owner's transaction when the row came from a transaction.
 The supported scope is a chain of named literal equality filters and column
-orders. Use <code>name</code>, <code>foreign_key</code> and <code>references</code> for explicit names. Further
-association kinds, preloading and dependent writes remain open.</p>
+orders. Use <code>name</code>, <code>foreign_key</code> and <code>references</code> for explicit names.</p>
+<p>To read an owner from a post in the same model directory, declare
+<code>belongs_to</code> on the model holding the foreign key.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> { </span><span style="color:#FFA657">Model</span><span style="color:#E6EDF3">, belongs_to } </span><span style="color:#FF7B72">from</span><span style="color:#A5D6FF"> trb/orm</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">class</span><span style="color:#FFA657"> Post</span><span style="color:#FF7B72"> &#x3C;</span><span style="color:#FFA657"> Model</span></span>
+<span class="line"><span style="color:#D2A8FF">    belongs_to</span><span style="color:#E6EDF3">(</span><span style="color:#FFA657">User</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#D2A8FF">    belongs_to</span><span style="color:#E6EDF3">(</span><span style="color:#FFA657">User</span><span style="color:#E6EDF3">, name: </span><span style="color:#79C0FF">:editor</span><span style="color:#E6EDF3">, foreign_key: </span><span style="color:#79C0FF">:reviewer_id</span><span style="color:#E6EDF3">, references: </span><span style="color:#79C0FF">:id</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">end</span></span>
+<span class="line"></span></code></pre>
+<p>The first declaration reads <code>posts.user_id</code>. The second uses
+<code>posts.reviewer_id</code>. Each key must reference the corresponding column on
+<code>users</code> in the lock. A named association defaults to the association name
+with <code>_id</code> appended if you omit <code>foreign_key</code>.</p>
+<p><code>try post.editor</code> returns an optional user and caches a successful read on
+that post. A null key or a missing owner yields <code>nil</code>.
+<code>post.editor_query()</code> builds a fresh query in the post's transaction.
+With a null key, the query stays empty even after changing the limit.
+See the <a href="../fixtures/projects/sqlite-model-associations">SQLite association example</a>.
+Further association kinds, preloading and dependent writes remain open.</p>
 <p>Build a read query from the model or its transaction scope. Equality filters
 accept scalar values (including <code>nil</code> for nullable columns), integer ranges
 and single-column subqueries.
