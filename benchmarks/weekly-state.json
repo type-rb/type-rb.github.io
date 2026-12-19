@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "latest": {
     "profile": "weekly",
-    "revision": "96f7c85519e35c8ea53ce6d8f4322c1656dd7dac",
-    "at": "2026-12-13T08:53:51.114644+00:00",
+    "revision": "05a3064acd5a1c2556f6af7d7c863d5f28015ca7",
+    "at": "2026-12-19T23:20:55.476371+00:00",
     "rows": [
       {
         "case": "fannkuch-redux",
@@ -19,22 +19,22 @@
           {
             "name": "program",
             "bytes": 40064,
-            "sha256": "b98a1a41ada157b846f8707658fba176624b873988fac3de06f28fd97c533103"
+            "sha256": "2fa5a94a13c828c6e8531f39cf7d6bc9ffab472b56d59a7aa364d5213f87514e"
           }
         ],
         "runtime": {
-          "wallSeconds": 0.14227040800005852,
-          "cpuSeconds": 0.13,
-          "memoryBytes": 1052672,
-          "wallMin": 0.14195200399990426,
-          "wallMax": 0.14232288900007006
+          "wallSeconds": 0.14256299199996647,
+          "cpuSeconds": 0.14,
+          "memoryBytes": 1044480,
+          "wallMin": 0.14251121099999864,
+          "wallMax": 0.1430399550000061
         },
         "build": {
-          "wallSeconds": 0.06647535199999766,
+          "wallSeconds": 0.07148286299997153,
           "cpuSeconds": 0.060000000000000005,
-          "memoryBytes": 63942656,
-          "wallMin": 0.06645109500004764,
-          "wallMax": 0.0673127109998859
+          "memoryBytes": 63918080,
+          "wallMin": 0.07115243399999827,
+          "wallMax": 0.07167285900004572
         }
       },
       {
@@ -55,18 +55,18 @@
           }
         ],
         "runtime": {
-          "wallSeconds": 0.15260243000011542,
+          "wallSeconds": 0.15303963799999565,
           "cpuSeconds": 0.14,
           "memoryBytes": 1916928,
-          "wallMin": 0.15255174000003535,
-          "wallMax": 0.15297034700006407
+          "wallMin": 0.15291949300001306,
+          "wallMax": 0.1537276120000115
         },
         "build": {
-          "wallSeconds": 0.1323933759999818,
-          "cpuSeconds": 0.12,
-          "memoryBytes": 63475712,
-          "wallMin": 0.13229809299991757,
-          "wallMax": 0.13442421299987473
+          "wallSeconds": 0.14467509499996822,
+          "cpuSeconds": 0.13,
+          "memoryBytes": 64024576,
+          "wallMin": 0.1443720969999731,
+          "wallMax": 0.14496830199999522
         }
       },
       {
@@ -83,22 +83,22 @@
           {
             "name": "program",
             "bytes": 70648,
-            "sha256": "91599ab5a89e943342986f49440203fe5905a05798c4b2029700b29b7b6a6971"
+            "sha256": "ce458cf04e845b9b9dee2d02ae573a771a163de9d7fdb97b1d9f128342339bf9"
           }
         ],
         "runtime": {
-          "wallSeconds": 0.17400321199988866,
+          "wallSeconds": 0.1743482349999681,
           "cpuSeconds": 0.17,
           "memoryBytes": 1417216,
-          "wallMin": 0.1697466529999474,
-          "wallMax": 0.17746926299992083
+          "wallMin": 0.1698981850000223,
+          "wallMax": 0.17438087400000768
         },
         "build": {
-          "wallSeconds": 0.06355035500018857,
+          "wallSeconds": 0.06762994199999639,
           "cpuSeconds": 0.05,
-          "memoryBytes": 30314496,
-          "wallMin": 0.06319740599997203,
-          "wallMax": 0.06380197299995416
+          "memoryBytes": 30437376,
+          "wallMin": 0.06667790299997023,
+          "wallMax": 0.06763214099999004
         }
       },
       {
@@ -115,22 +115,22 @@
           {
             "name": "program",
             "bytes": 70792,
-            "sha256": "22843ee8f4c0d0770fa6b2528167778626c6ff6bff504503980e1e9708dd0bf0"
+            "sha256": "f576047dc489c2bb6b75eba7b218458552b50b5a7d6077d02e78aceaead3f61a"
           }
         ],
         "runtime": {
-          "wallSeconds": 0.16082437700015362,
+          "wallSeconds": 0.1610221230000093,
           "cpuSeconds": 0.15,
           "memoryBytes": 1421312,
-          "wallMin": 0.16076618300007794,
-          "wallMax": 0.1611494919998222
+          "wallMin": 0.16083587800000032,
+          "wallMax": 0.16108383899995715
         },
         "build": {
-          "wallSeconds": 0.1349975309999536,
-          "cpuSeconds": 0.12,
-          "memoryBytes": 47157248,
-          "wallMin": 0.13442771799986986,
-          "wallMax": 0.13545684499990784
+          "wallSeconds": 0.1400032870000132,
+          "cpuSeconds": 0.13,
+          "memoryBytes": 47341568,
+          "wallMin": 0.1387228439999717,
+          "wallMax": 0.14915364300003375
         }
       },
       {
@@ -147,22 +147,22 @@
           {
             "name": "program",
             "bytes": 4663344,
-            "sha256": "8414893b93df3c2dbe0e46778de8d12c20b582303eb64311a8b32d8ee4362fb8"
+            "sha256": "f8e7a73967323ce21281cec5132bbbb9ddda8f143bcdeb1a0d7d0dd5660bff8c"
           }
         ],
         "runtime": {
-          "wallSeconds": 0.15639213200006452,
+          "wallSeconds": 0.15660079799999949,
           "cpuSeconds": 0.15,
-          "memoryBytes": 1998848,
-          "wallMin": 0.1560781359999055,
-          "wallMax": 0.15672434300017812
+          "memoryBytes": 1871872,
+          "wallMin": 0.15634801299995615,
+          "wallMax": 0.15704551499999297
         },
         "build": {
-          "wallSeconds": 0.41029499100000066,
-          "cpuSeconds": 0.4,
-          "memoryBytes": 155099136,
-          "wallMin": 0.41024124499995196,
-          "wallMax": 0.41201960600005805
+          "wallSeconds": 0.4232680730000311,
+          "cpuSeconds": 0.41000000000000003,
+          "memoryBytes": 155066368,
+          "wallMin": 0.4215787350000255,
+          "wallMax": 0.4260928799999988
         }
       },
       {
@@ -183,18 +183,18 @@
           }
         ],
         "runtime": {
-          "wallSeconds": 0.2435488669998449,
+          "wallSeconds": 0.24718208200005165,
           "cpuSeconds": 0.22999999999999998,
-          "memoryBytes": 39464960,
-          "wallMin": 0.24137471799986088,
-          "wallMax": 0.24417906600001515
+          "memoryBytes": 39350272,
+          "wallMin": 0.24511217500003113,
+          "wallMax": 0.24914740299999494
         },
         "build": {
-          "wallSeconds": 0.8316800040001908,
-          "cpuSeconds": 0.82,
-          "memoryBytes": 74997760,
-          "wallMin": 0.8179363409999496,
-          "wallMax": 0.8489144659999965
+          "wallSeconds": 0.8852935529999968,
+          "cpuSeconds": 0.86,
+          "memoryBytes": 75370496,
+          "wallMin": 0.874872833999973,
+          "wallMax": 0.9033885740000187
         }
       },
       {
@@ -211,22 +211,22 @@
           {
             "name": "program",
             "bytes": 45680,
-            "sha256": "82d594ef394188e3f732eea1c496b1f08e0d56808b1e17ac474a6220349b87e2"
+            "sha256": "a2a74fc53d3f688d801aa8f5d4df611ab409bf03fcf946546739a316f90b6feb"
           }
         ],
         "runtime": {
-          "wallSeconds": 0.06368896999993012,
+          "wallSeconds": 0.06393013599995356,
           "cpuSeconds": 0.06,
           "memoryBytes": 1060864,
-          "wallMin": 0.06358287800003382,
-          "wallMax": 0.0640037250000205
+          "wallMin": 0.0638033930000006,
+          "wallMax": 0.06400357100000065
         },
         "build": {
-          "wallSeconds": 0.08790902600003392,
-          "cpuSeconds": 0.06999999999999999,
-          "memoryBytes": 63881216,
-          "wallMin": 0.08662306100018213,
-          "wallMax": 0.08828074299981381
+          "wallSeconds": 0.09010849599997073,
+          "cpuSeconds": 0.08,
+          "memoryBytes": 63889408,
+          "wallMin": 0.08975637200001074,
+          "wallMax": 0.09050733399999444
         }
       },
       {
@@ -247,18 +247,18 @@
           }
         ],
         "runtime": {
-          "wallSeconds": 0.07477407400006086,
+          "wallSeconds": 0.07510439800000768,
           "cpuSeconds": 0.07,
           "memoryBytes": 1916928,
-          "wallMin": 0.07446903799996107,
-          "wallMax": 0.0749728650000634
+          "wallMin": 0.07500234100001535,
+          "wallMax": 0.07511498500002745
         },
         "build": {
-          "wallSeconds": 0.1321520409999266,
-          "cpuSeconds": 0.12,
-          "memoryBytes": 64602112,
-          "wallMin": 0.1321269200000188,
-          "wallMax": 0.1325404310000522
+          "wallSeconds": 0.14453267099997902,
+          "cpuSeconds": 0.13,
+          "memoryBytes": 63279104,
+          "wallMin": 0.14385443500003703,
+          "wallMax": 0.14670038399998475
         }
       },
       {
@@ -275,22 +275,22 @@
           {
             "name": "program",
             "bytes": 70856,
-            "sha256": "22e5ab86b6e9f8c9750197f635b294fbf25335ce8afe83dc3209dc90580ab772"
+            "sha256": "2a793c3a0980f09ee187a67aaf065a4334534148b1ed2a6a6f0c4985e996f175"
           }
         ],
         "runtime": {
-          "wallSeconds": 0.061773643000151424,
+          "wallSeconds": 0.06211871499999688,
           "cpuSeconds": 0.05,
-          "memoryBytes": 1417216,
-          "wallMin": 0.061588891999917905,
-          "wallMax": 0.06201069200005804
+          "memoryBytes": 1413120,
+          "wallMin": 0.06197528500001681,
+          "wallMax": 0.062168585000051735
         },
         "build": {
-          "wallSeconds": 0.08662703600020905,
+          "wallSeconds": 0.09112366099998326,
           "cpuSeconds": 0.08,
-          "memoryBytes": 33075200,
-          "wallMin": 0.08626789599998119,
-          "wallMax": 0.08693611199987572
+          "memoryBytes": 33251328,
+          "wallMin": 0.09059353600002851,
+          "wallMax": 0.09139879499997505
         }
       },
       {
@@ -307,22 +307,22 @@
           {
             "name": "program",
             "bytes": 71328,
-            "sha256": "ed6d84120f48e08d07766b461907fab6dfe8532d5cd67032e668fd28c7d231d4"
+            "sha256": "df092e37ff10b8407288bdb155711af6e0da6dba1315bdba10818bffe9db3d07"
           }
         ],
         "runtime": {
-          "wallSeconds": 0.06512535900014882,
+          "wallSeconds": 0.06539167199997564,
           "cpuSeconds": 0.06,
-          "memoryBytes": 1536000,
-          "wallMin": 0.06497739299993555,
-          "wallMax": 0.0651807369999915
+          "memoryBytes": 1552384,
+          "wallMin": 0.06524691999999277,
+          "wallMax": 0.06546791499999927
         },
         "build": {
-          "wallSeconds": 0.20420521000005465,
-          "cpuSeconds": 0.19,
-          "memoryBytes": 57090048,
-          "wallMin": 0.20123616899991248,
-          "wallMax": 0.20493745999988278
+          "wallSeconds": 0.21077165899998818,
+          "cpuSeconds": 0.2,
+          "memoryBytes": 57372672,
+          "wallMin": 0.2101305329999832,
+          "wallMax": 0.21174134700004288
         }
       },
       {
@@ -339,22 +339,22 @@
           {
             "name": "program",
             "bytes": 4647528,
-            "sha256": "7cbacd7092e25f32e6bccd801b3a32d5ce1139a6767261a69c7e649f0b818479"
+            "sha256": "81c8deed6b20ec8ee5c1f92b74dcfb5833eca65a85082f73a9432e9be19278c4"
           }
         ],
         "runtime": {
-          "wallSeconds": 0.07290083699990646,
+          "wallSeconds": 0.07315234999998665,
           "cpuSeconds": 0.07,
           "memoryBytes": 1732608,
-          "wallMin": 0.0725834570000643,
-          "wallMax": 0.07305345899999338
+          "wallMin": 0.07256499400000394,
+          "wallMax": 0.07388126000000739
         },
         "build": {
-          "wallSeconds": 0.1941559019999204,
-          "cpuSeconds": 0.18,
+          "wallSeconds": 0.20266864900003156,
+          "cpuSeconds": 0.19,
           "memoryBytes": 144248832,
-          "wallMin": 0.192247185000042,
-          "wallMax": 0.1951624600001196
+          "wallMin": 0.2024858839999979,
+          "wallMax": 0.20330508699998973
         }
       },
       {
@@ -385,18 +385,18 @@
           }
         ],
         "runtime": {
-          "wallSeconds": 0.16583664399990994,
-          "cpuSeconds": 0.15000000000000002,
-          "memoryBytes": 37625856,
-          "wallMin": 0.1623665649999566,
-          "wallMax": 0.1709697530000085
+          "wallSeconds": 0.16795994199998177,
+          "cpuSeconds": 0.16,
+          "memoryBytes": 37609472,
+          "wallMin": 0.15925854900001468,
+          "wallMax": 0.16929229999999507
         },
         "build": {
-          "wallSeconds": 0.8009789089999231,
-          "cpuSeconds": 0.78,
-          "memoryBytes": 74153984,
-          "wallMin": 0.7829262839998137,
-          "wallMax": 0.8018509639998683
+          "wallSeconds": 0.8293915529999936,
+          "cpuSeconds": 0.82,
+          "memoryBytes": 73969664,
+          "wallMin": 0.8252455389999795,
+          "wallMax": 0.8337528199999724
         }
       },
       {
@@ -413,22 +413,22 @@
           {
             "name": "program",
             "bytes": 41440,
-            "sha256": "336d2479d554d4a0629f814e658fb07d2d7a1bb2da1952fdb861c7dfcb6b4988"
+            "sha256": "f9e01d84a628dd77b5f7d1494ea78ef4fb1b3d151a9c001cfc67eef7a704be6a"
           }
         ],
         "runtime": {
-          "wallSeconds": 1.8000333729999056,
+          "wallSeconds": 1.8004950959999633,
           "cpuSeconds": 1.79,
           "memoryBytes": 1658880,
-          "wallMin": 1.7998905540000578,
-          "wallMax": 1.8004514629999449
+          "wallMin": 1.8004558720000432,
+          "wallMax": 1.8008642400000099
         },
         "build": {
-          "wallSeconds": 0.05586048200007099,
-          "cpuSeconds": 0.04,
+          "wallSeconds": 0.05991568299998562,
+          "cpuSeconds": 0.05,
           "memoryBytes": 63913984,
-          "wallMin": 0.05507248399999298,
-          "wallMax": 0.05663191000007828
+          "wallMin": 0.059743862999994235,
+          "wallMax": 0.06047085900002003
         }
       },
       {
@@ -449,18 +449,18 @@
           }
         ],
         "runtime": {
-          "wallSeconds": 3.2125861329998315,
+          "wallSeconds": 3.212739243000044,
           "cpuSeconds": 3.2,
           "memoryBytes": 2834432,
-          "wallMin": 3.212080632000152,
-          "wallMax": 3.214284907999854
+          "wallMin": 3.21262961299999,
+          "wallMax": 3.2129987970000116
         },
         "build": {
-          "wallSeconds": 0.13469163000013396,
-          "cpuSeconds": 0.12,
-          "memoryBytes": 64352256,
-          "wallMin": 0.1329747170000246,
-          "wallMax": 0.1349348580001788
+          "wallSeconds": 0.1439413219999892,
+          "cpuSeconds": 0.13,
+          "memoryBytes": 64503808,
+          "wallMin": 0.14234064599997964,
+          "wallMax": 0.14522804499995345
         }
       },
       {
@@ -477,22 +477,22 @@
           {
             "name": "program",
             "bytes": 70696,
-            "sha256": "d495ac44d822a9764c833e15cd1f6e860775d2dd8ba4134644d62dd46ec95833"
+            "sha256": "a0a6f0f8e2336225444dd4bfdcac2d0bc7d426d45753f66dd8441391368ea5b4"
           }
         ],
         "runtime": {
-          "wallSeconds": 1.7859430270000303,
+          "wallSeconds": 1.7862463320000188,
           "cpuSeconds": 1.78,
-          "memoryBytes": 1683456,
-          "wallMin": 1.785761445000162,
-          "wallMax": 1.7859818520000772
+          "memoryBytes": 1679360,
+          "wallMin": 1.7860313709999787,
+          "wallMax": 1.7863179200000445
         },
         "build": {
-          "wallSeconds": 0.09285487700003614,
-          "cpuSeconds": 0.09000000000000001,
-          "memoryBytes": 33271808,
-          "wallMin": 0.0926392300000316,
-          "wallMax": 0.09389142400004857
+          "wallSeconds": 0.0964174129999833,
+          "cpuSeconds": 0.08,
+          "memoryBytes": 33382400,
+          "wallMin": 0.09641386099997362,
+          "wallMax": 0.09706963000002133
         }
       },
       {
@@ -509,22 +509,22 @@
           {
             "name": "program",
             "bytes": 71888,
-            "sha256": "9640531b41e09517cb4a2eb82f84aeca97e6909774a47d008fb8deeb5ada4891"
+            "sha256": "5fe7a09a243f429ec25d82304b958a146ec542db69590d68bee4e910905c3868"
           }
         ],
         "runtime": {
-          "wallSeconds": 1.7864328460000252,
+          "wallSeconds": 1.7866777469999988,
           "cpuSeconds": 1.78,
-          "memoryBytes": 3584000,
-          "wallMin": 1.7863906730001418,
-          "wallMax": 1.7865987570000925
+          "memoryBytes": 3575808,
+          "wallMin": 1.786562373000038,
+          "wallMax": 1.7868813979999913
         },
         "build": {
-          "wallSeconds": 0.4656306869999298,
-          "cpuSeconds": 0.45,
-          "memoryBytes": 106328064,
-          "wallMin": 0.45996224900000016,
-          "wallMax": 0.46670773899995766
+          "wallSeconds": 0.4698544340000126,
+          "cpuSeconds": 0.45999999999999996,
+          "memoryBytes": 106635264,
+          "wallMin": 0.46769348600003013,
+          "wallMax": 0.4740673300000253
         }
       },
       {
@@ -541,22 +541,22 @@
           {
             "name": "program",
             "bytes": 4672336,
-            "sha256": "17096dcc343fd0149520a18e95f3332634893f3d056fc2d2afa029967666a84c"
+            "sha256": "8234c551deaa00ee1b027436cee9a051455d7c0235861e0d66b9d6356dacc8ac"
           }
         ],
         "runtime": {
-          "wallSeconds": 1.797064318999901,
+          "wallSeconds": 1.7991614369999525,
           "cpuSeconds": 1.79,
-          "memoryBytes": 2113536,
-          "wallMin": 1.7970377070000723,
-          "wallMax": 1.7971897729999
+          "memoryBytes": 2129920,
+          "wallMin": 1.7984064679999392,
+          "wallMax": 1.799341931000015
         },
         "build": {
-          "wallSeconds": 0.4831287520000842,
-          "cpuSeconds": 0.47,
-          "memoryBytes": 154554368,
-          "wallMin": 0.48149924100016506,
-          "wallMax": 0.49335259100007534
+          "wallSeconds": 0.49079329800002824,
+          "cpuSeconds": 0.48,
+          "memoryBytes": 154632192,
+          "wallMin": 0.4897794799999815,
+          "wallMax": 0.49212149100003444
         }
       },
       {
@@ -577,18 +577,18 @@
           }
         ],
         "runtime": {
-          "wallSeconds": 1.870498279000003,
+          "wallSeconds": 1.872998042000006,
           "cpuSeconds": 1.86,
-          "memoryBytes": 38400000,
-          "wallMin": 1.863693368999975,
-          "wallMax": 1.8715853290000268
+          "memoryBytes": 38416384,
+          "wallMin": 1.8702989509999952,
+          "wallMax": 1.8773429760000226
         },
         "build": {
-          "wallSeconds": 0.755467390999911,
-          "cpuSeconds": 0.74,
-          "memoryBytes": 71634944,
-          "wallMin": 0.7510081740001624,
-          "wallMax": 0.7554857430000084
+          "wallSeconds": 0.7815894839999942,
+          "cpuSeconds": 0.7699999999999999,
+          "memoryBytes": 73383936,
+          "wallMin": 0.7617543009999963,
+          "wallMax": 0.7860944789999849
         }
       }
     ],
@@ -597,8 +597,8 @@
     "core": 0,
     "roles": {
       "native": {
-        "revision": "96f7c85519e35c8ea53ce6d8f4322c1656dd7dac",
-        "sha256": "e5b5ad2aab9eb6a70eddd394a1bd57d3305194df8f6bc127e5cc023262790d1e"
+        "revision": "05a3064acd5a1c2556f6af7d7c863d5f28015ca7",
+        "sha256": "2b2f27f06e7943a1018031e3657386549935d29221e5bc1972076e72a63a9e03"
       },
       "pure-go": {
         "revision": "40296663ed350d5fe4a6ab5e367bab61cb77c219",
@@ -607,13 +607,13 @@
       },
       "c": {
         "revision": "40296663ed350d5fe4a6ab5e367bab61cb77c219",
-        "sha256": "a20520ee21543f243d40636a9181a142c45ecd989de31ab86b99a8ea5ada870d",
-        "version": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+        "sha256": "12e0b13fbf7cdf59370787d592b893331513482b1b4dd8a860f5bd96c9cd4cad",
+        "version": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
       },
       "cpp": {
         "revision": "40296663ed350d5fe4a6ab5e367bab61cb77c219",
-        "sha256": "fc02363794280f404c6ca6f5da1c8fe469be902e9de140d35d8573bb3393f53b",
-        "version": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+        "sha256": "9a03d440b5bab3db91104ff5d687f69c1d2035d350689e743bc679d8b2136407",
+        "version": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
       },
       "rust": {
         "revision": "40296663ed350d5fe4a6ab5e367bab61cb77c219",
@@ -628,15 +628,15 @@
     },
     "samples": 5,
     "buildSamples": 3,
-    "fingerprint": "aa8148a8fd99769755563f19e0273e77f448e376a9e70e26c45fcd49f5afc516",
+    "fingerprint": "ff3a89139dff3ba1b824da35304c6a8769260a0b54e4784f547b9d4cb839a8f1",
     "series": "4cf308c357c692a8725cd6b684aaaa104ccd132345cb8a35e776c6361ccc634f",
-    "runUrl": "https://github.com/type-rb/type-rb/actions/runs/49088831116"
+    "runUrl": "https://github.com/type-rb/type-rb/actions/runs/50552277582"
   },
   "attempt": {
-    "revision": "96f7c85519e35c8ea53ce6d8f4322c1656dd7dac",
-    "at": "2026-12-13T08:45:57.932230+00:00",
+    "revision": "05a3064acd5a1c2556f6af7d7c863d5f28015ca7",
+    "at": "2026-12-19T23:12:36.628573+00:00",
     "status": "measured",
-    "runUrl": "https://github.com/type-rb/type-rb/actions/runs/49088831116"
+    "runUrl": "https://github.com/type-rb/type-rb/actions/runs/50552277582"
   },
   "history": [
     {
@@ -12014,13 +12014,645 @@
       "fingerprint": "aa8148a8fd99769755563f19e0273e77f448e376a9e70e26c45fcd49f5afc516",
       "series": "4cf308c357c692a8725cd6b684aaaa104ccd132345cb8a35e776c6361ccc634f",
       "runUrl": "https://github.com/type-rb/type-rb/actions/runs/49088831116"
+    },
+    {
+      "profile": "weekly",
+      "revision": "05a3064acd5a1c2556f6af7d7c863d5f28015ca7",
+      "at": "2026-12-19T23:20:55.476371+00:00",
+      "rows": [
+        {
+          "case": "fannkuch-redux",
+          "area": "Integer and Array updates",
+          "role": "native",
+          "status": "pass",
+          "args": [
+            "10"
+          ],
+          "sourceSha256": "6fa788a62edda1755f05bf493f0cebe9903b97be176359b9ceeadea0b1bef92d",
+          "expectedSha256": "26f4debed9b9f8db7609e17f35756a3f72c1d85d40977a4377a1ef34ffc4d4c8",
+          "artifacts": [
+            {
+              "name": "program",
+              "bytes": 40064,
+              "sha256": "2fa5a94a13c828c6e8531f39cf7d6bc9ffab472b56d59a7aa364d5213f87514e"
+            }
+          ],
+          "runtime": {
+            "wallSeconds": 0.14256299199996647,
+            "cpuSeconds": 0.14,
+            "memoryBytes": 1044480,
+            "wallMin": 0.14251121099999864,
+            "wallMax": 0.1430399550000061
+          },
+          "build": {
+            "wallSeconds": 0.07148286299997153,
+            "cpuSeconds": 0.060000000000000005,
+            "memoryBytes": 63918080,
+            "wallMin": 0.07115243399999827,
+            "wallMax": 0.07167285900004572
+          }
+        },
+        {
+          "case": "fannkuch-redux",
+          "area": "Integer and Array updates",
+          "role": "pure-go",
+          "status": "pass",
+          "args": [
+            "10"
+          ],
+          "sourceSha256": "b2f253a103bb797863b132e10b522034451f395bca02ec470a3e98c2031f742b",
+          "expectedSha256": "26f4debed9b9f8db7609e17f35756a3f72c1d85d40977a4377a1ef34ffc4d4c8",
+          "artifacts": [
+            {
+              "name": "program",
+              "bytes": 2381987,
+              "sha256": "fa833e4690e0f691c8b6e3fda8a41f2a3e86ffef6bbc9af57a91d8e5cce0f2d2"
+            }
+          ],
+          "runtime": {
+            "wallSeconds": 0.15303963799999565,
+            "cpuSeconds": 0.14,
+            "memoryBytes": 1916928,
+            "wallMin": 0.15291949300001306,
+            "wallMax": 0.1537276120000115
+          },
+          "build": {
+            "wallSeconds": 0.14467509499996822,
+            "cpuSeconds": 0.13,
+            "memoryBytes": 64024576,
+            "wallMin": 0.1443720969999731,
+            "wallMax": 0.14496830199999522
+          }
+        },
+        {
+          "case": "fannkuch-redux",
+          "area": "Integer and Array updates",
+          "role": "c",
+          "status": "pass",
+          "args": [
+            "10"
+          ],
+          "sourceSha256": "d109b20a1ef2dcc601d3fc3dca2b7d06f423b72d3a0fa650afb4cef5fa8e9a18",
+          "expectedSha256": "26f4debed9b9f8db7609e17f35756a3f72c1d85d40977a4377a1ef34ffc4d4c8",
+          "artifacts": [
+            {
+              "name": "program",
+              "bytes": 70648,
+              "sha256": "ce458cf04e845b9b9dee2d02ae573a771a163de9d7fdb97b1d9f128342339bf9"
+            }
+          ],
+          "runtime": {
+            "wallSeconds": 0.1743482349999681,
+            "cpuSeconds": 0.17,
+            "memoryBytes": 1417216,
+            "wallMin": 0.1698981850000223,
+            "wallMax": 0.17438087400000768
+          },
+          "build": {
+            "wallSeconds": 0.06762994199999639,
+            "cpuSeconds": 0.05,
+            "memoryBytes": 30437376,
+            "wallMin": 0.06667790299997023,
+            "wallMax": 0.06763214099999004
+          }
+        },
+        {
+          "case": "fannkuch-redux",
+          "area": "Integer and Array updates",
+          "role": "cpp",
+          "status": "pass",
+          "args": [
+            "10"
+          ],
+          "sourceSha256": "fccf786c37f0ad3939f77727cacc2ce629aed85b6e0963eeab5ae8cb4c12d06f",
+          "expectedSha256": "26f4debed9b9f8db7609e17f35756a3f72c1d85d40977a4377a1ef34ffc4d4c8",
+          "artifacts": [
+            {
+              "name": "program",
+              "bytes": 70792,
+              "sha256": "f576047dc489c2bb6b75eba7b218458552b50b5a7d6077d02e78aceaead3f61a"
+            }
+          ],
+          "runtime": {
+            "wallSeconds": 0.1610221230000093,
+            "cpuSeconds": 0.15,
+            "memoryBytes": 1421312,
+            "wallMin": 0.16083587800000032,
+            "wallMax": 0.16108383899995715
+          },
+          "build": {
+            "wallSeconds": 0.1400032870000132,
+            "cpuSeconds": 0.13,
+            "memoryBytes": 47341568,
+            "wallMin": 0.1387228439999717,
+            "wallMax": 0.14915364300003375
+          }
+        },
+        {
+          "case": "fannkuch-redux",
+          "area": "Integer and Array updates",
+          "role": "rust",
+          "status": "pass",
+          "args": [
+            "10"
+          ],
+          "sourceSha256": "9238cf9dd91b245c4b07de2a6985785c7683e40fcd510f8b817076e7c4ba3d1c",
+          "expectedSha256": "26f4debed9b9f8db7609e17f35756a3f72c1d85d40977a4377a1ef34ffc4d4c8",
+          "artifacts": [
+            {
+              "name": "program",
+              "bytes": 4663344,
+              "sha256": "f8e7a73967323ce21281cec5132bbbb9ddda8f143bcdeb1a0d7d0dd5660bff8c"
+            }
+          ],
+          "runtime": {
+            "wallSeconds": 0.15660079799999949,
+            "cpuSeconds": 0.15,
+            "memoryBytes": 1871872,
+            "wallMin": 0.15634801299995615,
+            "wallMax": 0.15704551499999297
+          },
+          "build": {
+            "wallSeconds": 0.4232680730000311,
+            "cpuSeconds": 0.41000000000000003,
+            "memoryBytes": 155066368,
+            "wallMin": 0.4215787350000255,
+            "wallMax": 0.4260928799999988
+          }
+        },
+        {
+          "case": "fannkuch-redux",
+          "area": "Integer and Array updates",
+          "role": "java",
+          "status": "pass",
+          "args": [
+            "10"
+          ],
+          "sourceSha256": "03438b4110e6e72a29aee4cada71ff0e7ab807b8648a59f5b3c7dceb89a6ee49",
+          "expectedSha256": "26f4debed9b9f8db7609e17f35756a3f72c1d85d40977a4377a1ef34ffc4d4c8",
+          "artifacts": [
+            {
+              "name": "fannkuchredux.class",
+              "bytes": 3839,
+              "sha256": "2ecfcd11f354c94e2ddb16e8ca39740bca848230c5ec0f443be8a8ee06fc7c10"
+            }
+          ],
+          "runtime": {
+            "wallSeconds": 0.24718208200005165,
+            "cpuSeconds": 0.22999999999999998,
+            "memoryBytes": 39350272,
+            "wallMin": 0.24511217500003113,
+            "wallMax": 0.24914740299999494
+          },
+          "build": {
+            "wallSeconds": 0.8852935529999968,
+            "cpuSeconds": 0.86,
+            "memoryBytes": 75370496,
+            "wallMin": 0.874872833999973,
+            "wallMax": 0.9033885740000187
+          }
+        },
+        {
+          "case": "n-body",
+          "area": "Floating point",
+          "role": "native",
+          "status": "pass",
+          "args": [
+            "1000000"
+          ],
+          "sourceSha256": "1fd644a91c18a701bfa6d073d2db5c1bcc02ff785600e44d64dfe8c3848ba4e8",
+          "expectedSha256": "3fb938822f2b87322baee13eea59620bab076cca553f7e01214dbc674bd09387",
+          "artifacts": [
+            {
+              "name": "program",
+              "bytes": 45680,
+              "sha256": "a2a74fc53d3f688d801aa8f5d4df611ab409bf03fcf946546739a316f90b6feb"
+            }
+          ],
+          "runtime": {
+            "wallSeconds": 0.06393013599995356,
+            "cpuSeconds": 0.06,
+            "memoryBytes": 1060864,
+            "wallMin": 0.0638033930000006,
+            "wallMax": 0.06400357100000065
+          },
+          "build": {
+            "wallSeconds": 0.09010849599997073,
+            "cpuSeconds": 0.08,
+            "memoryBytes": 63889408,
+            "wallMin": 0.08975637200001074,
+            "wallMax": 0.09050733399999444
+          }
+        },
+        {
+          "case": "n-body",
+          "area": "Floating point",
+          "role": "pure-go",
+          "status": "pass",
+          "args": [
+            "1000000"
+          ],
+          "sourceSha256": "a684e611ada6c41073ddf7f4e0d01e35632f4f34b3b67064a811049fbbd86d4b",
+          "expectedSha256": "3fb938822f2b87322baee13eea59620bab076cca553f7e01214dbc674bd09387",
+          "artifacts": [
+            {
+              "name": "program",
+              "bytes": 2382655,
+              "sha256": "763e1b198ad2cd374f413c8f41ea0f6a3509fe756e00fc8af622d0c3a651ff13"
+            }
+          ],
+          "runtime": {
+            "wallSeconds": 0.07510439800000768,
+            "cpuSeconds": 0.07,
+            "memoryBytes": 1916928,
+            "wallMin": 0.07500234100001535,
+            "wallMax": 0.07511498500002745
+          },
+          "build": {
+            "wallSeconds": 0.14453267099997902,
+            "cpuSeconds": 0.13,
+            "memoryBytes": 63279104,
+            "wallMin": 0.14385443500003703,
+            "wallMax": 0.14670038399998475
+          }
+        },
+        {
+          "case": "n-body",
+          "area": "Floating point",
+          "role": "c",
+          "status": "pass",
+          "args": [
+            "1000000"
+          ],
+          "sourceSha256": "6c7a44f4f242b8aafb2e72c1814f67c5568b3815abe0a19a005fe20645a03676",
+          "expectedSha256": "3fb938822f2b87322baee13eea59620bab076cca553f7e01214dbc674bd09387",
+          "artifacts": [
+            {
+              "name": "program",
+              "bytes": 70856,
+              "sha256": "2a793c3a0980f09ee187a67aaf065a4334534148b1ed2a6a6f0c4985e996f175"
+            }
+          ],
+          "runtime": {
+            "wallSeconds": 0.06211871499999688,
+            "cpuSeconds": 0.05,
+            "memoryBytes": 1413120,
+            "wallMin": 0.06197528500001681,
+            "wallMax": 0.062168585000051735
+          },
+          "build": {
+            "wallSeconds": 0.09112366099998326,
+            "cpuSeconds": 0.08,
+            "memoryBytes": 33251328,
+            "wallMin": 0.09059353600002851,
+            "wallMax": 0.09139879499997505
+          }
+        },
+        {
+          "case": "n-body",
+          "area": "Floating point",
+          "role": "cpp",
+          "status": "pass",
+          "args": [
+            "1000000"
+          ],
+          "sourceSha256": "1a7d07478068e12230b4800b0da54d2b76b02c588d1d42adc82a6d223474c1b2",
+          "expectedSha256": "3fb938822f2b87322baee13eea59620bab076cca553f7e01214dbc674bd09387",
+          "artifacts": [
+            {
+              "name": "program",
+              "bytes": 71328,
+              "sha256": "df092e37ff10b8407288bdb155711af6e0da6dba1315bdba10818bffe9db3d07"
+            }
+          ],
+          "runtime": {
+            "wallSeconds": 0.06539167199997564,
+            "cpuSeconds": 0.06,
+            "memoryBytes": 1552384,
+            "wallMin": 0.06524691999999277,
+            "wallMax": 0.06546791499999927
+          },
+          "build": {
+            "wallSeconds": 0.21077165899998818,
+            "cpuSeconds": 0.2,
+            "memoryBytes": 57372672,
+            "wallMin": 0.2101305329999832,
+            "wallMax": 0.21174134700004288
+          }
+        },
+        {
+          "case": "n-body",
+          "area": "Floating point",
+          "role": "rust",
+          "status": "pass",
+          "args": [
+            "1000000"
+          ],
+          "sourceSha256": "1097288b773ff0666c453ad91aa9c04024cff3e12e548565d10435ca4e1980d3",
+          "expectedSha256": "3fb938822f2b87322baee13eea59620bab076cca553f7e01214dbc674bd09387",
+          "artifacts": [
+            {
+              "name": "program",
+              "bytes": 4647528,
+              "sha256": "81c8deed6b20ec8ee5c1f92b74dcfb5833eca65a85082f73a9432e9be19278c4"
+            }
+          ],
+          "runtime": {
+            "wallSeconds": 0.07315234999998665,
+            "cpuSeconds": 0.07,
+            "memoryBytes": 1732608,
+            "wallMin": 0.07256499400000394,
+            "wallMax": 0.07388126000000739
+          },
+          "build": {
+            "wallSeconds": 0.20266864900003156,
+            "cpuSeconds": 0.19,
+            "memoryBytes": 144248832,
+            "wallMin": 0.2024858839999979,
+            "wallMax": 0.20330508699998973
+          }
+        },
+        {
+          "case": "n-body",
+          "area": "Floating point",
+          "role": "java",
+          "status": "pass",
+          "args": [
+            "1000000"
+          ],
+          "sourceSha256": "6172dfc2c9b08f2396c176dd12174353a6463437ca53055328d73b8ddaa22084",
+          "expectedSha256": "3fb938822f2b87322baee13eea59620bab076cca553f7e01214dbc674bd09387",
+          "artifacts": [
+            {
+              "name": "Body.class",
+              "bytes": 1477,
+              "sha256": "334487b5563c8117c88b52eeebf962b17befa235fe29b98dbab1d1d0924c87cd"
+            },
+            {
+              "name": "NBodySystem.class",
+              "bytes": 1746,
+              "sha256": "68a43f54882bffc2ed9e27bc70751d4d82410ad55e0cee0e2fd1de10c4825a4f"
+            },
+            {
+              "name": "nbody.class",
+              "bytes": 796,
+              "sha256": "b349152c8214c6c0437c05187cd094dae0d8ead117b55a761c08ee0a841a64a9"
+            }
+          ],
+          "runtime": {
+            "wallSeconds": 0.16795994199998177,
+            "cpuSeconds": 0.16,
+            "memoryBytes": 37609472,
+            "wallMin": 0.15925854900001468,
+            "wallMax": 0.16929229999999507
+          },
+          "build": {
+            "wallSeconds": 0.8293915529999936,
+            "cpuSeconds": 0.82,
+            "memoryBytes": 73969664,
+            "wallMin": 0.8252455389999795,
+            "wallMax": 0.8337528199999724
+          }
+        },
+        {
+          "case": "spectral-norm",
+          "area": "Numeric loops",
+          "role": "native",
+          "status": "pass",
+          "args": [
+            "5500"
+          ],
+          "sourceSha256": "5ab539614a279dbc67ea5569ab3a627c9a3a699ed1e594ffac058e1212a22a72",
+          "expectedSha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
+          "artifacts": [
+            {
+              "name": "program",
+              "bytes": 41440,
+              "sha256": "f9e01d84a628dd77b5f7d1494ea78ef4fb1b3d151a9c001cfc67eef7a704be6a"
+            }
+          ],
+          "runtime": {
+            "wallSeconds": 1.8004950959999633,
+            "cpuSeconds": 1.79,
+            "memoryBytes": 1658880,
+            "wallMin": 1.8004558720000432,
+            "wallMax": 1.8008642400000099
+          },
+          "build": {
+            "wallSeconds": 0.05991568299998562,
+            "cpuSeconds": 0.05,
+            "memoryBytes": 63913984,
+            "wallMin": 0.059743862999994235,
+            "wallMax": 0.06047085900002003
+          }
+        },
+        {
+          "case": "spectral-norm",
+          "area": "Numeric loops",
+          "role": "pure-go",
+          "status": "pass",
+          "args": [
+            "5500"
+          ],
+          "sourceSha256": "8f277cc7c9f4b0cb287c9bd697d047fc8d40562d960030d9c718a948073dd6ab",
+          "expectedSha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
+          "artifacts": [
+            {
+              "name": "program",
+              "bytes": 2382259,
+              "sha256": "3febdad46b1a59853ced8cd6eae1aea8505b164d415b2841ae63325552d71e68"
+            }
+          ],
+          "runtime": {
+            "wallSeconds": 3.212739243000044,
+            "cpuSeconds": 3.2,
+            "memoryBytes": 2834432,
+            "wallMin": 3.21262961299999,
+            "wallMax": 3.2129987970000116
+          },
+          "build": {
+            "wallSeconds": 0.1439413219999892,
+            "cpuSeconds": 0.13,
+            "memoryBytes": 64503808,
+            "wallMin": 0.14234064599997964,
+            "wallMax": 0.14522804499995345
+          }
+        },
+        {
+          "case": "spectral-norm",
+          "area": "Numeric loops",
+          "role": "c",
+          "status": "pass",
+          "args": [
+            "5500"
+          ],
+          "sourceSha256": "5ae8e0c4d2cb97b744d682e4e974a22b727b5209ecc3293d4d1581ccf86d7574",
+          "expectedSha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
+          "artifacts": [
+            {
+              "name": "program",
+              "bytes": 70696,
+              "sha256": "a0a6f0f8e2336225444dd4bfdcac2d0bc7d426d45753f66dd8441391368ea5b4"
+            }
+          ],
+          "runtime": {
+            "wallSeconds": 1.7862463320000188,
+            "cpuSeconds": 1.78,
+            "memoryBytes": 1679360,
+            "wallMin": 1.7860313709999787,
+            "wallMax": 1.7863179200000445
+          },
+          "build": {
+            "wallSeconds": 0.0964174129999833,
+            "cpuSeconds": 0.08,
+            "memoryBytes": 33382400,
+            "wallMin": 0.09641386099997362,
+            "wallMax": 0.09706963000002133
+          }
+        },
+        {
+          "case": "spectral-norm",
+          "area": "Numeric loops",
+          "role": "cpp",
+          "status": "pass",
+          "args": [
+            "5500"
+          ],
+          "sourceSha256": "2842f77e9fcbdb31f4b722005348c76735b52671ccd99794f2cb780484b127e2",
+          "expectedSha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
+          "artifacts": [
+            {
+              "name": "program",
+              "bytes": 71888,
+              "sha256": "5fe7a09a243f429ec25d82304b958a146ec542db69590d68bee4e910905c3868"
+            }
+          ],
+          "runtime": {
+            "wallSeconds": 1.7866777469999988,
+            "cpuSeconds": 1.78,
+            "memoryBytes": 3575808,
+            "wallMin": 1.786562373000038,
+            "wallMax": 1.7868813979999913
+          },
+          "build": {
+            "wallSeconds": 0.4698544340000126,
+            "cpuSeconds": 0.45999999999999996,
+            "memoryBytes": 106635264,
+            "wallMin": 0.46769348600003013,
+            "wallMax": 0.4740673300000253
+          }
+        },
+        {
+          "case": "spectral-norm",
+          "area": "Numeric loops",
+          "role": "rust",
+          "status": "pass",
+          "args": [
+            "5500"
+          ],
+          "sourceSha256": "6b8fca569218ac7cff178ce4da8e44cccae1c8668b1e5f0e2d2876e80c7b2424",
+          "expectedSha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
+          "artifacts": [
+            {
+              "name": "program",
+              "bytes": 4672336,
+              "sha256": "8234c551deaa00ee1b027436cee9a051455d7c0235861e0d66b9d6356dacc8ac"
+            }
+          ],
+          "runtime": {
+            "wallSeconds": 1.7991614369999525,
+            "cpuSeconds": 1.79,
+            "memoryBytes": 2129920,
+            "wallMin": 1.7984064679999392,
+            "wallMax": 1.799341931000015
+          },
+          "build": {
+            "wallSeconds": 0.49079329800002824,
+            "cpuSeconds": 0.48,
+            "memoryBytes": 154632192,
+            "wallMin": 0.4897794799999815,
+            "wallMax": 0.49212149100003444
+          }
+        },
+        {
+          "case": "spectral-norm",
+          "area": "Numeric loops",
+          "role": "java",
+          "status": "pass",
+          "args": [
+            "5500"
+          ],
+          "sourceSha256": "3b9fb7ad8840638e4193e91a6c46209756faa72a14fa0fb5d9aba4dd33f06a7f",
+          "expectedSha256": "f9d5b5e3eb7657cf1bbba4cc856651864df9cd9fd9a6be9b9bc5fcbb67150deb",
+          "artifacts": [
+            {
+              "name": "spectralnorm.class",
+              "bytes": 1428,
+              "sha256": "4e3eb75a36778729f14503f95e35b0a2ec823fd1d4280baac24b22482fd73bcb"
+            }
+          ],
+          "runtime": {
+            "wallSeconds": 1.872998042000006,
+            "cpuSeconds": 1.86,
+            "memoryBytes": 38416384,
+            "wallMin": 1.8702989509999952,
+            "wallMax": 1.8773429760000226
+          },
+          "build": {
+            "wallSeconds": 0.7815894839999942,
+            "cpuSeconds": 0.7699999999999999,
+            "memoryBytes": 73383936,
+            "wallMin": 0.7617543009999963,
+            "wallMax": 0.7860944789999849
+          }
+        }
+      ],
+      "status": "measured",
+      "platform": "Linux arm64 / ubuntu-24.04-arm",
+      "core": 0,
+      "roles": {
+        "native": {
+          "revision": "05a3064acd5a1c2556f6af7d7c863d5f28015ca7",
+          "sha256": "2b2f27f06e7943a1018031e3657386549935d29221e5bc1972076e72a63a9e03"
+        },
+        "pure-go": {
+          "revision": "40296663ed350d5fe4a6ab5e367bab61cb77c219",
+          "sha256": "0aca13891532a4677713f842e174ec88a1021d201694a2ff7dea3ecebcad54a7",
+          "version": "go version go1.27.5 linux/arm64"
+        },
+        "c": {
+          "revision": "40296663ed350d5fe4a6ab5e367bab61cb77c219",
+          "sha256": "12e0b13fbf7cdf59370787d592b893331513482b1b4dd8a860f5bd96c9cd4cad",
+          "version": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+        },
+        "cpp": {
+          "revision": "40296663ed350d5fe4a6ab5e367bab61cb77c219",
+          "sha256": "9a03d440b5bab3db91104ff5d687f69c1d2035d350689e743bc679d8b2136407",
+          "version": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE."
+        },
+        "rust": {
+          "revision": "40296663ed350d5fe4a6ab5e367bab61cb77c219",
+          "sha256": "9f608c142e0e38a78957d0661ba1dfaf0b6fb37184cfaa4b9a0aa57af6184282",
+          "version": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+        },
+        "java": {
+          "revision": "40296663ed350d5fe4a6ab5e367bab61cb77c219",
+          "sha256": "593103277fb57cc320366a786391b7378cdae978c6994c91a951e8b5f2925ee6",
+          "version": "javac 17.0.21.1"
+        }
+      },
+      "samples": 5,
+      "buildSamples": 3,
+      "fingerprint": "ff3a89139dff3ba1b824da35304c6a8769260a0b54e4784f547b9d4cb839a8f1",
+      "series": "4cf308c357c692a8725cd6b684aaaa104ccd132345cb8a35e776c6361ccc634f",
+      "runUrl": "https://github.com/type-rb/type-rb/actions/runs/50552277582"
     }
   ],
   "checked": {
-    "revision": "96f7c85519e35c8ea53ce6d8f4322c1656dd7dac",
-    "at": "2026-12-13T08:45:57.932213+00:00",
-    "fingerprint": "aa8148a8fd99769755563f19e0273e77f448e376a9e70e26c45fcd49f5afc516"
+    "revision": "05a3064acd5a1c2556f6af7d7c863d5f28015ca7",
+    "at": "2026-12-19T23:12:36.628554+00:00",
+    "fingerprint": "ff3a89139dff3ba1b824da35304c6a8769260a0b54e4784f547b9d4cb839a8f1"
   },
   "siteRevision": "05a3064acd5a1c2556f6af7d7c863d5f28015ca7",
-  "pendingChanges": true
+  "pendingChanges": false
 }
