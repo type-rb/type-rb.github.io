@@ -124,6 +124,10 @@ measurements provide intermediate feedback.</p>
 <td>String literals, concatenation, equality, size, indexing, Integer/String/Float conversions and String/Boolean output use typed operations. Integer output explicitly converts first. Managed parameters, rebinding, returns and control joins use the same value/block path. MIR derives live-before roots at allocating operations and ordinary calls; verification recomputes the complete plan.</td>
 </tr>
 <tr>
+<td>Nullable values</td>
+<td>Injection, nil testing and checked extraction stay explicit MIR operations. Present managed payloads that are never zero share their own pointer; numbers, Boolean values and function values keep a one-slot box. One layout rule drives emission, descriptors and test comparison and inspection. See <a href="https://github.com/type-rb/type-rb/blob/main/docs/decisions/0042-nullable-mir.md">decision 0042</a>.</td>
+</tr>
+<tr>
 <td>Literal String splits</td>
 <td>Verified per-function literal identities propagate through SSA block arguments, including seeded loops. Bounded constant splitting retains the canonical allocating operation and fresh mutable Array; only immutable fragment bytes are shared. Dynamic, conflicting, empty-delimiter and over-budget cases keep the runtime path.</td>
 </tr>
@@ -360,7 +364,9 @@ storage grows with emitted lines instead of imposing a source-token size guess.<
 <p><code>compiler/src/mir/analysis/numeric.trb</code> derives natural-loop membership through dominance and selects
 expansion in function/block identity order. Modules with at most 32 bodies have
 64 loop operations, six outside operations and two leaf-call expansions; modules
-with at most 96 bodies have 32 loop and three outside operations. Larger modules
+with at most 96 bodies have 32 loop and three outside operations. Products of two
+dynamic operands in a loop have a separate reserve of 32 or 16 expansions: operands
+below 2^26 multiply directly, and all others call the checked helper. Larger modules
 use shared numeric helpers. This retains a bounded policy while removing the
 old backend's lexical-loop and deferred-function budget state. Every ordinary
 function definition is emitted; call expansion no longer decides definition
