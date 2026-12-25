@@ -546,6 +546,33 @@ that post. A null key or a missing owner yields <code>nil</code>.
 With a null key, the query stays empty even after changing the limit.
 See the <a href="../fixtures/projects/sqlite-model-associations">SQLite association example</a>.
 Further association kinds, preloading and dependent writes remain open.</p>
+<p>Map a String or Integer column to a domain enum with <code>enum_column</code>. The
+enum can be declared beside the model or imported from another module.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> { </span><span style="color:#FFA657">Model</span><span style="color:#E6EDF3">, enum_column } </span><span style="color:#FF7B72">from</span><span style="color:#A5D6FF"> trb/orm</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">enum</span><span style="color:#FFA657"> OrderStatus</span></span>
+<span class="line"><span style="color:#FFA657">    Pending</span><span style="color:#FF7B72"> =</span><span style="color:#A5D6FF"> "PENDING"</span></span>
+<span class="line"><span style="color:#FFA657">    Completed</span><span style="color:#FF7B72"> =</span><span style="color:#A5D6FF"> "COMPLETED"</span></span>
+<span class="line"><span style="color:#FF7B72">end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">enum</span><span style="color:#FFA657"> FulfillmentPhase</span></span>
+<span class="line"><span style="color:#FFA657">    PendingReview</span></span>
+<span class="line"><span style="color:#FFA657">    ReadyToShip</span></span>
+<span class="line"><span style="color:#FF7B72">end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">class</span><span style="color:#FFA657"> Order</span><span style="color:#FF7B72"> &#x3C;</span><span style="color:#FFA657"> Model</span></span>
+<span class="line"><span style="color:#D2A8FF">    enum_column</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">:status</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">OrderStatus</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#D2A8FF">    enum_column</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">:phase</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">FulfillmentPhase</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">end</span></span>
+<span class="line"></span></code></pre>
+<p>Raw-value enums store their exact values. Ordinary enums store lower snake
+case names, so <code>PendingReview</code> is stored as <code>pending_review</code>. Model fields,
+writes, equality filters, projections and subqueries then use the enum type.
+The locked column decides whether the value can be <code>nil</code>. Reading a stored
+value that has no member returns an <code>InvalidData</code> error. Use <code>create</code> or <code>find</code>
+to obtain a model with a required enum column. Association scopes accept
+members such as <code>orders.where(status: OrderStatus::Completed)</code>. See the
+<a href="../fixtures/projects/sqlite-model-enums">SQLite enum example</a>.</p>
 <p>Build a read query from the model or its transaction scope. Equality filters
 accept scalar values (including <code>nil</code> for nullable columns), integer ranges
 and single-column subqueries.
