@@ -544,8 +544,37 @@ with <code>_id</code> appended if you omit <code>foreign_key</code>.</p>
 that post. A null key or a missing owner yields <code>nil</code>.
 <code>post.editor_query()</code> builds a fresh query in the post's transaction.
 With a null key, the query stays empty even after changing the limit.
-See the <a href="../fixtures/projects/sqlite-model-associations">SQLite association example</a>.
-Further association kinds, preloading and dependent writes remain open.</p>
+See the <a href="../fixtures/projects/sqlite-model-associations">SQLite association example</a>.</p>
+<p><code>has_one</code> stores the key on the related model, like <code>has_many</code>, but reads one
+optional row. The schema does not need a unique constraint. Reading an
+association with more than one matching row returns an <code>InvalidData</code> error.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">class</span><span style="color:#FFA657"> User</span><span style="color:#FF7B72"> &#x3C;</span><span style="color:#FFA657"> Model</span></span>
+<span class="line"><span style="color:#D2A8FF">    has_one</span><span style="color:#E6EDF3">(</span><span style="color:#FFA657">Profile</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#D2A8FF">    has_many</span><span style="color:#E6EDF3">(</span><span style="color:#FFA657">Post</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">end</span></span>
+<span class="line"></span></code></pre>
+<p><code>preload</code> reads an association for all selected owners with one further query
+and fills the same cache. Its optional second argument filters, orders or
+preloads the related rows.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> recent_users</span><span style="color:#E6EDF3">(): </span><span style="color:#FFA657">DbResult</span><span style="color:#FF7B72">&#x3C;</span><span style="color:#79C0FF">Array</span><span style="color:#FF7B72">&#x3C;</span><span style="color:#FFA657">User</span><span style="color:#FF7B72">>></span></span>
+<span class="line"><span style="color:#E6EDF3">    posts </span><span style="color:#FF7B72">:=</span><span style="color:#FFA657"> Post</span><span style="color:#E6EDF3">.</span><span style="color:#D2A8FF">where</span><span style="color:#E6EDF3">(published: </span><span style="color:#79C0FF">true</span><span style="color:#E6EDF3">).</span><span style="color:#D2A8FF">order</span><span style="color:#E6EDF3">(id: </span><span style="color:#79C0FF">:desc</span><span style="color:#E6EDF3">).</span><span style="color:#D2A8FF">preload</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">:comments</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#FFA657"> User</span><span style="color:#E6EDF3">.</span><span style="color:#D2A8FF">order</span><span style="color:#E6EDF3">(id: </span><span style="color:#79C0FF">:asc</span><span style="color:#E6EDF3">).</span><span style="color:#D2A8FF">limit</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">20</span><span style="color:#E6EDF3">).</span><span style="color:#D2A8FF">preload</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">:profile</span><span style="color:#E6EDF3">).</span><span style="color:#D2A8FF">preload</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">:posts</span><span style="color:#E6EDF3">, posts).</span><span style="color:#D2A8FF">all</span><span style="color:#E6EDF3">()</span></span>
+<span class="line"><span style="color:#FF7B72">end</span></span>
+<span class="line"></span></code></pre>
+<p>The association name must be a literal. A second <code>preload</code> of the same
+association replaces the first. The related query uses the owners' transaction;
+giving it a limit, an offset or its own transaction returns an <code>InvalidData</code>
+error. <code>count</code>, <code>exists?</code>, <code>pluck</code> and other reads that return no models skip
+preloads. The key must be a String, Integer, Float or Boolean column. SQLite's
+limit on bound values applies to the number of distinct keys.
+Preloading compares String keys exactly, so key columns need SQLite's default
+<code>BINARY</code> collation. A row that matches only through another collation, such as
+<code>NOCASE</code>, returns an <code>InvalidData</code> error instead of an incomplete association.</p>
+<p><code>user.posts.loaded?()</code> reports whether the value is cached. <code>load()</code> reads it
+like the property, and <code>reload()</code> queries again. A failed reload keeps the
+earlier value. See the
+<a href="../fixtures/projects/sqlite-model-preloads">SQLite preload example</a>.
+Associations through another model and dependent writes remain open.</p>
 <p>Map a String or Integer column to a domain enum with <code>enum_column</code>. The
 enum can be declared beside the model or imported from another module.</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> { </span><span style="color:#FFA657">Model</span><span style="color:#E6EDF3">, enum_column } </span><span style="color:#FF7B72">from</span><span style="color:#A5D6FF"> trb/orm</span></span>
@@ -574,8 +603,9 @@ to obtain a model with a required enum column. Association scopes accept
 members such as <code>orders.where(status: OrderStatus::Completed)</code>. See the
 <a href="../fixtures/projects/sqlite-model-enums">SQLite enum example</a>.</p>
 <p>Build a read query from the model or its transaction scope. Equality filters
-accept scalar values (including <code>nil</code> for nullable columns), integer ranges
-and single-column subqueries.
+accept scalar values (including <code>nil</code> for nullable columns), arrays, integer
+ranges and single-column subqueries. <code>Report.where(id: [2, 3])</code> matches either
+value, and an empty typed array matches no rows. Array elements cannot be <code>nil</code>.
 For example, <code>Report.where(id: 2...5)</code> includes 2, 3 and 4.
 <code>select(:id)</code> creates a typed subquery and preserves its filters, ordering,
 limit and offset. A transaction-scoped subquery requires the same outer
