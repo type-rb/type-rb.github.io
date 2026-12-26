@@ -673,6 +673,19 @@ A query with <code>distinct</code>, <code>order</code>, <code>limit</code>, <cod
 <code>InvalidData</code> error without changing any rows. MySQL does not count rows that
 already had the new values. See the
 <a href="../fixtures/projects/sqlite-model-writes">SQLite bulk write example</a>.</p>
+<p><code>find</code>, <code>find_by</code>, <code>where</code>, <code>exists?</code>, <code>create</code>, <code>update</code>, <code>with</code> and
+<code>update_all</code> also accept a newtype whose representation matches the column.
+This includes optional values, and Arrays in named conditions:</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">newtype</span><span style="color:#FFA657"> ProductId</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> Integer</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E6EDF3">parent: </span><span style="color:#FFA657">ProductId</span><span style="color:#FF7B72">?</span><span style="color:#FF7B72"> :=</span><span style="color:#79C0FF"> nil</span></span>
+<span class="line"><span style="color:#E6EDF3">products </span><span style="color:#FF7B72">:=</span><span style="color:#FF7B72"> try</span><span style="color:#FFA657"> Product</span><span style="color:#E6EDF3">.</span><span style="color:#D2A8FF">where</span><span style="color:#E6EDF3">(id: [</span><span style="color:#FFA657">ProductId</span><span style="color:#E6EDF3">.</span><span style="color:#D2A8FF">new</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">1</span><span style="color:#E6EDF3">), </span><span style="color:#FFA657">ProductId</span><span style="color:#E6EDF3">.</span><span style="color:#D2A8FF">new</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">2</span><span style="color:#E6EDF3">)]).</span><span style="color:#D2A8FF">all</span><span style="color:#E6EDF3">()</span></span>
+<span class="line"><span style="color:#E6EDF3">changed </span><span style="color:#FF7B72">:=</span><span style="color:#FF7B72"> try</span><span style="color:#FFA657"> Product</span><span style="color:#E6EDF3">.</span><span style="color:#D2A8FF">where</span><span style="color:#E6EDF3">(id: </span><span style="color:#FFA657">ProductId</span><span style="color:#E6EDF3">.</span><span style="color:#D2A8FF">new</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">3</span><span style="color:#E6EDF3">)).</span><span style="color:#D2A8FF">update_all</span><span style="color:#E6EDF3">(parent_id: parent)</span></span>
+<span class="line"></span></code></pre>
+<p>Models return the column type, so construct the newtype from a value that was
+read. A closed newtype can be written and compared, but only its factory
+creates one. <code>limit</code>, <code>offset</code> and ordinary functions stay nominal. See the
+<a href="../fixtures/projects/sqlite-model-newtypes">SQLite newtype example</a>.</p>
 <p>A nested <code>tx.transaction() do |inner| ... end</code> uses a savepoint. Catching an
 inner failure lets the outer transaction continue with its earlier changes.
 Unscoped model calls use their own connection. If a SQLite trigger or conflict
@@ -710,7 +723,10 @@ remains outside Ruby and Bun output coverage.</p>
 SQLite <code>JOBS_ADAPTER</code>. <code>--config PATH</code> selects the project explicitly,
 <code>--queue NAME</code> limits acquisition to one queue, and <code>--once</code> processes up to
 one eligible job. The initial worker dispatches Integer, String, Float and
-Boolean payload arguments to <code>perform</code> and records its outcome in SQLite.</p>
+Boolean payload arguments to <code>perform</code> and records its outcome in SQLite.
+A <code>perform</code> parameter can also be an open newtype of one of these types. The
+queue stores its representation, so jobs submitted before the parameter became
+a newtype remain readable. Closed and nested newtypes are rejected.</p>
 <p>Use the same project and SQLite adapter to manage its persistent queue:</p>
 <table>
 <thead>
