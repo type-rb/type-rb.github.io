@@ -160,8 +160,12 @@ that exact commit:</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">python3</span><span style="color:#A5D6FF"> tools/official-sources.py</span><span style="color:#79C0FF"> --reference-checkout</span><span style="color:#A5D6FF"> /path/to/type-rb</span><span style="color:#79C0FF"> --write</span></span>
 <span class="line"><span style="color:#FFA657">python3</span><span style="color:#A5D6FF"> tools/official-sources.py</span><span style="color:#79C0FF"> --reference-checkout</span><span style="color:#A5D6FF"> /path/to/type-rb</span><span style="color:#79C0FF"> --check</span></span>
 <span class="line"></span></code></pre>
-<p>The tool also regenerates <code>compiler/src/project/official_catalog.trb</code>. Never
-edit embedded source strings separately from the pinned bundle. Internal
+<p>The tool also regenerates <code>compiler/src/project/official_catalog.trb</code> and one
+module per source family under <code>compiler/src/project/official/</code>. Assign a new
+Native adapter to a family in <code>NATIVE_FAMILIES</code>, and split a family that grows
+far beyond the others: the reference compiler's String indexing makes checking
+a module quadratic in its size, which the compiler-closure unit test exercises.
+Never edit embedded source strings separately from the pinned bundle. Internal
 imports remain inaccessible to authored code; an authored path spelling does
 not confer compiler-owned source identity.</p>
 <p>The tool reads pinned Git objects instead of working files or the checkout's
