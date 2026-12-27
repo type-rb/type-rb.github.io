@@ -578,7 +578,7 @@ Preloading compares String keys exactly, so key columns need SQLite's default
 like the property, and <code>reload()</code> queries again. A failed reload keeps the
 earlier value. See the
 <a href="../fixtures/projects/sqlite-model-preloads">SQLite preload example</a>.
-Associations through another model and dependent writes remain open.</p>
+Associations through another model remain open.</p>
 <p>Map a String or Integer column to a domain enum with <code>enum_column</code>. The
 enum can be declared beside the model or imported from another module.</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> { </span><span style="color:#FFA657">Model</span><span style="color:#E6EDF3">, enum_column } </span><span style="color:#FF7B72">from</span><span style="color:#A5D6FF"> trb/orm</span></span>
@@ -612,7 +612,8 @@ by decimal digits within the exact range. Enum columns then match that value.
 Invalid UTF-8, other number formats and out-of-range values return an
 <code>InvalidData</code> error. So does a BLOB in a primary key or in a column that an
 association uses to find related rows, because SQLite treats it as different
-from equal text and a later write could change another row.</p>
+from equal text and a later write could change another row. In those columns,
+text for a Bytes value and text or a BLOB for a Boolean value are rejected too.</p>
 <p>Build a read query from the model or its transaction scope. Equality filters
 accept scalar values (including <code>nil</code> for nullable columns), arrays, integer
 ranges and single-column subqueries. <code>Report.where(id: [2, 3])</code> matches either
@@ -684,6 +685,70 @@ A query with <code>distinct</code>, <code>order</code>, <code>limit</code>, <cod
 <code>InvalidData</code> error without changing any rows. MySQL does not count rows that
 already had the new values. See the
 <a href="../fixtures/projects/sqlite-model-writes">SQLite bulk write example</a>.</p>
+<p><code>destroy</code> removes one model together with the related rows that its associations
+name with <code>dependent:</code>. <code>destroy_all</code> does the same for every selected row:</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">class</span><span style="color:#FFA657"> Post</span><span style="color:#FF7B72"> &#x3C;</span><span style="color:#FFA657"> Model</span></span>
+<span class="line"><span style="color:#D2A8FF">    has_many</span><span style="color:#E6EDF3">(</span><span style="color:#FFA657">Comment</span><span style="color:#E6EDF3">, dependent: </span><span style="color:#79C0FF">:destroy</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#D2A8FF">    has_many</span><span style="color:#E6EDF3">(</span><span style="color:#FFA657">Attachment</span><span style="color:#E6EDF3">, dependent: </span><span style="color:#79C0FF">:restrict</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> remove_post</span><span style="color:#E6EDF3">(post: </span><span style="color:#FFA657">Post</span><span style="color:#E6EDF3">): </span><span style="color:#FFA657">DbResult</span><span style="color:#FF7B72">&#x3C;</span><span style="color:#79C0FF">Boolean</span><span style="color:#FF7B72">></span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#E6EDF3"> post.</span><span style="color:#D2A8FF">destroy</span><span style="color:#E6EDF3">()</span></span>
+<span class="line"><span style="color:#FF7B72">end</span></span>
+<span class="line"></span></code></pre>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Related rows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>:destroy</code></td>
+<td>Destroyed one by one, following their own rules</td>
+</tr>
+<tr>
+<td><code>:delete</code></td>
+<td>Deleted with one statement, ignoring their own rules</td>
+</tr>
+<tr>
+<td><code>:nullify</code></td>
+<td>Their key is set to NULL. The column must be nullable; not available on <code>belongs_to</code></td>
+</tr>
+<tr>
+<td><code>:restrict</code></td>
+<td>Any related row stops the call with a <code>Constraint</code> error</td>
+</tr>
+</tbody>
+</table>
+<p>Rules run in declaration order, before the row itself is deleted, and apply only
+to rows that match the association's scope. Everything happens in one
+transaction. Inside <code>Database.transaction</code> a failed call restores its own
+changes and keeps your earlier ones.</p>
+<ul>
+<li><code>destroy</code> reads the row again by its primary key and follows its current
+associations, not the values in your model. It returns <code>false</code> when the row
+no longer exists.</li>
+<li>A row reached more than once is handled once, so circular rules finish.</li>
+<li><code>destroy_all</code> returns the number of selected rows that it deleted itself. It
+does not count rows removed by a rule, a trigger or a foreign key action.</li>
+<li>If a trigger keeps the row, or a related row that a rule had to change, the
+call returns a <code>Constraint</code> error and restores every row.</li>
+<li>If an earlier rule's trigger changes the row, later rules follow its new
+associations.</li>
+<li><code>delete</code> and <code>delete_all</code> ignore these rules.</li>
+</ul>
+<p><code>destroy</code>, <code>delete</code> and <code>update</code> return an <code>InvalidData</code> error on a model made
+with <code>new</code>, which has no stored row.</p>
+<p>Your database still checks its foreign keys. With <code>dependent: :destroy</code> or
+<code>:delete</code> on <code>belongs_to</code>, or with circular rules, a related row is deleted
+while another still refers to it. MySQL allows that only if the foreign key
+uses <code>ON DELETE SET NULL</code> or <code>ON DELETE CASCADE</code>. Models need a single primary
+key for <code>destroy</code>. MySQL can store <code>DECIMAL</code> keys that a Float rounds, so Float
+columns cannot be primary keys or rule keys for <code>destroy</code> there. Calling
+<code>destroy_all</code> on an association that uses such a key returns <code>InvalidData</code>. See the
+<a href="../fixtures/projects/sqlite-model-destroy">SQLite destroy example</a>.</p>
 <p><code>build</code> checks the same named values as <code>create</code> but does not write them. The
 result is a draft with one method, <code>save()</code>, which inserts it and returns the
 model. A draft keeps the columns you supplied. Leaving out a column uses its
