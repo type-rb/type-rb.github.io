@@ -241,8 +241,9 @@ conservative effects. Portable TypeRB code places separate core and outer
 boundaries, so a failed handler returns through the root middleware's <code>Next</code>
 while a failed root middleware abandons its remaining statements. HEAD response
 suppression remains part of the dispatcher.</p>
-<p>The QBE runtime isolates libc <code>setjmp</code>/<code>longjmp</code> in a callback trampoline;
-ordinary functions have no returns-twice call. Its immutable frame records the
+<p>The QBE runtime isolates libc <code>_setjmp</code>/<code>_longjmp</code> in a callback trampoline;
+ordinary functions have no returns-twice call. These forms leave the signal mask
+alone, so entering a recovery makes no system call. No signal handler unwinds. Its immutable frame records the
 previous scope, caller root count, closure and fallback before entering the
 callback. Both completion paths restore the scope and root count without saving
 a movable root-buffer pointer. Integer/pointer and Float callbacks have distinct
