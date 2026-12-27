@@ -747,8 +747,9 @@ while another still refers to it. MySQL allows that only if the foreign key
 uses <code>ON DELETE SET NULL</code> or <code>ON DELETE CASCADE</code>. Models need a single primary
 key for <code>destroy</code>. MySQL can store <code>DECIMAL</code> keys that a Float rounds, so Float
 columns cannot be primary keys or rule keys for <code>destroy</code> there. Calling
-<code>destroy_all</code> on an association that uses such a key returns <code>InvalidData</code>. See the
-<a href="../fixtures/projects/sqlite-model-destroy">SQLite destroy example</a>.</p>
+<code>destroy_all</code>, <code>delete_all</code> or <code>update_all</code> through an association whose key
+holds such a value returns <code>InvalidData</code>, because the rows could belong to
+another parent. See the <a href="../fixtures/projects/sqlite-model-destroy">SQLite destroy example</a>.</p>
 <p><code>build</code> checks the same named values as <code>create</code> but does not write them. The
 result is a draft with one method, <code>save()</code>, which inserts it and returns the
 model. A draft keeps the columns you supplied. Leaving out a column uses its
