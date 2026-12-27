@@ -460,8 +460,12 @@ The ORM decodes temporal fields itself. Unsupported options produce
 <code>find</code>, <code>count</code>, <code>create</code>, <code>update</code>, <code>delete</code> and transaction rollback.
 Writes reload the row on the same session. A connection failure during
 commit can leave the outcome unknown. Check the stored state before deciding
-whether to retry. The driver does not replay the operation. MySQL currently
-requires Go output. Native executable linking and the other output modes
+whether to retry. The driver does not replay the operation.</p>
+<p>Draft writes that run several statements outside your own transaction start
+again when MySQL ends them to resolve a deadlock. A deadlock or lock timeout
+inside <code>Database.transaction</code> ends the whole transaction: later operations in
+it fail, and nothing is committed even if the block ignores the error.</p>
+<p>MySQL currently requires Go output. Native executable linking and the other output modes
 remain unsupported.</p>
 <h3 id="sqlite-models">SQLite models</h3>
 <p>Native projects can declare a class derived from the official <code>Model</code> and
@@ -680,7 +684,43 @@ A query with <code>distinct</code>, <code>order</code>, <code>limit</code>, <cod
 <code>InvalidData</code> error without changing any rows. MySQL does not count rows that
 already had the new values. See the
 <a href="../fixtures/projects/sqlite-model-writes">SQLite bulk write example</a>.</p>
-<p><code>find</code>, <code>find_by</code>, <code>where</code>, <code>exists?</code>, <code>create</code>, <code>update</code>, <code>with</code> and
+<p><code>build</code> checks the same named values as <code>create</code> but does not write them. The
+result is a draft with one method, <code>save()</code>, which inserts it and returns the
+model. A draft keeps the columns you supplied. Leaving out a column uses its
+database default, and <code>nil</code> stores SQL NULL. A draft from
+<code>Report.using(tx).build(...)</code> is written in that transaction and cannot be
+written after it ends. Every operation below follows the same rule.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> import_products</span><span style="color:#E6EDF3">(rows: </span><span style="color:#79C0FF">Array</span><span style="color:#FF7B72">&#x3C;</span><span style="color:#FFA657">Row</span><span style="color:#FF7B72">></span><span style="color:#E6EDF3">): </span><span style="color:#FFA657">DbResult</span><span style="color:#FF7B72">&#x3C;</span><span style="color:#79C0FF">Integer</span><span style="color:#FF7B72">></span></span>
+<span class="line"><span style="color:#E6EDF3">    drafts </span><span style="color:#FF7B72">:=</span><span style="color:#E6EDF3"> rows.</span><span style="color:#D2A8FF">map</span><span style="color:#E6EDF3"> { </span><span style="color:#FF7B72">|</span><span style="color:#E6EDF3">row</span><span style="color:#FF7B72">|</span><span style="color:#FFA657"> Product</span><span style="color:#E6EDF3">.</span><span style="color:#D2A8FF">build</span><span style="color:#E6EDF3">(name: row.</span><span style="color:#D2A8FF">name</span><span style="color:#E6EDF3">, price: row.</span><span style="color:#D2A8FF">price</span><span style="color:#E6EDF3">) }</span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#FFA657"> Product</span><span style="color:#E6EDF3">.</span><span style="color:#D2A8FF">upsert_all</span><span style="color:#E6EDF3">(drafts, unique_by: [</span><span style="color:#79C0FF">:name</span><span style="color:#E6EDF3">], update: [</span><span style="color:#79C0FF">:price</span><span style="color:#E6EDF3">])</span></span>
+<span class="line"><span style="color:#FF7B72">end</span></span>
+<span class="line"></span></code></pre>
+<ul>
+<li><code>Product.insert_all(drafts)</code> inserts every draft or none, and returns the
+number of rows. Drafts may supply different columns.</li>
+<li><code>Product.insert_if_absent(draft, unique_by: [:name])</code> returns <code>true</code> when it
+inserted the row and <code>false</code> when a row with those values already exists. It
+also returns <code>false</code> when a SQLite trigger skips the row with <code>RAISE(IGNORE)</code>.</li>
+<li><code>draft.upsert(unique_by: [:name], update: [:price])</code> inserts the draft or
+updates the listed columns of the existing row, and returns the model.</li>
+<li><code>Product.upsert_all(drafts, unique_by: ..., update: ...)</code> applies the drafts
+in order. It writes all of them or none, and returns the number of drafts,
+including any that updated the same row.</li>
+</ul>
+<p><code>unique_by</code> names one primary key or unique constraint from the schema lock,
+with its columns in the lock's order. <code>update</code> names at least one column that
+is neither generated nor part of the primary key. Both are arrays of literal
+symbols or strings. Only the named constraint counts as a conflict; breaking
+any other one returns a <code>Constraint</code> error. SQL NULL never conflicts. The draft
+must supply every column in <code>unique_by</code> and <code>update</code>, and <code>update</code> cannot
+repeat a <code>unique_by</code> column. Otherwise the result is an <code>InvalidData</code> error.
+The drafts in one call must share a transaction scope.</p>
+<p>Single-row writes read the stored row back into the model. If it holds a value
+that the model cannot represent, such as a database default outside an enum,
+the call returns an error although the row was written. Inside
+<code>Database.transaction</code> you can still roll it back. See the
+<a href="../fixtures/projects/sqlite-model-drafts">SQLite draft example</a>.</p>
+<p><code>find</code>, <code>find_by</code>, <code>where</code>, <code>exists?</code>, <code>build</code>, <code>create</code>, <code>update</code>, <code>with</code> and
 <code>update_all</code> also accept a newtype whose representation matches the column.
 This includes optional values, and Arrays in named conditions:</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">newtype</span><span style="color:#FFA657"> ProductId</span><span style="color:#FF7B72"> =</span><span style="color:#79C0FF"> Integer</span></span>
@@ -1136,7 +1176,7 @@ implicit conversion or unchecked evaluation is introduced.</p>
 nonblocking read boundary, exact flag restoration and deterministic regressions.</p>
 </article>
 				<footer class="docs-footer">
-					<span>TypeRB 0.5.0-alpha.5</span>
+					<span>TypeRB 0.5.0-alpha.6</span>
 					<a href="https://github.com/type-rb/type-rb/blob/main/docs/native-cli.md">Edit this page on GitHub</a>
 				</footer>
 			</main>

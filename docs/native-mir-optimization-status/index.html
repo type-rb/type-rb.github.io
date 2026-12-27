@@ -260,6 +260,40 @@ duplication with explicit length and, where useful, storage-identity guards.
 The original checked path handles short or aliased Arrays. Cloned values,
 calls, origins and edge arguments remain canonical MIR. Expansion is limited
 per function and disabled for large modules to bound compiler cost.</li>
+<li><code>compiler/src/mir/passes/array_loop_offsets.trb</code>: the same duplication for
+accesses at <code>base + index</code> in an innermost loop, such as <code>row * width + column</code>.
+The base may be a value from outside the loop or a short addition, subtraction
+and multiplication expression over such values. A first guard admits only small
+nonnegative operands, so evaluating that expression before the loop cannot
+introduce a failure. A second guard checks <code>0 &lt;= base</code> and compares the loop
+bound with the length left after the base. The original loop handles every
+other case in its original order, including negative indexes and failures.</li>
+<li><code>compiler/src/mir/analysis/array_offsets.trb</code>: the matching proof, rebuilt from
+the guard alone. It removes the bounds check of the access and the range check
+of the addition producing its index.</li>
+<li><code>compiler/src/mir/analysis/array_conditions.trb</code>: accesses whose index a branch
+on every path has compared with the same Array's length need no second check.
+The search follows blocks with one incoming edge, ends at anything that could
+change a length, and requires an index known to be nonnegative.</li>
+<li><code>compiler/src/mir/passes/constant_globals.trb</code>: reads of an immutable global
+whose initializer produces one literal use that literal, including nonnegative
+Integer arithmetic over earlier constants. Initializers still run, and other
+code that initialization can reach keeps its checked reads.</li>
+<li><code>compiler/src/mir/passes/nullable_values.trb</code>: an optional whose payload is
+already a managed reference shares its address. The mark is part of the
+instruction, so effect summaries and root plans see no allocation; the
+verifier checks it against the payload type.</li>
+<li><code>compiler/src/mir/passes/small_calls.trb</code>: bounded expansion of short acyclic
+bodies that read or store fields without allocating or calling. Growth per
+caller is limited. Scalar helpers keep their separate inline plans.</li>
+<li><code>compiler/src/mir/passes/recursive_exits.trb</code>: a self-recursive function copies
+its leading tests and immediate returns to each of its own calls, once. The
+remaining call and every other operation stay ordinary canonical MIR.</li>
+<li><code>compiler/src/mir/passes/boolean_edges.trb</code>: short-circuit joins forward to the
+target that a known Boolean selects. A value rebound along the path is unknown.</li>
+<li><code>compiler/src/mir/analysis/reachability.trb</code> also finds the functions that an
+initializer can reach. Only those test whether a global is ready; an indirect
+call reachable from an initializer includes every callable target.</li>
 <li><code>compiler/src/mir/analysis/array_values.trb</code>: primitive load reuse and store
 forwarding within one block. SSA identity alone never proves disjoint storage;
 intervening writes need an independently verified identity guard. Normalized
@@ -441,7 +475,7 @@ boundaries stay open in the <a href="https://github.com/type-rb/type-rb/blob/mai
 This does not establish complete function-value coverage or a public callable ABI.</p>
 </article>
 				<footer class="docs-footer">
-					<span>TypeRB 0.5.0-alpha.5</span>
+					<span>TypeRB 0.5.0-alpha.6</span>
 					<a href="https://github.com/type-rb/type-rb/blob/main/docs/native-mir-optimization-status.md">Edit this page on GitHub</a>
 				</footer>
 			</main>
