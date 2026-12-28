@@ -407,6 +407,9 @@ shutdown timeout; omitted fields use the portable defaults.</p>
 <span class="line"><span style="color:#FF7B72">	return</span></span>
 <span class="line"><span style="color:#FF7B72">end</span></span>
 <span class="line"></span></code></pre>
+<p>A Native server handles one request at a time. Set <code>TYPE_RB_WEB_PROCESSES</code> to serve
+the same address from several processes, which do not share variables; see
+<a href="/docs/native-network/#several-processes">several processes</a>.</p>
 <p>Construct response cookies directly with <code>ResponseCookie.new(name: ..., value: ...)</code>; omit <code>attributes</code> when no cookie attributes are needed.</p>
 </article>
 				<footer class="docs-footer">
