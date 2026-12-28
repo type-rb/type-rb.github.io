@@ -938,6 +938,40 @@ left alone. A separate handler process verifies the running job ID and its
 owner before loading the payload from SQLite. The CLI never passes payloads
 on the command line. The SQLite driver uses the same module versions and
 checksums as generated Go applications.</p>
+<h3 id="mysql-jobs-in-generated-go">MySQL Jobs in generated Go</h3>
+<p>In Go mode, <code>SQLDialect::MySQL</code> keeps the queue in MySQL 8.4. Give
+<code>source_environment</code> a variable that holds the kind of source described in
+<a href="#mysql-models-in-generated-go">MySQL models in generated Go</a>. The <code>trbn jobs</code>
+commands work as they do with SQLite. The queue and the ORM choose their
+databases separately.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#79C0FF">JOBS_ADAPTER</span><span style="color:#E6EDF3">: </span><span style="color:#FFA657">JobAdapter</span><span style="color:#FF7B72"> :=</span><span style="color:#FFA657"> SQLAdapter</span><span style="color:#E6EDF3">.</span><span style="color:#D2A8FF">new</span><span style="color:#E6EDF3">(</span></span>
+<span class="line"><span style="color:#E6EDF3">    dialect: </span><span style="color:#FFA657">SQLDialect</span><span style="color:#E6EDF3">::</span><span style="color:#79C0FF">MySQL</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#E6EDF3">    source_environment: </span><span style="color:#A5D6FF">"JOBS_DATABASE_URL"</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#E6EDF3">)</span></span>
+<span class="line"></span></code></pre>
+<p>The dialect selects the driver during checking, so declare <code>JOBS_ADAPTER</code> with a
+direct <code>SQLAdapter.new</code> call and write the dialect as a member of <code>SQLDialect</code>.
+A computed dialect, PostgreSQL, and MySQL in any other mode are errors in
+<code>check</code> and <code>build</code>.</p>
+<ul>
+<li>Several workers can share one queue. Each claims a job in a short transaction
+that passes over jobs that another worker is claiming. The handler starts
+after that transaction commits.</li>
+<li>Delivery is at least once. A worker that disappears leaves its job running
+until the lease expires, and another worker then runs it again. All workers
+that use one <code>trb_jobs</code> table need the same <code>lease_timeout</code>, even for different
+queue names. It must be at least one second.</li>
+<li>Enqueueing uses its own connection. It is not part of a
+<code>Database.transaction</code> block and remains if that block rolls back.</li>
+<li>A connection failure during enqueue can leave the outcome unknown. The
+driver does not repeat the insert.</li>
+<li>Times are stored in UTC, whatever the server's time zone is. When the <code>trb</code>
+compiler's programs share the table, their sessions must also use UTC.</li>
+<li>The first enqueue or worker creates <code>trb_jobs</code> if it is missing. Where they
+lack the privilege to create tables, create it in advance. Producers need
+INSERT on the table. Workers need SELECT, UPDATE and DELETE.</li>
+</ul>
+<h3 id="sqlite-in-native-mode">SQLite in Native mode</h3>
 <p>In Native mode, SQLite Jobs links the pinned static bundle beside QBE in <code>sqlite/</code> or from
 <code>TRBN_SQLITE_LIB_DIR</code>. A development checkout can build the bundle with
 <code>python3 tools/build-sqlite-dependencies.py --output bin/sqlite</code>.</p>
