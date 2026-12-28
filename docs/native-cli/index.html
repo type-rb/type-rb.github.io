@@ -226,8 +226,12 @@ record with Float totals and averages.</p>
 supported payload types. For example, a parser can accept a
 <code>String?</code> and return <code>Result&lt;Integer, String&gt;</code>. Callers can use <code>try</code> to
 propagate an error or <code>case</code> to handle <code>Ok(value)</code> and <code>Err(error)</code>.
-Hashes keyed by String or Integer support literals, reads, writes,
-<code>fetch</code>, <code>key?</code>, <code>size</code> and <code>empty?</code> with supported value types.
+Hashes keyed by String or Integer support literals, reads, writes, iteration
+and their methods with supported value types. TypeRB leaves the enumeration
+order unspecified; generated Go visits the keys in ascending order.
+<code>Digest</code>, <code>HMAC</code> and <code>SecureCompare</code> use the Go standard library, so a request
+handler can verify a signed header. Middleware can attach a typed value with
+<code>ContextKey&lt;T&gt;</code> for the handler to read.
 Go applications and tests can use module constants and mutable file-level
 bindings with supported Go output types. Imports determine initializer order.
 For example, a catalog can initialize a pricing record once and use a
