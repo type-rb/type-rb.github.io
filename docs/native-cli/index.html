@@ -549,6 +549,13 @@ that post. A null key or a missing owner yields <code>nil</code>.
 <code>post.editor_query()</code> builds a fresh query in the post's transaction.
 With a null key, the query stays empty even after changing the limit.
 See the <a href="../fixtures/projects/sqlite-model-associations">SQLite association example</a>.</p>
+<p>SQLite compares foreign keys with the collation of the column they name.
+Associations and <code>dependent:</code> rules do the same, whatever collation the foreign
+key column has: with a <code>BINARY</code> referenced column, <code>'a'</code> and <code>'A'</code> are different
+owners, and with a <code>NOCASE</code> one they are the same. Give both columns the same
+collation if you can. With different ones, finding the related rows of an owner
+uses an index only if that index has the referenced column's collation. See the
+<a href="../fixtures/projects/sqlite-model-collations">SQLite collation example</a>.</p>
 <p><code>has_one</code> stores the key on the related model, like <code>has_many</code>, but reads one
 optional row. The schema does not need a unique constraint. Reading an
 association with more than one matching row returns an <code>InvalidData</code> error.</p>
@@ -571,9 +578,11 @@ giving it a limit, an offset or its own transaction returns an <code>InvalidData
 error. <code>count</code>, <code>exists?</code>, <code>pluck</code> and other reads that return no models skip
 preloads. The key must be a String, Integer, Float or Boolean column. SQLite's
 limit on bound values applies to the number of distinct keys.
-Preloading compares String keys exactly, so key columns need SQLite's default
-<code>BINARY</code> collation. A row that matches only through another collation, such as
-<code>NOCASE</code>, returns an <code>InvalidData</code> error instead of an incomplete association.</p>
+Preloading compares String keys exactly. If the referenced column uses another
+collation, such as <code>NOCASE</code>, a row whose key is spelled differently returns an
+<code>InvalidData</code> error instead of an incomplete association.
+For <code>belongs_to</code> with a String key, a second query checks the keys that found no
+row.</p>
 <p><code>user.posts.loaded?()</code> reports whether the value is cached. <code>load()</code> reads it
 like the property, and <code>reload()</code> queries again. A failed reload keeps the
 earlier value. See the
