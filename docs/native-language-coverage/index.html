@@ -185,6 +185,37 @@ Then regenerate all public views from that same reviewed registry:</p>
 entries when behavior changes, preserving their stated scope and separating
 snapshot evidence from ordinary support. A Pages capability update needs no
 formal benchmark rerun when runtime benchmark evidence has not changed.</p>
+<h4 id="resuming-a-local-comparison">Resuming a local comparison</h4>
+<p>For a complete two-compiler run, choose a new, private scratch directory. To
+release a shared validation lock between batches, supply the command that
+normally acquires it as a prefix <strong>after</strong> all coverage options. For example,
+when <code>validation-runner --run COMMAND...</code> is the local wrapper:</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">python3</span><span style="color:#A5D6FF"> tools/native-language-coverage.py</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  --native</span><span style="color:#A5D6FF"> bin/trbn</span><span style="color:#79C0FF"> --reference</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$REFERENCE</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF"> --reference-ast</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$AST</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF"> --jobs</span><span style="color:#79C0FF"> 3</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  --batch-dir</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$SCRATCH</span><span style="color:#A5D6FF">/language"</span><span style="color:#79C0FF"> --batch-size</span><span style="color:#79C0FF"> 200</span><span style="color:#FF7B72"> \</span></span>
+<span class="line"><span style="color:#79C0FF">  --batch-runner</span><span style="color:#A5D6FF"> validation-runner</span><span style="color:#79C0FF"> --run</span><span style="color:#FF7B72"> ></span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$SCRATCH</span><span style="color:#A5D6FF">/report.json"</span></span>
+<span class="line"></span></code></pre>
+<p>The coordinator waits for one wrapper at a time. Each invocation covers at
+most <code>--batch-size</code> cases (default 200). It pauses briefly between invocations
+to let waiting processes run. Lock scheduling does not guarantee FIFO order.
+Keep wrapper output on stderr and reserve stdout for the final report. Omit
+<code>--batch-runner</code> to checkpoint in one process without releasing an outer lock.
+The ordinary one-shot command and CI need no scratch directory or runner.</p>
+<p>After interruption, repeat the command with the same inputs. Each complete
+batch contains the observed paths in registry order. A change to a compiler,
+pin, AST sources, registry (including attached files), harness, checking mode,
+parallelism, batch size, host platform or toolchain requires a fresh directory.
+The runner must preserve those inputs. Missing batches run on resume. Timeouts,
+launch errors and incomplete builds are retried at case granularity. Ordinary
+mismatches are compared again without rerunning the compilers. Use
+<code>--merge-only</code> in place of the runner to verify the complete set without
+executing any cases. Both paths apply the normal expectations and parity
+rules on every merge. Neither accepts a partial result as a full report.</p>
+<p>Only a successful comparison removes the checkpoints. The first transient
+failure per case remains in <code>first-failures.json</code> for diagnosis even after a
+successful retry. The merge prints the affected case IDs and log path to stderr.
+Retain that evidence with the failure log. Use a different
+empty directory for the next run.</p>
 <h2 id="feature-delivery-contract">Feature delivery contract</h2>
 <p>Work within the active milestone and record exact reference/Native identities,
 semantics and coverage in each cohesive PR. Register new semantic scope or material
