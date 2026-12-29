@@ -443,6 +443,74 @@ current directory when no source is given, upwards for <code>trbconfig.jsonc</co
 A discovered configuration selects the project. <code>--config PATH</code> explicitly
 selects one. <code>--mode</code> may select a standalone mode; it cannot override a
 configured build. <code>repl --mode trb</code> can explicitly select a REPL mode.</p>
+<h3 id="react-and-jsx-in-typescript-projects">React and JSX in TypeScript projects</h3>
+<p>Use a TypeScript project with the browser runtime. Import the React platform
+package in each file containing JSX. Run <code>trb install</code> and <code>trb build</code>, then
+point the browser bundler at <code>trb/entry/application/main.ts</code> under <code>outDir</code>.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> { </span><span style="color:#FFA657">ReactNode</span><span style="color:#E6EDF3">, mount } </span><span style="color:#FF7B72">from</span><span style="color:#A5D6FF"> trb/platform/typescript/react</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">record</span><span style="color:#FFA657"> CardProps</span></span>
+<span class="line"><span style="color:#E6EDF3">	label: </span><span style="color:#79C0FF">String</span></span>
+<span class="line"><span style="color:#FF7B72">end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> Card</span><span style="color:#E6EDF3">(props: </span><span style="color:#FFA657">CardProps</span><span style="color:#E6EDF3">): </span><span style="color:#FFA657">ReactNode</span></span>
+<span class="line"><span style="color:#FF7B72">	return</span><span style="color:#FF7B72"> &#x3C;</span><span style="color:#E6EDF3">strong</span><span style="color:#FF7B72">></span><span style="color:#E6EDF3">{props.</span><span style="color:#D2A8FF">label</span><span style="color:#E6EDF3">}</span><span style="color:#FF7B72">&#x3C;/</span><span style="color:#E6EDF3">strong</span><span style="color:#FF7B72">></span></span>
+<span class="line"><span style="color:#FF7B72">end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> main</span><span style="color:#E6EDF3">()</span></span>
+<span class="line"><span style="color:#D2A8FF">	mount</span><span style="color:#E6EDF3">(</span><span style="color:#FF7B72">&#x3C;</span><span style="color:#FFA657">Card</span><span style="color:#E6EDF3"> label</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">"Hello"</span><span style="color:#FF7B72"> /></span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">"root"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">end</span></span>
+<span class="line"></span></code></pre>
+<p>Provide an element with the selected id in the host page. Managed projects
+request <code>react</code> and <code>react-dom</code> plus development declarations <code>@types/react</code>
+and <code>@types/react-dom</code>. The official package specifies <code>latest</code>. Use the
+application's package manager lockfile for repeatable installations.</p>
+<p>Lowercase tags denote intrinsic elements. Capitalized tags resolve to local
+or imported TypeRB functions returning <code>ReactNode</code> with zero parameters or
+one props record. Nullable fields may be omitted. A component receiving
+nested JSX needs a <code>children</code> field. Public components receive named props
+in TypeScript. A public props record defined alongside the component is
+available to consumers as an exported type. Props support scalar values,
+React nodes and events, nullable values, arrays, and unions whose alternatives
+can be distinguished in JavaScript. Callback arguments and results must be
+directly usable in JavaScript at this public boundary. A library build rejects
+unsupported public signatures. An application omits them from module exports.</p>
+<p>Within an application, components can also pass records, lists of records,
+enums, state handles, string literal choices and callbacks taking records or
+nullable values. React reserves <code>key</code>. A component cannot declare it as a
+props field. Unions with ambiguous alternatives such as two array types are
+unsupported.</p>
+<p>Quoted attributes use TypeRB string escapes. For example, <code>title=&quot;a&amp;amp;b&quot;</code>
+passes the seven characters <code>a&amp;amp;b</code>. Child text follows JSX rules instead.
+Intrinsic attributes such as <code>style</code> convert records and string-keyed hashes
+to JavaScript objects, including nested values. Unsupported representations
+such as user classes, enums and non-string hash keys cause a build error.</p>
+<p>Attribute names keep their spelling, including <code>className</code>, <code>onClick</code>,
+<code>onChange</code>, <code>onSubmit</code>, <code>onKeyDown</code> and <code>onKeyUp</code>. The event types are
+<code>MouseEvent</code>, <code>ChangeEvent</code>, <code>FormEvent</code> and <code>KeyboardEvent</code>. The callback
+receives the original event. <code>use_state(initial)</code> provides <code>value</code> and
+<code>set(next)</code>. Follow React's Rules of Hooks. TypeRB preserves the call sites
+and does not diagnose conditional hook calls.</p>
+<p>The application driver loads one self-contained <code>bundle.tsx</code> when the entry
+reaches JSX. All components in that bundle share one initialization of the
+application globals. A directly loaded module still has its own state.
+The reference compiler imports other generated modules. Native instead
+bundles reachable functions in each output, so a module calling a function
+that contains JSX can also have the <code>.tsx</code> extension. Ordinary TypeScript
+modules keep <code>.ts</code>.</p>
+<p>The CLI records output checksums under the project's <code>.trb</code> directory. If a
+module changes extension, the previous file must match the recorded bytes.
+Move any hand-written files outside the generated paths before rebuilding.
+A missing receipt or a local edit prevents automatic removal. Rebuilding the
+same output path can overwrite it even if the metadata has been cleared.
+On an extension change, move any occupied destination out of the way too.</p>
+<p>Automatic declaration indexing and native compound components such as
+<code>Table.Row</code> need an external component adapter. The current provider checks
+TypeRB components and emits a diagnostic for unresolved component names.
+The formatter may preserve braces on a string attribute or a separate closing
+tag for an empty child expression where the reference formatter simplifies it.
+The React project tests cover a subset of <code>language.jsx</code>. Complete shared
+contract and release qualification remain open.</p>
 <h3 id="mysql-models-in-generated-go">MySQL models in generated Go</h3>
 <p>The <a href="../tools/fixtures/mysql-reports/trbconfig.jsonc">reports project</a> uses
 a committed MySQL schema lock. Set <code>mode</code> to <code>go</code>, select <code>mysql</code> in both
@@ -1037,7 +1105,8 @@ The emitted module imports each reachable function from its declared package.
 Rerun install after editing a catalog. Even a frozen installation can refresh
 the local declaration checksums without changing the portable package lock.
 Automatic declaration-file indexing, imported object and generic signatures,
-JSX, Promise conversion and runtime adapters remain separate work.</p>
+JSX declaration adapters for npm components, Promise conversion and runtime
+adapters remain separate work.</p>
 <p>Git requirements accept exact semantic-version tags, <code>latest</code> (the greatest
 semantic-version tag), or a commit revision. Exact refs retain short versions
 and build metadata, such as <code>v1.2</code> and <code>v1.2.3+build.9</code>; version precedence is
@@ -1161,7 +1230,7 @@ Unsupported or incomplete input is rejected before that file is written; in the
 editor it remains unchanged for normal diagnostics. File indentation uses tabs;
 the REPL uses two spaces.</p>
 <p>Full reference formatting remains incomplete: project-aware import
-canonicalization, native-language islands, percent/heredoc/JSX literals and
+canonicalization, native-language islands, percent and heredoc literals and
 spellings not accepted by the Native parser still need qualification. In
 particular, raw multiline quoted strings, exponent/base numeric spellings and
 keyword Hash labels
