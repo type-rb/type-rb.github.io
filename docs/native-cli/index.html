@@ -337,7 +337,11 @@ and ORM support. See the
 <a href="/docs/tutorials/web-orm-jobs/">report API tutorial</a> for the runnable paths.</p>
 <p>Run the project with <code>trb run</code>. Ruby uses <code>ruby</code> on <code>PATH</code>. TypeScript
 uses the configured <code>typescript.runtime</code>, which defaults to Node. Bun
-projects use <code>bun run</code>. Browser projects produce a TypeScript entry for
+projects use <code>bun run</code>. For a configured project using npm imports,
+<code>trb run</code> and <code>trb test</code> load the same declaration index as <code>trb check</code>.
+They execute a temporary module under the project's <code>.trb</code> directory so
+the runtime can find local packages. The directory must be writable and
+must not be a symbolic link. Browser projects produce a TypeScript entry for
 an application or bundler and report an error for process execution.
 A standalone entry can import local files and select its runtime explicitly.</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> run</span><span style="color:#79C0FF"> --mode</span><span style="color:#A5D6FF"> ruby</span><span style="color:#A5D6FF"> report.trb</span></span>
@@ -504,13 +508,29 @@ Move any hand-written files outside the generated paths before rebuilding.
 A missing receipt or a local edit prevents automatic removal. Rebuilding the
 same output path can overwrite it even if the metadata has been cleared.
 On an extension change, move any occupied destination out of the way too.</p>
-<p>Automatic declaration indexing and native compound components such as
-<code>Table.Row</code> need an external component adapter. The current provider checks
-TypeRB components and emits a diagnostic for unresolved component names.
+<p>Named React components from npm can use indexed props, including fields
+declared by a package adapter. Required and optional fields may appear in
+either order. A required field typed as <code>string | undefined</code> is present
+with value <code>undefined</code> when passed <code>nil</code>. Optional fields defaulted to
+<code>nil</code> are omitted. A handler that makes a browser request can be passed
+to a <code>() =&gt; void</code> prop. Compound names such as <code>Table.Row</code> are still
+unsupported.
 The formatter may preserve braces on a string attribute or a separate closing
 tag for an empty child expression where the reference formatter simplifies it.
 The React project tests cover a subset of <code>language.jsx</code>. Complete shared
 contract and release qualification remain open.</p>
+<h3 id="browser-requests-in-typescript">Browser requests in TypeScript</h3>
+<p>Import <code>HttpClient</code> and <code>RequestError</code> from <code>trb/platform/typescript/browser</code>.
+A call to <code>client.request(path)</code> uses Fetch. The method defaults to GET and
+accepts named method, query, headers, body and timeout_milliseconds arguments.
+HTTP error statuses are still responses. Transport errors distinguish
+network failure, abort and timeout. Use <code>try raw.json&lt;Array&lt;Item&gt;&gt;()</code> on
+the raw response to decode a typed body. Invalid UTF-8, malformed JSON and
+schema errors yield a contract error carrying the raw response.</p>
+<p>The emitter propagates asynchronous calls to the enclosing functions. Use
+a callback for requests in React. Requests during rendering and global
+initialization are unsupported. Browser file selection, ambient cancellation
+and additional response formats are outside this slice.</p>
 <h3 id="mysql-models-in-generated-go">MySQL models in generated Go</h3>
 <p>The <a href="../tools/fixtures/mysql-reports/trbconfig.jsonc">reports project</a> uses
 a committed MySQL schema lock. Set <code>mode</code> to <code>go</code>, select <code>mysql</code> in both
@@ -1072,7 +1092,16 @@ This refreshes its checksum with the encoding used by the Go implementation.</p>
 Its registry and offline settings apply to that invocation. Managed TypeScript
 builds also write the manifest beside the generated source in <code>outDir</code>.
 With <code>&quot;packageManagement&quot;: &quot;external&quot;</code>, the host project manages its own npm
-manifest and installation.</p>
+manifest and installation. Projects with npm dependencies must still make
+TypeScript 7.0.2 available to <code>trb install</code>, even with external management.
+Add <code>&quot;typescript&quot;: &quot;7.0.2&quot;</code> to the host's <code>devDependencies</code>, install the
+host dependencies and rerun <code>trb install</code>. Installation runs the indexer
+with Node for npm or Bun for Bun. It reads declared dependencies and imported
+subpaths (including test imports), applies declaration adapters and replaces
+<code>.trb/native-types.json</code> only after the full version 7 index succeeds.</p>
+<p>Check and build read this index on the first npm import. A missing or stale
+index is reported at the import. The editor reuses the decoded index while
+its contents are unchanged. None of these commands run the indexer.</p>
 <p>A TypeScript package can declare <code>&quot;declarationAdapters&quot;: {&quot;typescript&quot;: &quot;declarations/typescript.json&quot;}</code> beside its native dependencies. Install
 validates the Protocol v2 modules, exports, supporting records and bridge
 metadata. Each module must belong to a declared dependency or its subpath.
@@ -1099,14 +1128,42 @@ The JSON report and explicit adapter test runner remain separate work.</p>
 <span class="line"><span style="color:#E6EDF3">}</span></span>
 <span class="line"></span></code></pre>
 <p>Use <code>import { render } from &quot;sample-text&quot;</code> in a configured TypeScript project.
-Project check and build support direct functions with fixed, required
-<code>String</code>, <code>Integer</code> and <code>Boolean</code> parameters and scalar or <code>Void</code> results.
-The emitted module imports each reachable function from its declared package.
+The compiler expands imported names and their referenced types on demand.
+The supported declarations include functions with explicit type arguments,
+opaque class constructors, React components, records with optional fields
+and aliases for unions discriminated by literal fields. TypeScript
+<code>number</code> maps to <code>Float</code>. A trailing optional parameter with a nullable
+indexed type may be omitted. For <code>label(text?: string)</code>, calling <code>label()</code>
+passes zero arguments and <code>label(nil)</code> passes one <code>undefined</code> argument.
+An explicit <code>nil</code> passes <code>null</code> when the type also accepts <code>null</code>.
 Rerun install after editing a catalog. Even a frozen installation can refresh
-the local declaration checksums without changing the portable package lock.
-Automatic declaration-file indexing, imported object and generic signatures,
-JSX declaration adapters for npm components, Promise conversion and runtime
-adapters remain separate work.</p>
+the local declaration checksums without changing the portable package lock.</p>
+<p>For example, the public TanStack Query adapter uses a generic options record
+with a <code>queryFn</code> callback. Its <code>result_to_promise_rejection</code> bridge resolves
+a successful TypeRB result to its public value and rejects a failure with
+the converted error. An options helper can return the original callback.
+The compiler converts record slots to named object fields, unwraps
+nullable values and converts string-keyed hashes to objects at the npm
+boundary. Returned objects are converted back to typed fields. Arrays
+of plain strings, numbers and booleans share their storage across this
+boundary, so package mutations are visible to the caller. Package changes
+to a converted record or to the slots of an array of records do not update
+the TypeRB value. A shared scalar array inside a record still uses the
+same storage.</p>
+<p>For records, hashes and arrays that need conversion, the bundle reuses
+the previous conversion of the same source object when the converted
+fields or elements are unchanged. An unchanged record passed back to npm
+retains extra properties on the original object. Callback wrappers are
+reused for the same function and conversion contract. The pinned indexer
+rejects callback signatures that require conversion of <code>undefined</code> values.</p>
+<p>Conversion reads every declared field of an incoming record. With TanStack
+Query this can subscribe a component to changes in <code>data</code> even if its
+TypeRB code reads only <code>status</code>. Refetching changed data can therefore
+trigger an extra render without changing the displayed status.</p>
+<p>Overload selection, converting arbitrary Promise callbacks back to TypeRB,
+and general-purpose class methods are outside this support. Importing
+records from npm does not change the restrictions on public exports
+from a TypeRB library.</p>
 <p>Git requirements accept exact semantic-version tags, <code>latest</code> (the greatest
 semantic-version tag), or a commit revision. Exact refs retain short versions
 and build metadata, such as <code>v1.2</code> and <code>v1.2.3+build.9</code>; version precedence is
