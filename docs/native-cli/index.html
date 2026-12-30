@@ -287,7 +287,14 @@ union signatures remain unsupported. Both outputs support Unicode whitespace
 trimming, literal replacement, prefix/suffix/substring tests, and code-point
 offsets from <code>String#index</code> and <code>rindex</code>. Integer ranges support iteration and
 inclusive or exclusive Unicode code-point slices. Both outputs also support strict
-decimal <code>to_i</code> and <code>try_to_i</code> within the portable Integer range.</p>
+decimal <code>to_i</code> and <code>try_to_i</code> within the portable Integer range. Strings support
+<code>to_f</code>, <code>reverse</code>, <code>chars</code> and <code>codepoints</code>. Floats support <code>to_i</code>, <code>round</code>,
+<code>floor</code> and <code>ceil</code>. Array <code>reverse</code> returns a copy, while <code>shift</code> and <code>unshift</code>
+modify the original array. Hash operations include <code>values</code>, <code>dup</code>, <code>delete</code>,
+<code>each</code>, <code>merge</code> and <code>update</code>. A merge copies the hash before applying the
+new entries. Both outputs support <code>Bytes#concat</code>, checked array slices,
+<code>each_slice</code>, <code>Integer#clamp</code>, multiplication and exponentiation. Integer
+powers reject negative exponents and results outside the portable range.</p>
 <p>The generated entry initializes globals in dependency order. It skips
 modules outside the entry's imports. A module loaded directly by a Ruby
 or TypeScript caller has its own state and runs its own initializers.
@@ -537,10 +544,16 @@ HTTP error statuses are still responses. Transport errors distinguish
 network failure, abort and timeout. Use <code>try raw.json&lt;Array&lt;Item&gt;&gt;()</code> on
 the raw response to decode a typed body. Invalid UTF-8, malformed JSON and
 schema errors yield a contract error carrying the raw response.</p>
+<p>For other payloads, use <code>raw.bytes()</code> or <code>raw.text()</code>. Both preserve the
+response metadata. Text decoding replaces invalid UTF-8 with U+FFFD.
+<code>raw.no_body()</code> returns an error carrying the response if any bytes remain.
+Use <code>try json_body(value)</code> to prepare a typed request body with the JSON
+content type. A browser <code>File</code> received through an npm callback retains the
+original host object. Its asynchronous <code>read()</code> and <code>read_text()</code> methods
+return bytes or text in a <code>Result</code> with a <code>FileReadError</code> on failure.</p>
 <p>The emitter propagates asynchronous calls to the enclosing functions. Use
 a callback for requests in React. Requests during rendering and global
-initialization are unsupported. Browser file selection, ambient cancellation
-and additional response formats are outside this slice.</p>
+initialization are unsupported. Ambient cancellation remains unsupported.</p>
 <h3 id="mysql-models-in-generated-go">MySQL models in generated Go</h3>
 <p>The <a href="../tools/fixtures/mysql-reports/trbconfig.jsonc">reports project</a> uses
 a committed MySQL schema lock. Set <code>mode</code> to <code>go</code>, select <code>mysql</code> in both
@@ -1140,7 +1153,7 @@ The JSON report and explicit adapter test runner remain separate work.</p>
 <p>Use <code>import { render } from &quot;sample-text&quot;</code> in a configured TypeScript project.
 The compiler expands imported names and their referenced types on demand.
 The supported declarations include functions with explicit type arguments,
-opaque class constructors, React components, records with optional fields
+opaque classes and interfaces, React components, records with optional fields
 and aliases for unions discriminated by literal fields. A function returning
 <code>ReactNode</code> is called with its positional arguments. A declaration marked
 as a component creates a React element. Adapter parameters and results of
@@ -1173,8 +1186,10 @@ rejects callback signatures that require conversion of <code>undefined</code> va
 Query this can subscribe a component to changes in <code>data</code> even if its
 TypeRB code reads only <code>status</code>. Refetching changed data can therefore
 trigger an extra render without changing the displayed status.</p>
-<p>Overload selection, converting arbitrary Promise callbacks back to TypeRB,
-and general-purpose class methods are outside this support. Importing
+<p>Indexed instance methods call the host object with its original receiver.
+Only classes can be constructed. Interfaces describe objects obtained from
+the host. Overload selection, method-specific type parameters and converting
+arbitrary Promise callbacks back to TypeRB remain unsupported. Importing
 records from npm does not change the restrictions on public exports
 from a TypeRB library.</p>
 <p>Git requirements accept exact semantic-version tags, <code>latest</code> (the greatest
