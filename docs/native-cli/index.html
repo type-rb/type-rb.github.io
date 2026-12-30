@@ -513,9 +513,19 @@ declared by a package adapter. Required and optional fields may appear in
 either order. A required field typed as <code>string | undefined</code> is present
 with value <code>undefined</code> when passed <code>nil</code>. Optional fields defaulted to
 <code>nil</code> are omitted. A handler that makes a browser request can be passed
-to a <code>() =&gt; void</code> prop. Compound names such as <code>Table.Row</code> are still
-unsupported.
-The formatter may preserve braces on a string attribute or a separate closing
+to a <code>() =&gt; void</code> prop.</p>
+<p>An adapter can declare optional callbacks, literal unions and compound
+components such as <code>Ribbon.Mark</code>. Use the imported name or its local alias
+as the root of the JSX tag. The element keeps the actual React component,
+including memo and forwarded refs. Hyphenated attributes such as
+<code>aria-label</code> keep their original spelling. An unsupported indexed prop
+reports an error at the attribute when used.</p>
+<p>Event callbacks receive the original React event. The browser <code>File</code>
+record exposes the file metadata and retains the original file on an
+unchanged round trip to the package. Optional props objects and trailing
+arguments can be omitted. Omission alone does not allow an explicit <code>nil</code>
+argument when the adapter declares a non-null type.</p>
+<p>The formatter may preserve braces on a string attribute or a separate closing
 tag for an empty child expression where the reference formatter simplifies it.
 The React project tests cover a subset of <code>language.jsx</code>. Complete shared
 contract and release qualification remain open.</p>
@@ -1131,9 +1141,12 @@ The JSON report and explicit adapter test runner remain separate work.</p>
 The compiler expands imported names and their referenced types on demand.
 The supported declarations include functions with explicit type arguments,
 opaque class constructors, React components, records with optional fields
-and aliases for unions discriminated by literal fields. TypeScript
-<code>number</code> maps to <code>Float</code>. A trailing optional parameter with a nullable
-indexed type may be omitted. For <code>label(text?: string)</code>, calling <code>label()</code>
+and aliases for unions discriminated by literal fields. A function returning
+<code>ReactNode</code> is called with its positional arguments. A declaration marked
+as a component creates a React element. Adapter parameters and results of
+type <code>Bytes</code> use JavaScript <code>Uint8Array</code> values. TypeScript <code>number</code> maps to
+<code>Float</code>. A trailing optional parameter may be omitted even if its indexed
+type is non-nullable. For <code>label(text?: string)</code>, calling <code>label()</code>
 passes zero arguments and <code>label(nil)</code> passes one <code>undefined</code> argument.
 An explicit <code>nil</code> passes <code>null</code> when the type also accepts <code>null</code>.
 Rerun install after editing a catalog. Even a frozen installation can refresh
