@@ -332,6 +332,26 @@ library module without writing the output tree, use
 <code>trb build --stdout src/prices/unit.trb</code>. A library with one source file
 also supports <code>trb build --stdout</code>. An application with a <code>main()</code> needs
 the generated entry and uses a tree build.</p>
+<p>For Go, Ruby and TypeScript source trees, <code>copyFiles</code> defaults to <code>true</code>.
+A build copies regular files from the <strong>project root</strong>, keeping relative
+paths, bytes and permission bits. For example, <code>index.html</code> goes to
+<code>dist/index.html</code> and <code>src/style.css</code> goes to <code>dist/src/style.css</code> with
+<code>outDir: &quot;dist&quot;</code>. Selecting one source still copies the whole file set.
+This includes tests, configuration files and dotfiles such as <code>.env</code>.
+Review the output before publishing it. For generated source only, set
+<code>&quot;copyFiles&quot;: false</code> in the project or use <code>trb build --copy=false</code>.
+Use <code>--copy=true</code> to enable copying for a single build. <code>--stdout</code> does
+not copy files and <code>--compile</code> does not accept <code>--copy</code>.</p>
+<p>Native rejects symlinks in the project-relative path to <code>outDir</code>.
+A full build can replace a copied file with a directory or the reverse
+when all displaced files match their recorded contents and permissions.</p>
+<p>The walk skips the output tree, symlinks, TypeRB sources, Git metadata,
+<code>.trb</code>, <code>node_modules</code>, and directories starting with <code>trb-run-</code> or
+<code>trb-test-</code>. Generated paths take priority. A copied file replaces a
+regular file at its destination. Unlike the reference CLI, Native does
+not clear the entire output directory. A full build removes stale copies
+only when their contents and permissions still match the receipt in
+<code>.trb</code>. A selected build leaves stale copies alone.</p>
 <p>Generated TypeScript uses plain objects with named fields for records.
 Newtypes use the underlying value and nullable values use <code>null</code> for absence.
 An enum without payloads uses its raw value or variant name. Other enums use
@@ -354,8 +374,8 @@ uses Ruby <code>nil</code> or TypeScript <code>null</code> for absence. Present 
 Ruby retains callable suffixes such as <code>available?</code>. TypeScript
 encodes that name as <code>$trb$question$617661696c61626c653f</code> and uses
 <code>$trb$bang$</code> for the corresponding bang suffix. Library-only builds report
-unsupported public declarations with their source locations. Project assets,
-additional library signatures, generated package manifests and package runtime
+unsupported public declarations with their source locations. Additional
+library signatures, generated package manifests and package runtime
 integration remain open. The Web/ORM/Jobs report API runs as a Native
 executable. In Go mode, an in-process test can dispatch a request to a
 file-based route, decode a percent-encoded path parameter, bind typed path
@@ -1546,7 +1566,7 @@ implicit conversion or unchecked evaluation is introduced.</p>
 nonblocking read boundary, exact flag restoration and deterministic regressions.</p>
 </article>
 				<footer class="docs-footer">
-					<span>TypeRB 0.5.0-alpha.6</span>
+					<span>TypeRB 0.5.0-alpha.7</span>
 					<a href="https://github.com/type-rb/type-rb/blob/main/docs/native-cli.md">Edit this page on GitHub</a>
 				</footer>
 			</main>
