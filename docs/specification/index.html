@@ -546,8 +546,13 @@ non-<code>nil</code> path. <code>value != nil</code> narrows the matching <code>
 body; <code>value == nil</code> narrows the unmatched <code>elsif</code> and <code>else</code> paths. The
 operands may be written in either order.</li>
 <li>Short-circuit Boolean evaluation carries the same fact into the right-hand
-side: <code>value != nil and use(value)</code> and <code>value == nil or use(value)</code> may use
+side. Both <code>value != nil &amp;&amp; use(value)</code> and <code>value == nil || use(value)</code> can use
 <code>value</code> as non-nullable in <code>use(value)</code>.</li>
+<li>In a true <code>&amp;&amp;</code> condition or a false <code>||</code> condition, both operands hold
+the corresponding truth value. Their narrowing facts combine, including for
+stable fields. Negation swaps the true and false paths. A path that may
+skip an operand cannot assume its facts. Writes and calls on the right
+invalidate earlier facts under the same rules as sequential statements.</li>
 <li>A guard without <code>else</code> narrows the following statements when every matching
 branch returns. For example, after <code>if value == nil; return fallback; end</code>,
 <code>value</code> has its non-nullable type.</li>
@@ -582,7 +587,7 @@ lexical binding and the field cannot change: record fields are always
 stable, and class fields must be declared <code>readonly</code>. Reassigning the
 receiver invalidates every field fact derived from it. Imported record and
 class fields retain the same stability metadata.</li>
-<li>Mutable class fields, indexes, calls, and chained member paths are not
+<li>Mutable class fields, indexes, calls, and paths through mutable fields are not
 assumed to produce the same value when evaluated again. Typed IR records
 each nullable unwrap explicitly so Go, Ruby, TypeScript, and the REPL use the
 same checked flow facts.</li>
@@ -1159,6 +1164,8 @@ filesystems, other ambient authority, or a general sandbox.</li>
 </ul>
 <h3 id="38-program-entry">3.8 Program Entry</h3>
 <ul>
+<li>A function or method with no parameters must include the empty parameter
+list <code>()</code>, including when it declares a result type.</li>
 <li>A runnable project defines exactly one top-level <code>def main()</code>. The runnable
 declaration takes no parameters or type parameters and has no return
 annotation. A class, enum, interface, or module member named <code>main</code> is an
@@ -1261,6 +1268,10 @@ two <code>nil</code> values, or a nullable value with <code>nil</code>. <code>ni
 TypeRB does not define a separate <code>nil?()</code> method. Equality for
 payload-bearing enums is reserved until one structural rule can be
 implemented identically by every backend.</li>
+<li>A binary operator at the end of a line continues the expression until
+the next operand, even outside parentheses. Trailing comments, comment
+lines and blank lines do not end the continuation. An operator at the
+beginning of a new line does not continue the preceding statement.</li>
 <li><code>&amp;&amp;</code> and <code>||</code> accept two non-nullable <code>Boolean</code> values and
 return <code>Boolean</code>. Compound assignments apply the corresponding binary rule
 before checking that the result remains assignable to the mutable target.</li>
@@ -1302,6 +1313,12 @@ expression. It is the only ternary operator and has lower precedence than
 every binary operator.</li>
 <li>The condition is evaluated once. Exactly one branch is then evaluated, so
 side effects and failing operations in the unselected branch do not run.</li>
+<li>An expected result type (for example a return, an annotated binding, or
+a parameter) applies to the final value of each branch of a conditional,
+<code>if</code>, or <code>case</code>. This gives <code>nil</code> a nullable context and <code>[]</code> its element
+type. An explicit <code>Any</code> accepts branches of different types, as in
+<code>item: Any := ready ? 1 : &quot;pending&quot;</code>. Without an expected type,
+incompatible branches remain an error.</li>
 <li>Its branch types use the same safe common-type rule as a value-producing
 <code>if</code>. The compiler does not choose <code>Any</code> or synthesize a union merely to
 combine incompatible alternatives.</li>
@@ -1670,9 +1687,11 @@ expression over an ordinary Integer or String therefore requires <code>else</cod
 transfer do not change the branch. Earlier statements execute within the
 branch scope first. The ordinary function and loop placement rules for each
 transfer still apply.</li>
-<li>Branch result types must be equivalent or admit one safe common type. The
-checker applies the same explicit Integer-to-Float widening used by ordinary
-assignment. It does not choose <code>Any</code> or synthesize a new union merely to
+<li>When a result type is supplied, check the final expression of each
+value-producing branch against that type. Otherwise the branch types must
+be equivalent or admit one safe common type. The checker applies the same
+explicit Integer-to-Float widening used by ordinary assignment. It does
+not choose <code>Any</code> or synthesize a new union merely to
 combine incompatible branch results. Diverging branches are excluded from
 this common-type calculation.</li>
 <li>The checker represents divergence with the internal bottom type <code>Never</code>.

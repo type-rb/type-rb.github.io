@@ -98,6 +98,8 @@ same operation:</p>
 <span class="line"></span>
 <span class="line"><span style="color:#79C0FF">IO</span><span style="color:#E6EDF3">.</span><span style="color:#D2A8FF">puts</span><span style="color:#E6EDF3">(</span><span style="color:#A5D6FF">"Hello, TypeRB!"</span><span style="color:#E6EDF3">)</span></span>
 <span class="line"></span></code></pre>
+<p>Both <code>puts</code> and <code>IO.puts</code> print an absent value as <code>nil</code>, including inside
+arrays (for example, <code>[1, nil]</code>). JSON encoding uses <code>null</code>.</p>
 <h2 id="scalars-and-strings">Scalars and strings</h2>
 <p>Portable built-in types expose import-free receiver methods. They do not also
 provide public static mirrors, so each operation has one ordinary spelling:</p>
@@ -973,6 +975,13 @@ reflect over target objects.</p>
 <p><code>JSON.parse</code> accepts strict JSON. <code>JSONC.parse</code> additionally accepts line and
 block comments. Both reject trailing commas. Parse, stringify, encode, decode,
 and accessors return typed errors with JSON Pointer paths where applicable.</p>
+<p><code>JSON.encode</code> and <code>JSON.stringify</code> order object keys by ascending UTF-8
+bytes of the actual JSON key, after field renaming. This applies recursively
+to records and hashes. Array order is preserved. Both signed zeros encode
+as <code>0</code>. Other finite Floats use the shortest round-tripping digits, with
+fixed notation for magnitudes in <code>[1e-6, 1e21)</code> and lowercase exponent
+notation otherwise (for example <code>1e-7</code> and <code>1e+21</code>). An integral Float such
+as <code>8.0</code> encodes as <code>8</code>.</p>
 <p>Go output currently uses the stable <code>encoding/json</code> API. The experimental
 <code>encoding/json/v2</code> package is not required by generated projects.</p>
 <h2 id="date-and-time">Date and time</h2>
