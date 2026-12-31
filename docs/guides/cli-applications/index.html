@@ -81,13 +81,15 @@
 			</aside>
 			<main class="docs-main">
 				<article class="markdown-body"><h1 id="build-a-command-line-application">Build a command-line application</h1>
-<p><code>trb/cli</code> generates a typed command-line parser and compiles the application as
-one native executable. Its records, payload enums, and metadata are TypeRB
-APIs; users do not program against Go APIs. The current native executable
-backend requires <code>mode: &quot;go&quot;</code> and the Go toolchain. Ruby and TypeScript launcher
-generation is not provided.</p>
+<p><code>trb/cli</code> turns a TypeRB record into a typed command-line parser. The Native
+compiler can build a single executable directly in <code>mode: &quot;trb&quot;</code> or through the
+Go toolchain in <code>mode: &quot;go&quot;</code>. Both paths use the same records, payload enums,
+and metadata.</p>
 <h2 id="define-the-schema">Define the schema</h2>
-<p>Use records for argument groups and a payload enum for subcommands:</p>
+<p>Use records for argument groups and a payload enum for subcommands.
+Import the names you need together, for example <code>import { run, fail } from trb/cli</code>.
+The import enables the CLI provider in that source file. A file that only
+needs the capability can use <code>activate trb/cli</code> without introducing either name.</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> { run } </span><span style="color:#FF7B72">from</span><span style="color:#A5D6FF"> trb/cli</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#FF7B72">record</span><span style="color:#FFA657"> ServeArgs</span></span>
@@ -109,10 +111,10 @@ generation is not provided.</p>
 <p>An unannotated field such as <code>directory</code> is positional. An option uses its
 kebab-cased field name by default, so <code>verbose</code> becomes <code>--verbose</code> and
 <code>output_path</code> becomes <code>--output-path</code>. <code>name</code> or <code>long</code> overrides the long
-name; <code>short</code> must contain one character. Defaults belong to the record and are
-also used by ordinary non-CLI construction. Subcommand names cannot begin with
-<code>-</code>, long option names cannot contain <code>=</code>, and <code>-</code> is reserved from use as a
-short option. U+0000 is also reserved in subcommand and option names because
+name. If supplied, <code>short</code> must contain exactly one character. The same record
+defaults apply to CLI parsing and ordinary construction. Subcommand names
+cannot begin with <code>-</code>, long option names cannot contain <code>=</code>, and <code>-</code> cannot
+serve as a short option. U+0000 is reserved in subcommand and option names because
 it cannot appear in an operating-system argument; other Unicode names are
 supported. <code>trb check</code> reports reserved names instead of generating help for
 an option or command that the parser cannot select.</p>
@@ -173,24 +175,63 @@ complete:</p>
 <span class="line"><span style="color:#D2A8FF">	fail</span><span style="color:#E6EDF3">(</span><span style="color:#A5D6FF">"configuration is invalid"</span><span style="color:#E6EDF3">)</span></span>
 <span class="line"><span style="color:#FF7B72">end</span></span>
 <span class="line"></span></code></pre>
-<p><code>fail</code> is terminal: it unwinds structured cleanup such as an active
+<p><code>fail</code> unwinds structured cleanup such as an active
 <code>File.open(...) do |file| ... end</code> block, then writes the supplied message and
 a newline to standard error and exits with status 1. The generated boundary
 also covers package-scope binding and constant initializers, including failures
 reached through a helper before <code>main</code>, plus field and parameter defaults when
-construction or a call evaluates them. Keep application work in <code>main</code>; this
-does not add executable raw top-level statements. Parser and usage failures
-continue to use status 2.</p>
-<h2 id="compile-one-executable">Compile one executable</h2>
-<p>The current native executable backend uses the Go toolchain. Configure the
-project with <code>mode: &quot;go&quot;</code>, then compile the entrypoint:</p>
-<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> check</span></span>
-<span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> build</span><span style="color:#79C0FF"> --compile</span></span>
-<span class="line"><span style="color:#FFA657">./bin/fileserver</span><span style="color:#79C0FF"> --help</span></span>
+construction or a call evaluates them. Keep application work in <code>main</code>.</p>
+<p>If a <code>map</code> block always calls <code>fail</code>, an empty input still returns an empty
+array. Its inferred type has no writable elements. Searching the array with
+<code>find</code> returns <code>nil</code> and execution continues. Give that result a nullable
+annotation such as <code>found: String?</code> when binding it to a variable. With a
+nonempty input, the first call to <code>fail</code> ends the command.</p>
+<p>Call <code>run</code> and <code>fail</code> directly. To pass either operation as a callback, use a
+typed <code>fn</code> that makes the call.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#E6EDF3">stop </span><span style="color:#FF7B72">:=</span><span style="color:#FF7B72"> fn</span><span style="color:#E6EDF3">(message: </span><span style="color:#79C0FF">String</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#D2A8FF">	fail</span><span style="color:#E6EDF3">(message)</span></span>
+<span class="line"><span style="color:#FF7B72">end</span></span>
 <span class="line"></span></code></pre>
-<p>The generated parser uses only the Go standard library internally. The
-resulting program does not require a Go, Ruby, or JavaScript runtime, runtime
-reflection, or a separate schema file.</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Output</th>
+<th>Exit status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Help or version</td>
+<td>Standard output</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Application failure via <code>fail</code></td>
+<td>Standard error</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Invalid arguments or conversion</td>
+<td>Standard error</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="compile-one-executable">Compile one executable</h2>
+<p>Set the project mode in <code>trbconfig.jsonc</code>. The Native compiler accepts
+<code>&quot;trb&quot;</code> for direct compilation and <code>&quot;go&quot;</code> for Go output. The Go compiler
+uses <code>&quot;go&quot;</code>. Run these commands from the project root.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> check</span></span>
+<span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> run</span><span style="color:#79C0FF"> --</span><span style="color:#A5D6FF"> serve</span><span style="color:#A5D6FF"> public</span><span style="color:#79C0FF"> -p</span><span style="color:#79C0FF"> 9000</span></span>
+<span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> build</span><span style="color:#79C0FF"> --compile</span><span style="color:#79C0FF"> --outfile</span><span style="color:#A5D6FF"> fileserver</span></span>
+<span class="line"><span style="color:#FFA657">./fileserver</span><span style="color:#79C0FF"> --help</span></span>
+<span class="line"><span style="color:#FFA657">./fileserver</span><span style="color:#A5D6FF"> serve</span><span style="color:#A5D6FF"> public</span><span style="color:#79C0FF"> --port=9000</span></span>
+<span class="line"></span></code></pre>
+<p>The command schema is compiled into the executable. You can run it outside
+the project without the compiler or a schema file. Use <code>trb run</code> or the
+executable to exercise <code>run</code> and <code>fail</code>. The REPL type-checks these calls and
+reports that they have no runtime adapter.</p>
 <h2 id="initial-contract">Initial contract</h2>
 <p>The current implementation supports scalar <code>String</code>, <code>Integer</code>, <code>Float</code>, and
 <code>Boolean</code> fields, repeated scalar option Arrays, one required root subcommand

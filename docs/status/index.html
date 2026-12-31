@@ -141,10 +141,10 @@ compilation and owns mode and runtime selection.</p>
 records and payload enums as one native executable.
 Unannotated fields are positional, <code>@cli(:option)</code> declares options, and
 <code>@cli(:subcommand)</code> selects a closed command enum. Generated help, version,
-scalar conversion, usage errors, record defaults, and payload construction use
-only the Go standard library internally and compile into the same single
-executable. The current build path requires <code>mode: &quot;go&quot;</code> and the Go toolchain;
-this is a toolchain constraint rather than a Go API exposed to the application.
+scalar conversion, usage errors, record defaults, and payload construction
+compile into the executable. The Native compiler supports direct compilation
+in <code>mode: &quot;trb&quot;</code> and Go output in <code>mode: &quot;go&quot;</code>. Application failures unwind
+structured cleanup before printing the message and exiting with status 1.
 Ruby and TypeScript launcher generation is intentionally outside this package.</p>
 <p>The initial distributed package system resolves TypeRB source directly from
 Git repositories or explicit local paths. Short imports default to GitHub but
