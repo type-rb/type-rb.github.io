@@ -82,9 +82,11 @@
 			<main class="docs-main">
 				<article class="markdown-body"><h1 id="typerb-packages">TypeRB packages</h1>
 <p>TypeRB uses distributed Git repositories rather than a required central
-registry. A package contains TypeRB source and a strict <code>trbpackage.json</code>
+registry. A package contains TypeRB source and a strict <code>trbpackage.jsonc</code>
 manifest. Application and package source share the same grammar, type checker,
 typed IR, and three backends.</p>
+<p>The <a href="/docs/guides/package-metadata/">package metadata contract</a> defines strict input rules,
+semantic normalization, checksums and deterministic lock formatting.</p>
 <p>For the workflow from direct import to a tested projection, see
 <a href="/docs/guides/native-package-adapters/">Authoring native package adapters</a>.</p>
 <h2 id="package-categories">Package categories</h2>
@@ -163,7 +165,8 @@ the lock. The initial resolver accepts exact semantic-version tags
 such as <code>v1.2.3</code>, <code>latest</code>, and Git revisions. <code>latest</code> resolves only during
 install or update and is then pinned.</p>
 <h2 id="package-manifest">Package manifest</h2>
-<p>A repository publishes <code>trbpackage.json</code> at its root:</p>
+<p>A repository publishes <code>trbpackage.jsonc</code> at its root. The manifest accepts
+line and block comments between tokens and rejects trailing commas.</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#E6EDF3">{</span></span>
 <span class="line"><span style="color:#7EE787">  "formatVersion"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">1</span><span style="color:#E6EDF3">,</span></span>
 <span class="line"><span style="color:#7EE787">  "name"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"github.com/acme/contracts"</span><span style="color:#E6EDF3">,</span></span>
@@ -589,7 +592,7 @@ phase states without embedding native-tool logs:</p>
 <span class="line"><span style="color:#7EE787">  "package"</span><span style="color:#E6EDF3">: {</span></span>
 <span class="line"><span style="color:#7EE787">    "name"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"github.com/acme/ui-types"</span><span style="color:#E6EDF3">,</span></span>
 <span class="line"><span style="color:#7EE787">    "version"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"0.1.0"</span><span style="color:#E6EDF3">,</span></span>
-<span class="line"><span style="color:#7EE787">    "manifestPath"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"/workspace/ui-types/trbpackage.json"</span></span>
+<span class="line"><span style="color:#7EE787">    "manifestPath"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"/workspace/ui-types/trbpackage.jsonc"</span></span>
 <span class="line"><span style="color:#E6EDF3">  },</span></span>
 <span class="line"><span style="color:#7EE787">  "tests"</span><span style="color:#E6EDF3">: [</span></span>
 <span class="line"><span style="color:#E6EDF3">    {</span></span>
@@ -626,7 +629,7 @@ CI and AI agents to use one contract for success and failure:</p>
 <span class="line"><span style="color:#7EE787">  "package"</span><span style="color:#E6EDF3">: {</span></span>
 <span class="line"><span style="color:#7EE787">    "name"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"github.com/acme/ui-types"</span><span style="color:#E6EDF3">,</span></span>
 <span class="line"><span style="color:#7EE787">    "version"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"0.1.0"</span><span style="color:#E6EDF3">,</span></span>
-<span class="line"><span style="color:#7EE787">    "manifestPath"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"/workspace/ui-types/trbpackage.json"</span></span>
+<span class="line"><span style="color:#7EE787">    "manifestPath"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"/workspace/ui-types/trbpackage.jsonc"</span></span>
 <span class="line"><span style="color:#E6EDF3">  },</span></span>
 <span class="line"><span style="color:#7EE787">  "adapters"</span><span style="color:#E6EDF3">: [</span></span>
 <span class="line"><span style="color:#E6EDF3">    {</span></span>
@@ -827,8 +830,9 @@ capabilities. In particular, generated source currently relies on ordinary
 named type imports, so namespace-stable type imports must be designed before
 this boundary is opened to independent packages.</p>
 <h2 id="lock-and-cache">Lock and cache</h2>
-<p>Commit <code>trb.lock</code>. It records direct import mappings, the complete dependency
-graph, exact Git commits, and SHA-256 checksums. Remote content is stored by
+<p>Commit <code>trb.lock</code>. This strict JSON file records direct import mappings, the
+complete dependency graph, exact Git commits, and SHA-256 checksums. Installation
+rejects an invalid lock and leaves its contents unchanged. Remote content is stored by
 checksum below <code>.trb/packages</code>, which is ignored by Git. Builds, checks, runs,
 and the REPL read the lock and verify cached content without network access.</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#8B949E"># Reject a missing or stale lock in CI.</span></span>
@@ -867,7 +871,7 @@ A local package's manifest name
 remains its canonical identity; <code>local/contracts</code> is only the importing
 project's alias.</p>
 <p><code>localPackages</code> maps source-only directories that do not contain a package
-manifest. Reusable packages should use <code>trbpackage.json</code> and a path
+manifest. Reusable packages should use <code>trbpackage.jsonc</code> and a path
 requirement.</p>
 <h2 id="production-readiness-boundaries">Production-readiness boundaries</h2>
 <p>The distributed resolver is usable without a central registry, but the
@@ -877,7 +881,7 @@ following capabilities remain intentionally staged:</p>
 Semantic-version ranges and a policy for selecting one version from multiple
 requirements are not defined. Different requirements for one canonical
 package therefore remain a conflict.</li>
-<li>Publishing currently means committing a root <code>trbpackage.json</code> and tagging a
+<li>Publishing currently means committing a root <code>trbpackage.jsonc</code> and tagging a
 matching semantic version in Git. There is no <code>trb publish</code>, registry,
 compatibility checker, signing policy, provenance verification, or
 vulnerability service.</li>

@@ -950,11 +950,17 @@ expand a bare root when combining it with other named declarations. It does
 not perform those rewrites for a non-root-stable target, and never converts
 between <code>import</code> and <code>activate</code>.</li>
 <li>External TypeRB packages declare a canonical identity in
-<code>trbpackage.json</code>. A project lock may map an explicit short import to that
+<code>trbpackage.jsonc</code>. A project lock may map an explicit short import to that
 identity. Alias mappings are scoped to the application or declaring package,
 so two dependencies may use the same short name for different packages.
 Package source passes through the ordinary parser, checker, typed IR, and
-selected backend.</li>
+selected backend.
+Project configuration, manifests and locks follow the
+<a href="/docs/guides/package-metadata/">package metadata contract</a>: exact schema keys,
+duplicate-key and invalid-Unicode rejection, explicit semantic checksum models,
+RFC 8785 canonical bytes and deterministic lock writing. Both <code>trbconfig.jsonc</code>
+and <code>trbpackage.jsonc</code> allow comments between tokens and reject trailing
+commas. The lock file <code>trb.lock</code> requires strict JSON.</li>
 <li>A REPL may add hidden imports for public declarations whose names resolve to
 exactly one project module, and for public types exported by portable
 standard packages. Ambiguous declarations still require an explicit import.

@@ -83,7 +83,10 @@
 				<article class="markdown-body"><h1 id="project-configuration">Project configuration</h1>
 <p><code>trbconfig.jsonc</code> is the source of truth for the project target, source and
 output directories, TypeRB packages, and native target dependencies. It
-accepts line and block comments. Trailing commas are not allowed.</p>
+accepts line and block comments, as does <code>trbpackage.jsonc</code>. Neither file
+allows trailing commas. The generated <code>trb.lock</code> requires strict JSON.
+See the <a href="/docs/guides/package-metadata/">package metadata contract</a> for validation
+and checksum rules.</p>
 <h2 id="example">Example</h2>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#E6EDF3">{</span></span>
 <span class="line"><span style="color:#8B949E">  // One target and package ecosystem for the whole project.</span></span>
@@ -316,7 +319,7 @@ driver as their module entry; source-module output contains declarations.</p>
 <span class="line"></span></code></pre>
 <p>An <code>index.trb</code> file is the package entry module. Projects in different modes can
 import the same package without copying its source. New reusable packages
-should instead contain <code>trbpackage.json</code> and use a <code>packages</code> path requirement,
+should instead contain <code>trbpackage.jsonc</code> and use a <code>packages</code> path requirement,
 which exercises the same manifest and dependency graph as a remote package.</p>
 <h2 id="ruby-toolchain-and-loader">Ruby toolchain and loader</h2>
 <p>Ruby projects default to the current supported Ruby release and can select how

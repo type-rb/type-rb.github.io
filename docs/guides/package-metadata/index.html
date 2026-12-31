@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="color-scheme" content="light">
+		<meta name="theme-color" content="#ffffff">
+		<meta name="description" content="Package metadata contract — TypeRB documentation">
+		<link rel="icon" href="data:,">
+		<link rel="stylesheet" href="/assets/site.css">
+		<script defer src="/assets/docs.js"></script>
+		
+		<link rel="canonical" href="https://type-rb.github.io/docs/guides/package-metadata/">
+		<title>Package metadata contract — TypeRB</title>
+	</head>
+	<body class="docs-page">
+		<header class="site-header">
+			<a class="site-brand" href="/" aria-label="TypeRB home">
+				<span class="brand-mark" aria-hidden="true">trb</span>
+				<span class="brand-name">TypeRB</span>
+				<span class="alpha-pill">alpha</span>
+			</a>
+			<nav class="site-nav" aria-label="Primary navigation">
+				<a class="active" href="/docs/">Docs</a>
+				<a href="/tour/">Tour (paused)</a>
+				<a href="/play/">Playground (paused)</a>
+				<a href="https://github.com/type-rb/type-rb">GitHub</a>
+			</nav>
+		</header>
+		<div class="docs-layout">
+			<aside class="docs-sidebar">
+				<nav class="docs-navigation" aria-label="Documentation navigation">
+					
+					<section>
+						<h2>Get started</h2>
+						<a href="/docs/">Documentation</a><a href="/docs/getting-started/">Getting started</a><a href="/docs/learning/">Learning path</a><a href="/docs/language/">Language guide</a>
+					</section>
+					
+					<section>
+						<h2>Build applications</h2>
+						<a href="/docs/tutorials/web-orm-jobs/">Web &#43; ORM &#43; Jobs tutorial</a><a href="/docs/containers/">Containers</a><a href="/docs/guides/packages/">Packages</a><a href="/docs/guides/native-package-adapters/">Native adapters</a><a href="/docs/guides/cli-applications/">CLI applications</a><a href="/docs/guides/web/">Web</a><a href="/docs/guides/http/">HTTP values</a><a href="/docs/guides/authentication/">Authentication</a><a href="/docs/guides/browser-http/">Browser HTTP</a><a href="/docs/guides/database/">Database workflow</a><a href="/docs/guides/orm/">ORM</a><a href="/docs/guides/jobs/">Jobs</a><a href="/docs/guides/react/">React and JSX</a><a href="/docs/guides/testing/">Testing</a>
+					</section>
+					
+					<section>
+						<h2>Tooling</h2>
+						<a href="/docs/native-cli/">Native command line</a><a href="/docs/cli/">Go command line</a><a href="/docs/configuration/">Configuration</a><a href="/docs/editor-support/">Editor support</a><a href="/docs/guides/linting/">Linting</a><a href="/docs/lint-rules/">Lint rules</a><a href="/docs/guides/compiler-tooling/">Compiler tooling</a><a href="/docs/ai-assisted-development/">AI-assisted development</a>
+					</section>
+					
+					<section>
+						<h2>Reference</h2>
+						<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">1.0 capabilities</a><a href="/docs/status/">Current status</a><a href="/docs/roadmap/">Roadmap</a>
+					</section>
+					
+				</nav>
+				<details class="docs-menu">
+					<summary>Documentation menu</summary>
+					<nav aria-label="Documentation navigation">
+						
+						<section>
+							<h2>Get started</h2>
+							<a href="/docs/">Documentation</a><a href="/docs/getting-started/">Getting started</a><a href="/docs/learning/">Learning path</a><a href="/docs/language/">Language guide</a>
+						</section>
+						
+						<section>
+							<h2>Build applications</h2>
+							<a href="/docs/tutorials/web-orm-jobs/">Web &#43; ORM &#43; Jobs tutorial</a><a href="/docs/containers/">Containers</a><a href="/docs/guides/packages/">Packages</a><a href="/docs/guides/native-package-adapters/">Native adapters</a><a href="/docs/guides/cli-applications/">CLI applications</a><a href="/docs/guides/web/">Web</a><a href="/docs/guides/http/">HTTP values</a><a href="/docs/guides/authentication/">Authentication</a><a href="/docs/guides/browser-http/">Browser HTTP</a><a href="/docs/guides/database/">Database workflow</a><a href="/docs/guides/orm/">ORM</a><a href="/docs/guides/jobs/">Jobs</a><a href="/docs/guides/react/">React and JSX</a><a href="/docs/guides/testing/">Testing</a>
+						</section>
+						
+						<section>
+							<h2>Tooling</h2>
+							<a href="/docs/native-cli/">Native command line</a><a href="/docs/cli/">Go command line</a><a href="/docs/configuration/">Configuration</a><a href="/docs/editor-support/">Editor support</a><a href="/docs/guides/linting/">Linting</a><a href="/docs/lint-rules/">Lint rules</a><a href="/docs/guides/compiler-tooling/">Compiler tooling</a><a href="/docs/ai-assisted-development/">AI-assisted development</a>
+						</section>
+						
+						<section>
+							<h2>Reference</h2>
+							<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">1.0 capabilities</a><a href="/docs/status/">Current status</a><a href="/docs/roadmap/">Roadmap</a>
+						</section>
+						
+					</nav>
+				</details>
+			</aside>
+			<main class="docs-main">
+				<article class="markdown-body"><h1 id="package-metadata-contract">Package metadata contract</h1>
+<p>Both compilers use the same input rules for <code>trbconfig.jsonc</code>, <code>trbpackage.jsonc</code>
+and <code>trb.lock</code>. Checksums identify normalized package requirements and
+declarations. See <a href="/docs/guides/packages/">TypeRB packages</a> for dependency syntax and
+package resolution.</p>
+<h2 id="input-profile">Input profile</h2>
+<p>All three files must contain valid UTF-8 without a byte order mark. Object field
+names match the schema exactly, including case. Duplicate keys are rejected in
+every object after decoding escapes: <code>&quot;name&quot;</code> and <code>&quot;na\u006de&quot;</code> are the same key.
+Unknown fields are rejected in schema-owned objects, including nested configuration
+and dependency requirements. Dictionary keys, such as package aliases, follow
+their own package rules. Package-owned <code>packageOptions</code> payloads have their own
+schemas; their Unicode and duplicate keys still obey this profile.</p>
+<p>Strings must contain valid Unicode scalar values. Isolated surrogate escapes are
+rejected; valid surrogate pairs are decoded. Unicode normalization is not applied.
+One complete JSON value is required, with no trailing content. Nesting is limited
+to 128 levels.</p>
+<p>Both <code>trbconfig.jsonc</code> and <code>trbpackage.jsonc</code> allow <code>//</code> line comments and
+non-nested <code>/* ... */</code> block comments between tokens. Comments do not affect
+the project or local manifest checksum. A Git package checksum covers the
+directory contents, including comments in its manifest. <code>trb.lock</code> requires
+strict JSON without comments. None of these files allows trailing commas.</p>
+<p>Optional schema-owned fields may be omitted, but <code>null</code> is rejected unless the
+field explicitly permits it. <code>db.database</code> and package-owned option payloads may
+be null.</p>
+<p>Manifest <code>formatVersion</code> must be the integer token <code>1</code>; <code>1.0</code>, <code>1e0</code>, strings and
+booleans are rejected. <code>name</code> and semantic <code>version</code> are required. A present
+<code>sourceDir</code> must be a nonempty string, and present <code>modes</code> must be a nonempty array
+of distinct declared mode names. These rules do not make either field required.
+Dependency object <code>source</code>, <code>version</code> and <code>path</code> must be nonempty strings when
+present. Local path requirements cannot contain source or version; other
+requirements must specify a version. Whitespace, path spelling and version
+spelling are preserved rather than silently rewritten for hashing.</p>
+<h2 id="semantic-normalization">Semantic normalization</h2>
+<p>Both <code>&quot;v1.2.3&quot;</code> and <code>{&quot;version&quot;:&quot;v1.2.3&quot;}</code> normalize to
+<code>{&quot;version&quot;:&quot;v1.2.3&quot;}</code>. An explicit source remains explicit; the checksum does
+not resolve it to a clone URL or revision. A local requirement normalizes to
+<code>{&quot;path&quot;:&quot;../contracts&quot;}</code>. Paths are not made absolute or resolved through the
+filesystem in the checksum model.</p>
+<p>The project checksum covers only the normalized <code>packages</code> map. Omitting it and
+writing <code>{}</code> produce the same model. Project name, selected mode, output directory,
+host dependencies and package options do not enter this checksum.</p>
+<p>The manifest model has the following fields:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Normalized meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>formatVersion</code>, <code>name</code>, <code>version</code></td>
+<td>Required validated values</td>
+</tr>
+<tr>
+<td><code>sourceDir</code></td>
+<td>Authored value, or <code>&quot;src&quot;</code> when omitted</td>
+</tr>
+<tr>
+<td><code>modes</code></td>
+<td>Omitted when omitted in the input; otherwise sorted as a set</td>
+</tr>
+<tr>
+<td><code>packages</code></td>
+<td>Normalized requirements; <code>{}</code> when absent</td>
+</tr>
+<tr>
+<td><code>nativeDependencies</code></td>
+<td>Mode-to-dependency maps; empty mode maps removed; <code>{}</code> when absent</td>
+</tr>
+<tr>
+<td><code>declarationProviders</code>, <code>declarationAdapters</code>, <code>runtimeAdapters</code></td>
+<td>Authored mode-to-path maps; <code>{}</code> when absent</td>
+</tr>
+<tr>
+<td><code>adapterTests</code></td>
+<td>Mode-to-<code>{config,command}</code> objects; <code>{}</code> when absent</td>
+</tr>
+</tbody>
+</table>
+<p>An omitted <code>modes</code> remains different from an explicit list. Runtime expansion of
+the default list does not change the checksum when a compiler adds a mode.
+Reordering an explicit list leaves its checksum unchanged. Command argument
+order, including empty argument strings, is preserved. Existing validation of
+adapter paths, commands and dependencies remains applicable.</p>
+<h2 id="checksum-bytes">Checksum bytes</h2>
+<p>The normalized models are wrapped in distinct domains:</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#E6EDF3">{</span><span style="color:#7EE787">"kind"</span><span style="color:#E6EDF3">:</span><span style="color:#A5D6FF">"project-packages"</span><span style="color:#E6EDF3">,</span><span style="color:#7EE787">"packages"</span><span style="color:#E6EDF3">:{</span><span style="color:#7EE787">"acme/widgets"</span><span style="color:#E6EDF3">:{</span><span style="color:#7EE787">"version"</span><span style="color:#E6EDF3">:</span><span style="color:#A5D6FF">"1.0.0"</span><span style="color:#E6EDF3">}}}</span></span>
+<span class="line"></span></code></pre>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#E6EDF3">{</span><span style="color:#7EE787">"kind"</span><span style="color:#E6EDF3">:</span><span style="color:#A5D6FF">"package-manifest"</span><span style="color:#E6EDF3">,</span><span style="color:#7EE787">"manifest"</span><span style="color:#E6EDF3">:{</span><span style="color:#7EE787">"adapterTests"</span><span style="color:#E6EDF3">:{},</span><span style="color:#7EE787">"declarationAdapters"</span><span style="color:#E6EDF3">:{},</span><span style="color:#7EE787">"declarationProviders"</span><span style="color:#E6EDF3">:{},</span><span style="color:#7EE787">"formatVersion"</span><span style="color:#E6EDF3">:</span><span style="color:#79C0FF">1</span><span style="color:#E6EDF3">,</span><span style="color:#7EE787">"name"</span><span style="color:#E6EDF3">:</span><span style="color:#A5D6FF">"github.com/acme/contracts"</span><span style="color:#E6EDF3">,</span><span style="color:#7EE787">"nativeDependencies"</span><span style="color:#E6EDF3">:{},</span><span style="color:#7EE787">"packages"</span><span style="color:#E6EDF3">:{},</span><span style="color:#7EE787">"runtimeAdapters"</span><span style="color:#E6EDF3">:{},</span><span style="color:#7EE787">"sourceDir"</span><span style="color:#E6EDF3">:</span><span style="color:#A5D6FF">"src"</span><span style="color:#E6EDF3">,</span><span style="color:#7EE787">"version"</span><span style="color:#E6EDF3">:</span><span style="color:#A5D6FF">"1.0.0"</span><span style="color:#E6EDF3">}}</span></span>
+<span class="line"></span></code></pre>
+<p><code>kind</code> is part of the checksum envelope, not an author-facing manifest field.
+Serialize the envelope using <a href="https://www.rfc-editor.org/rfc/rfc8785">RFC 8785 JSON Canonicalization Scheme</a>.
+Object keys sort recursively by UTF-16 code units. Arrays retain their order
+after semantic normalization. Control characters use the JCS escape rules;
+<code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code>, U+2028 and U+2029 remain literal Unicode. The model's only numeric
+field is the integer format version. This contract does not require arbitrary
+floating-point metadata or a general-purpose JCS API.</p>
+<p>Hash these UTF-8 bytes with SHA-256, with no BOM or terminal newline. The checksum
+is <code>sha256:</code> followed by 64 lowercase hexadecimal digits. The project example
+above produces <code>sha256:431df3176b77dac8dab8850fee3082676e92118a4c51650f39bb6557d3b6fd09</code>.
+The <a href="../../fixtures/projects/package-metadata.json">contract corpus</a>
+contains exact input, canonical-byte and checksum vectors, plus rejected inputs.</p>
+<h2 id="lock-representation">Lock representation</h2>
+<p><code>trb.lock</code> requires <code>formatVersion: 1</code>, <code>configChecksum</code>, <code>imports</code> and <code>packages</code>.
+Empty mappings are objects. Each locked package requires a semantic <code>version</code>
+and exactly one of these shapes:</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Required fields</th>
+<th>Forbidden fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local</td>
+<td>Nonempty <code>path</code>, <code>manifestChecksum</code></td>
+<td><code>source</code>, <code>revision</code>, <code>checksum</code></td>
+</tr>
+<tr>
+<td>Remote</td>
+<td>Nonempty <code>source</code>, full lowercase 40-digit Git <code>revision</code>, <code>checksum</code></td>
+<td><code>path</code>, <code>manifestChecksum</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>dependencies</code> maps aliases to canonical names, and may be omitted or empty.
+Import and dependency targets must exist in the lock. Checksums use the lowercase
+SHA-256 representation above. Local manifest checksums cover metadata meaning;
+remote directory checksums continue to cover source content under the existing
+directory traversal and framing rules.</p>
+<p>Writers use two-space indentation, LF line endings, one final newline, and the
+same recursive key ordering and string escapes as JCS. Empty <code>dependencies</code> are
+omitted. Hashing uses compact canonical envelopes independently of this readable
+lock formatting. Invalid input fails before replacing an existing lock.</p>
+</article>
+				<footer class="docs-footer">
+					<span>TypeRB 0.5.0-alpha.7</span>
+					<a href="https://github.com/type-rb/type-rb/blob/main/docs/guides/package-metadata.md">Edit this page on GitHub</a>
+				</footer>
+			</main>
+		</div>
+	</body>
+</html>
