@@ -299,8 +299,10 @@ completion from a child. Release the claim when work ends and clean up
 the implementation branch and worktree.
 Task closure does not require a separate wait for <code>Main validation</code>.</li>
 <li><code>Main validation</code> remains the repository integration authority. Monitor its
-result, and fix or revert a failure before further feature merges. If a
-revert removes a task's delivered result, reopen it and return it to Todo,
+result, and fix or revert a failure before further feature merges. Only
+<a href="/docs/ci-validation/#jobs-without-a-runner">confirmed runner shortages</a>
+have a limited exception. If a revert removes a task's delivered result,
+reopen it and return it to Todo,
 or In progress if its owner still holds a valid claim and is fixing it.</li>
 </ol>
 <p>Never use a closing keyword or a closing Development link for the parent
