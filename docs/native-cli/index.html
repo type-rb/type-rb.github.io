@@ -1481,15 +1481,18 @@ entry. This is internal bootstrap machinery, not a public FFI facility.</p>
 by a newline. Both compiled programs and the REPL accept String, Integer,
 Float and Boolean values and arrays of these types, including nested arrays.
 An absent value prints as <code>nil</code> both on its own and in an array, such as
-<code>[1, nil]</code>. Native currently rejects <code>Array&lt;Integer | String&gt;</code>, <code>Array&lt;Any&gt;</code>,
-arrays with an unresolved element type <code>T</code> (<code>Array&lt;T&gt;</code>), and newtype values
-passed to <code>puts</code> or <code>IO.puts</code>.
+<code>[1, nil]</code>. Both <code>puts</code> and <code>IO.puts</code> accept arrays with nullable, union or
+<code>Any</code> elements. Newtypes print like their underlying values, including
+inside arrays. An array stored in <code>Any</code> uses the same array formatting.
+Hashes and records have no portable array display format. If an <code>Any</code>
+element contains one, output fails with <code>Any value cannot be printed</code>
+before writing the line.
 For example, <code>IO.puts([1, 2])</code> prints <code>[1, 2]</code>. String elements are quoted
 with escapes only for double quotes, backslashes and ASCII control characters
 (including DEL). Other Unicode characters are written unchanged. Compiled
 programs assemble the full line before writing it through the same output
-routine as scalar values. The REPL uses its value inspection format for array elements,
-so a whole Float such as <code>2.0</code> appears as <code>2</code> in a REPL array. Arguments are
+routine as scalar values. In the REPL and compiled programs, <code>puts</code> prints
+Float elements using the same decimal notation as individual Floats. Arguments are
 evaluated once. This builtin output conversion does not invoke user-defined
 <code>to_s</code> methods or make ordinary String parameters accept other types.</p>
 <p><code>python3 tools/native-puts-test.py bin/trbn --reference /path/to/trb</code> compares

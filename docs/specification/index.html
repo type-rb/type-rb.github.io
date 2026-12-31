@@ -1570,6 +1570,31 @@ other decoders apply only their explicitly declared missing-field behavior.</li>
 <li>The canonical annotated spelling is
 <code>name: Type = expression @attribute(...)</code>.</li>
 </ul>
+<p><strong>JSON number decoding.</strong> Wherever the checked schema for <code>JSON.decode&lt;T&gt;</code>
+expects a <code>Float</code>, a JSON number may exceed the portable <code>Integer</code> range
+even if it has no fractional part. The decoder rounds an inexact value to
+the nearest IEEE 754 binary64 value, breaking ties toward the even significand.
+A nonfinite result is a decode error. This rule follows the expected type
+through nullable values, array elements, hash values and record fields,
+using the wire name after any <code>@json</code> renaming.</p>
+<p>At all other positions, including unknown fields, an integral number outside
+the portable range remains a decode error. The same range check applies to
+<code>JSON.parse</code>, which has no expected type.</p>
+<p><strong>JSON output.</strong> <code>JSON.encode</code> and <code>JSON.stringify</code> use the string, number,
+and property ordering rules of <a href="https://www.rfc-editor.org/rfc/rfc8785.html#section-3.2">RFC 8785, section 3.2</a>.
+They emit compact JSON and recursively sort object members by the unsigned
+UTF-16 code units of the unescaped wire name after <code>@json</code> renaming. They
+preserve array order. This ordering applies only to JSON output.</p>
+<p>String keys and values escape quotation marks, backslashes and U+0000
+through U+001F. Other characters, including <code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code>, U+2028 and U+2029,
+remain literal. Integers retain their exact decimal value. Finite Floats
+use the shortest round-tripping digits, fixed notation for nonzero
+magnitudes in <code>[1e-6, 1e21)</code> and lowercase exponential notation outside it.
+Both zeros become <code>0</code>. Nonfinite numbers produce an encoding error.</p>
+<p>These output rules do not guarantee full JSON Canonicalization Scheme
+conformance. Existing Unicode replacement and input handling still apply.
+When embedding JSON in HTML, escape it for the specific HTML context.
+For example, a JSON string can contain a literal <code>&lt;/script&gt;</code>.</p>
 <h3 id="314-enums-raw-values-and-sum-types">3.14 Enums, raw values, and sum types</h3>
 <p>An <code>enum</code> declaration defines a closed nominal set of uppercase variants. It
 is allowed at top level or directly inside a module. TypeRB uses the shared

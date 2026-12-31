@@ -970,20 +970,33 @@ ancestor directory. Go output and the typed-IR REPL need no additional adapter.<
 <code>Hash&lt;String, V&gt;</code>, nested records, raw-value enums, and <code>@json</code> record-field
 wire names. Raw-value enums encode as their declared String or Integer raw
 value and reject unknown values during decode. Unknown object fields are
-ignored. Schema information remains in typed IR; generated code does not
-reflect over target objects.</p>
+ignored after their JSON values have passed the usual parse checks.
+Schema information remains in typed IR. Generated code does not reflect over
+target objects.</p>
 <p><code>JSON.parse</code> accepts strict JSON. <code>JSONC.parse</code> additionally accepts line and
 block comments. Both reject trailing commas. Parse, stringify, encode, decode,
 and accessors return typed errors with JSON Pointer paths where applicable.</p>
-<p><code>JSON.encode</code> and <code>JSON.stringify</code> order object keys by ascending UTF-8
-bytes of the actual JSON key, after field renaming. This applies recursively
-to records and hashes. Array order is preserved. Both signed zeros encode
-as <code>0</code>. Other finite Floats use the shortest round-tripping digits, with
-fixed notation for magnitudes in <code>[1e-6, 1e21)</code> and lowercase exponent
-notation otherwise (for example <code>1e-7</code> and <code>1e+21</code>). An integral Float such
-as <code>8.0</code> encodes as <code>8</code>.</p>
-<p>Go output currently uses the stable <code>encoding/json</code> API. The experimental
-<code>encoding/json/v2</code> package is not required by generated projects.</p>
+<p><code>JSON.decode&lt;Float&gt;</code> accepts both <code>100000000000000000000</code> and <code>1e20</code>.
+Inexact numbers round to the nearest binary64 value, with ties to even.
+Overflow such as <code>1e400</code> returns a decode error. The same rule applies to
+nested Float fields and elements. <code>JSON.decode&lt;Integer&gt;</code> and <code>JSON.parse</code>
+still reject integral numbers outside the portable Integer range.</p>
+<p><code>JSON.encode</code> and <code>JSON.stringify</code> follow the output rules for strings,
+numbers and object keys in <a href="https://www.rfc-editor.org/rfc/rfc8785.html#section-3.2">RFC 8785</a>.
+They sort records and hashes recursively by the UTF-16 code units of the
+actual key after <code>@json</code> renaming and before escaping. For example, <code>&quot;😀&quot;</code>
+sorts before <code>&quot;～&quot;</code> and <code>&quot;10&quot;</code> sorts before <code>&quot;2&quot;</code>. Array order is preserved.</p>
+<p>Only quotation marks, backslashes and control characters U+0000 through
+U+001F need escaping. Keys and values keep <code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code>, U+2028 and U+2029
+as written. Use context-specific escaping when embedding JSON in HTML.
+A literal <code>&lt;/script&gt;</code> can end a script element.</p>
+<p>Both signed zeros encode as <code>0</code>. Other finite Floats use the shortest
+round-tripping digits, with fixed notation for magnitudes in <code>[1e-6, 1e21)</code>
+and lowercase exponent notation otherwise (for example <code>1e-7</code> and <code>1e+21</code>).
+An integral Float such as <code>8.0</code> encodes as <code>8</code>.</p>
+<p>TypeRB keeps its existing Unicode replacement behavior and does not
+guarantee full RFC 8785 conformance. Generated Go uses <code>encoding/json/jsontext</code>,
+part of the Go standard library since Go 1.27.</p>
 <h2 id="date-and-time">Date and time</h2>
 <p><code>trb/std/time</code> separates exact instants from timezone-free civil values:</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> { </span><span style="color:#FFA657">Date</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">DateTime</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">Duration</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">Instant</span><span style="color:#E6EDF3">, </span><span style="color:#FFA657">TimeZone</span><span style="color:#E6EDF3"> } </span><span style="color:#FF7B72">from</span><span style="color:#A5D6FF"> trb/std/time</span></span>
