@@ -81,7 +81,9 @@
 			</aside>
 			<main class="docs-main">
 				<article class="markdown-body"><h1 id="project-workflow">Project workflow</h1>
-<p>Planned work is tracked in issues and the associated project board.
+<p>Track the original issues from <code>type-rb/type-rb</code>, <code>type-rb/type-rb-native</code>
+and <code>type-rb/type-rb-go</code> in <a href="https://github.com/orgs/type-rb/projects/6">Project 6</a>.
+Use repository-qualified references across repositories.
 Agents do the implementation work. The maintainer approves initiatives and
 answers decisions. There are no sprints: a weekly review and work-in-progress
 limits keep the flow moving.</p>
@@ -89,19 +91,25 @@ limits keep the flow moving.</p>
 <ul>
 <li><strong>Initiative</strong> (issue type): a measurable outcome delivered through several
 tasks, such as a reduced benchmark ratio or a completed language family.
-Long-running milestone issues, such as MIR consolidation (#439) and
-basic-language completion (#454), stay open as parents of initiatives.</li>
+Long-running milestone issues, such as MIR consolidation (type-rb/type-rb-native#439)
+and basic-language completion (type-rb/type-rb-native#454), stay open as
+parents of initiatives.</li>
 <li><strong>Task</strong> or <strong>Bug</strong> (issue type): one reviewable change, normally one PR. Each
-task is a sub-issue of exactly one initiative. A bug waiting for triage and an
-emergency repair of <code>main</code> may exist without a parent.</li>
+new task should link directly to one initiative. For existing nested
+tasks, check the entire parent chain before starting.
+A bug awaiting triage or an emergency repair of <code>main</code> may lack a parent.</li>
+<li><strong>Feature</strong> (issue type): a proposal for review. Use the Specification
+proposal form for language decisions and set Attention to Needs decision.</li>
 </ul>
-<p>Open initiatives with the Initiative form, tasks with the Task form, and
-specification improvements with the Specification proposal form. They set
-the issue type and add it to the project when the author has project write
-permission. The auto-add workflow also collects new or updated open issues from
-this repository, including those created without the forms. A project
-collaborator handles any missed additions during triage; the form's project
-setting does not grant access. Use All for triage and historical lookup.</p>
+<p>Use the Initiative and Task forms for planned work. Forms can add issues only
+when the author has project write access. During triage, check for missing
+issues across all three repositories, including those filed without a form.
+Add the original issue once. Keep unclassified imports in All for triage.</p>
+<p>Use issue types for the kind of work and Area for its primary surface. Set
+Family only when an entry in the language registry fits. Labels are optional.
+Record Priority and Touches when planning a task. If a dependency or a release
+milestone prevents work, set Blocked and link the prerequisite in the issue.
+Clear Attention after verifying the dependency or recording the decision.</p>
 <h2 id="views-and-fields">Views and fields</h2>
 <table>
 <thead>
@@ -118,6 +126,10 @@ setting does not grant access. Use All for triage and historical lookup.</p>
 <tr>
 <td>Tasks</td>
 <td>Open work and issues closed in the last seven days, grouped by Status</td>
+</tr>
+<tr>
+<td><a href="https://github.com/orgs/type-rb/projects/6/views/5">Ready</a></td>
+<td>Unclaimed leaf Task candidates with a parent, priority and scope</td>
 </tr>
 <tr>
 <td>Decisions</td>
@@ -175,7 +187,10 @@ window advances automatically. An issue without a closed date stays visible.</p>
 </tr>
 </tbody>
 </table>
-<p>Todo records pending work; it does not authorize implementation. A task is
+<p>Ready uses <code>is:open type:Task status:Todo no:attention has:priority has:touches has:parent-issue no:claim no:sub-issues-progress</code>.
+Check the parent initiative, acceptance, dependencies and overlapping work
+before claiming a candidate. Review parent tasks separately in Tasks.</p>
+<p>Todo records pending work. A task is
 eligible to start when its initiative is Active, its acceptance criteria and
 Touches are clear, its dependencies are resolved, and no decision is pending.
 Imported issues without a parent remain available for triage, not automatic
@@ -191,47 +206,70 @@ before P2, and older items first within a priority.</li>
 slot is free, an agent activates the highest-priority Approved initiative
 after recording its Metric, Target and Baseline and preparing the first task,
 and notes the activation on the initiative issue.</li>
-<li>An agent run holds at most two tasks In progress: one being implemented and
-at most one waiting for PR review or CI. Waiting work still counts toward WIP.</li>
+<li>An agent run holds at most three tasks In progress, with at most one in
+implementation and up to two waiting for review or CI. Waiting work
+still counts toward WIP.</li>
 <li>When <code>Main validation</code> fails, repairing or reverting <code>main</code> comes first and may
 skip the normal eligibility and initiative rules. Record the repair as a task
 afterwards when the fix needs follow-up work.</li>
 </ul>
 <h2 id="claiming-a-task">Claiming a task</h2>
-<p>Claims are serialized through a create-only branch with a unique commit for
-each acquisition attempt. Run this from the repository, replacing the task
-number and owner with public identifiers:</p>
+<p>Create all new claims in <code>type-rb/type-rb</code>, even for work implemented
+elsewhere. The issue repository and number together identify the task.
+Keep existing claims in their original repositories until their owners
+release them. Never copy, rename or replace an active claim.</p>
+<p>Before claiming, verify the original issue URL, an empty Claim and an eligible
+Status. During the transition, check both Native repositories for older
+<code>claim/task-&lt;number&gt;</code> branches. Stop on a match or a failed lookup and
+reconcile ownership before continuing. All new writers must use the same
+convention. Run the following from a checkout whose origin fetch and push
+URLs both point to <code>type-rb/type-rb</code>. Replace the example issue and owner.</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#79C0FF">set</span><span style="color:#79C0FF"> -eu</span></span>
+<span class="line"><span style="color:#E6EDF3">issue_repo</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">type-rb-native</span></span>
 <span class="line"><span style="color:#E6EDF3">task</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">123</span></span>
 <span class="line"><span style="color:#E6EDF3">claim_owner</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">'codex:REPLACE_WITH_RUN_ID'</span></span>
-<span class="line"><span style="color:#E6EDF3">claim_ref</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">"refs/heads/claim/task-</span><span style="color:#E6EDF3">$task</span><span style="color:#A5D6FF">"</span></span>
+<span class="line"><span style="color:#E6EDF3">claim_ref</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">"refs/heads/claim/</span><span style="color:#E6EDF3">$issue_repo</span><span style="color:#A5D6FF">/task-</span><span style="color:#E6EDF3">$task</span><span style="color:#A5D6FF">"</span></span>
+<span class="line"><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> url </span><span style="color:#FF7B72">in</span><span style="color:#A5D6FF"> "$(</span><span style="color:#FFA657">git</span><span style="color:#A5D6FF"> remote get-url </span><span style="color:#79C0FF">--all</span><span style="color:#A5D6FF"> origin)"</span><span style="color:#A5D6FF"> "$(</span><span style="color:#FFA657">git</span><span style="color:#A5D6FF"> remote get-url </span><span style="color:#79C0FF">--push</span><span style="color:#79C0FF"> --all</span><span style="color:#A5D6FF"> origin)"</span><span style="color:#E6EDF3">; </span><span style="color:#FF7B72">do</span></span>
+<span class="line"><span style="color:#FF7B72">  case</span><span style="color:#A5D6FF"> "${</span><span style="color:#E6EDF3">url</span><span style="color:#FF7B72">%</span><span style="color:#A5D6FF">.</span><span style="color:#E6EDF3">git</span><span style="color:#A5D6FF">}"</span><span style="color:#FF7B72"> in</span></span>
+<span class="line"><span style="color:#A5D6FF">    https://github.com/type-rb/type-rb</span><span style="color:#FF7B72">|</span><span style="color:#A5D6FF">git</span><span style="color:#FF7B72">@</span><span style="color:#A5D6FF">github.com:type-rb/type-rb</span><span style="color:#FF7B72">)</span><span style="color:#E6EDF3"> ;;</span></span>
+<span class="line"><span style="color:#FF7B72">    *)</span><span style="color:#79C0FF"> exit</span><span style="color:#79C0FF"> 1</span><span style="color:#E6EDF3"> ;;</span></span>
+<span class="line"><span style="color:#FF7B72">  esac</span></span>
+<span class="line"><span style="color:#FF7B72">done</span></span>
+<span class="line"><span style="color:#FF7B72">for</span><span style="color:#E6EDF3"> repo </span><span style="color:#FF7B72">in</span><span style="color:#A5D6FF"> type-rb</span><span style="color:#A5D6FF"> type-rb-native</span><span style="color:#E6EDF3">; </span><span style="color:#FF7B72">do</span></span>
+<span class="line"><span style="color:#E6EDF3">  legacy</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">$(</span><span style="color:#FFA657">git</span><span style="color:#A5D6FF"> ls-remote</span><span style="color:#A5D6FF"> "https://github.com/type-rb/</span><span style="color:#E6EDF3">$repo</span><span style="color:#A5D6FF">.git"</span><span style="color:#A5D6FF"> "refs/heads/claim/task-</span><span style="color:#E6EDF3">$task</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#79C0FF">  test</span><span style="color:#79C0FF"> -z</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$legacy</span><span style="color:#A5D6FF">"</span><span style="color:#FF7B72"> ||</span><span style="color:#79C0FF"> exit</span><span style="color:#79C0FF"> 1</span></span>
+<span class="line"><span style="color:#FF7B72">done</span></span>
 <span class="line"><span style="color:#FFA657">git</span><span style="color:#A5D6FF"> fetch</span><span style="color:#A5D6FF"> origin</span><span style="color:#A5D6FF"> main</span></span>
-<span class="line"><span style="color:#E6EDF3">claim_base</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">$(</span><span style="color:#FFA657">git</span><span style="color:#A5D6FF"> rev-parse</span><span style="color:#A5D6FF"> origin/main</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#E6EDF3">claim_base</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">$(</span><span style="color:#FFA657">git</span><span style="color:#A5D6FF"> rev-parse</span><span style="color:#A5D6FF"> FETCH_HEAD</span><span style="color:#E6EDF3">)</span></span>
 <span class="line"><span style="color:#E6EDF3">claim_tree</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">$(</span><span style="color:#FFA657">git</span><span style="color:#A5D6FF"> rev-parse</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$claim_base</span><span style="color:#A5D6FF">^{tree}"</span><span style="color:#E6EDF3">)</span></span>
 <span class="line"><span style="color:#E6EDF3">claim_nonce</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">$(</span><span style="color:#FFA657">python3</span><span style="color:#79C0FF"> -c</span><span style="color:#A5D6FF"> 'import uuid; print(uuid.uuid4())'</span><span style="color:#E6EDF3">)</span></span>
 <span class="line"><span style="color:#E6EDF3">claim_sha</span><span style="color:#FF7B72">=</span><span style="color:#E6EDF3">$(</span><span style="color:#FFA657">git</span><span style="color:#A5D6FF"> commit-tree</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$claim_tree</span><span style="color:#A5D6FF">"</span><span style="color:#79C0FF"> -p</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$claim_base</span><span style="color:#A5D6FF">"</span><span style="color:#FF7B72"> \</span></span>
-<span class="line"><span style="color:#79C0FF">  -m</span><span style="color:#A5D6FF"> "Claim task </span><span style="color:#E6EDF3">$task</span><span style="color:#A5D6FF"> by </span><span style="color:#E6EDF3">$claim_owner</span><span style="color:#A5D6FF">; nonce </span><span style="color:#E6EDF3">$claim_nonce</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#79C0FF">  -m</span><span style="color:#A5D6FF"> "Claim </span><span style="color:#E6EDF3">$issue_repo</span><span style="color:#A5D6FF">#</span><span style="color:#E6EDF3">$task</span><span style="color:#A5D6FF"> by </span><span style="color:#E6EDF3">$claim_owner</span><span style="color:#A5D6FF">; nonce </span><span style="color:#E6EDF3">$claim_nonce</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">)</span></span>
 <span class="line"><span style="color:#FFA657">git</span><span style="color:#A5D6FF"> push</span><span style="color:#79C0FF"> --force-with-lease=</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">$claim_ref</span><span style="color:#A5D6FF">:"</span><span style="color:#A5D6FF"> origin</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$claim_sha</span><span style="color:#A5D6FF">:</span><span style="color:#E6EDF3">$claim_ref</span><span style="color:#A5D6FF">"</span></span>
 <span class="line"></span></code></pre>
 <p>The nonce must be fresh for every acquisition attempt, even in the same run.
 Pushing <code>origin/main</code> directly is unsafe: when the existing branch already
 points to that commit, Git returns success with <code>Everything up-to-date</code> even
 with the empty lease. The distinct claim commit makes an existing branch reject
-the create-only push. A plain push is not a claim either. If creation fails,
+the create-only push. Use the empty lease for every new claim. If creation fails,
 do not start work or update the board. If the network result is uncertain,
 compare the remote ref with the saved <code>claim_sha</code> before retrying or proceeding.</p>
 <p>The claim commit has the baseline tree and is only an ownership token. Create
-the implementation branch from main, not from the claim branch. Keep the token
-SHA for the lifetime of the claim and never add implementation commits to it.</p>
-<p>After a successful claim, set Claim to <code>&lt;agent&gt;:&lt;run-id&gt;@&lt;claim-sha&gt;</code>, set Claim
-updated to today and move Status to In progress. If a board update fails, retain
-the branch and reconcile the fields before working. Refresh Claim updated each
+the implementation branch from main in the implementation repository.
+Save the claim repository, ref and SHA until release. Never add implementation
+commits to the claim branch.</p>
+<p>After a successful push, recheck the board and legacy refs. If ownership
+conflicts, stop and reconcile it before working. Otherwise set Claim to
+<code>&lt;agent&gt;:&lt;run-id&gt;@&lt;claim-sha&gt;</code>, set Claim updated to today and move Status
+to In progress. If a board update fails, retain the branch and reconcile
+the fields before working. Refresh Claim updated each
 day the work continues, and verify the remote ref still matches the saved token
 before resuming work or changing ownership fields.</p>
 <p>When the task reaches Done, or the owner stops working, reconcile Status and
 clear Claim and Claim updated while still holding the branch. Unfinished work
-returns to Todo; record any blocker in Attention. Then release only the saved
-token:</p>
+returns to Todo. Record any blocker in Attention. Release from the original
+claim checkout using the saved ref and token, including the original
+unqualified ref for older claims.</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">git</span><span style="color:#A5D6FF"> push</span><span style="color:#79C0FF"> --force-with-lease=</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">$claim_ref</span><span style="color:#A5D6FF">:</span><span style="color:#E6EDF3">$claim_sha</span><span style="color:#A5D6FF">"</span><span style="color:#A5D6FF"> origin</span><span style="color:#A5D6FF"> ":</span><span style="color:#E6EDF3">$claim_ref</span><span style="color:#A5D6FF">"</span></span>
 <span class="line"></span></code></pre>
 <p>Never replace the saved SHA with a newly observed owner's SHA to force release.
@@ -243,15 +281,22 @@ fresh acquisition. A resumed former owner must stop if its token no longer
 matches. Claim branches are coordination records and are never merged.</p>
 <h2 id="delivering-a-task">Delivering a task</h2>
 <ol>
-<li>Work on a separate branch and open a PR. Use <code>Closes #&lt;n&gt;</code> for the Task or Bug
-whose acceptance criteria the PR completes. Keep Status In progress through
-review and CI. For partial work, use a plain issue reference and leave it open.</li>
+<li>Work on a separate branch and open a PR. Use <code>Closes #&lt;n&gt;</code> for a completed
+Task or Bug in the same repository. Across repositories, use the full
+<code>Closes type-rb/&lt;repository&gt;#&lt;n&gt;</code> only when all acceptance criteria pass.
+Keep Status In progress through review and CI. For partial work, use a
+plain issue reference and leave it open.</li>
 <li>Merge once PR acceptance passes, following <a href="/docs/ci-validation/">CI validation</a>,
 within the task's merge authorization. Merging to the default branch closes
 the linked task, and the project automation sets Done. For investigation or
 documentation work without a PR, record the result and evidence before
 closing the completed task.</li>
-<li>Release the claim and clean up the implementation branch and worktree.
+<li>Verify the original issue and its board status. For partial delivery,
+record the merged PR, outstanding work, owner and next review trigger.
+Check the parent chain and unblock affected tasks only when their
+prerequisites hold. Refresh initiative evidence without inferring
+completion from a child. Release the claim when work ends and clean up
+the implementation branch and worktree.
 Task closure does not require a separate wait for <code>Main validation</code>.</li>
 <li><code>Main validation</code> remains the repository integration authority. Monitor its
 result, and fix or revert a failure before further feature merges. If a
@@ -315,7 +360,8 @@ settings.</p>
 Enable these built-in workflows in Project settings:</p>
 <ul>
 <li>Auto-add to project: new or updated open issues in this repository, using
-<code>is:issue is:open</code> with the repository selected.</li>
+<code>is:issue is:open</code> with the repository selected. Check coverage for each
+source repository and reconcile uncovered sources during triage.</li>
 <li>Item added to project: issues get Status Todo. When importing already closed
 issues, explicitly set Done after adding them; this workflow has no state filter.</li>
 <li>Item closed: issues get Status Done.</li>
