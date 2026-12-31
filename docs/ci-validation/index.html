@@ -189,6 +189,10 @@ prerequisite success is not Native qualification.</p>
 <td>Planning, reference language quick checks, documentation and unchanged Darwin/Linux CLI builds; no complete compiler units</td>
 </tr>
 <tr>
+<td>Modified scripts in <code>tools/ci-cli-regressions.json</code> and reviewed ORM adapters with their generated catalog</td>
+<td>Keep the existing quick, compiler unit, CLI, target and memory checks where applicable. On tiered PRs only, defer recovery, CLI cache invalidation and the arm64 regression to main</td>
+</tr>
+<tr>
 <td>Exact CLI adapter, launcher, build helper and CLI-test inputs listed in <code>cliInputs</code></td>
 <td>Planning, quick, complete compiler units and Darwin/Linux CLI artifacts</td>
 </tr>
@@ -225,6 +229,16 @@ and target checks still execute; only worker-memory measurements are omitted. Co
 production source and measurement policies retain conservative routing. A mixed
 non-exempt code change restores the previous compiler measurement requirements;
 changing routing/execution workflows still exercises the full graph.</p>
+<p>The Linux CLI build runs each registered regression group. It checks the
+successful scripts and their hashes against the current registry and compiler.
+A missing group, a child error or a stale result fails the job. The two
+selection tests exercise compiler discovery and filename-only traversal.
+The SQLite and MySQL groups exercise the ORM adapters listed in <code>ormInputs</code>.
+Quick also compares their embedded sources with the checked-in catalog.
+Both an adapter and <code>compiler/src/project/official/orm.trb</code> must be modified
+for that adapter to qualify. Only Git status <code>M</code> qualifies. Unknown scripts,
+additions, deletions, renames, type changes and incomplete inventories keep
+the complete gate. Changing a group definition or its runner also keeps it.</p>
 <p>CLI adapters are outside the ordinary compiler source closure. The CLI workflow
 builds the current core from the pinned Native seed, verifies fixed points, runs
 the CLI/REPL test scripts listed in <code>.github/workflows/native-cli.yml</code> and
