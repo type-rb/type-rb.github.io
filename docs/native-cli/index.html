@@ -426,12 +426,16 @@ TypeRB line. At a statement breakpoint Delve can inspect authored parameters
 and visible locals by name. For example, after a branch updates a mutable
 local, its value at the join reflects the branch taken. A name declared
 inside that branch leaves scope at the join, and a shadowed outer name
-becomes visible again. These names must be ASCII Go identifiers available
-in the generated function.</p>
+becomes visible again. Watches accept available Go identifiers, including
+Unicode letters and decimal digits after the first character. For example,
+<code>小計 := 単価 * 個数</code> exposes all three names at the next statement.
+For reserved or conflicting names, use the generated names shown by Delve.</p>
 <p>The official VS Code extension offers Run on the top-level <code>main()</code>
 declaration and Debug on a standalone Go entry. Compiled Go tests use
-the same authored locations and local-variable information. Restart reruns
-the current session executable. Starting a new session rebuilds edited source.</p>
+the same authored locations and local-variable information. An application
+can stay paused while you debug a test in the same project. <strong>Restart</strong> above
+<code>main()</code> reruns the application's executable and leaves a paused test alone.
+Starting a new session rebuilds edited source.</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> build</span><span style="color:#79C0FF"> --config</span><span style="color:#A5D6FF"> trbconfig.jsonc</span><span style="color:#79C0FF"> --compile</span><span style="color:#79C0FF"> --debug</span><span style="color:#79C0FF"> --outfile</span><span style="color:#A5D6FF"> bin/debug</span></span>
 <span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> build</span><span style="color:#79C0FF"> --mode</span><span style="color:#A5D6FF"> go</span><span style="color:#79C0FF"> --compile</span><span style="color:#79C0FF"> --debug</span><span style="color:#79C0FF"> --outfile</span><span style="color:#A5D6FF"> bin/file-debug</span><span style="color:#A5D6FF"> example.trb</span></span>
 <span class="line"></span></code></pre>
@@ -1444,9 +1448,12 @@ call through the interface, the editor shows the corresponding method
 in each class. A local import alias still leads to the original contract.</p>
 <p>For a configured project, <code>typerb/discoverTests</code> lists suites and cases
 with their parent identities, file URIs and declaration ranges. Project
-and file runs use the ordinary <code>test --reporter json</code> command. Native
-supports file and directory selection. Test-name selection is
-<a href="https://github.com/type-rb/type-rb-native/issues/643">deferred for v0.5</a>.</p>
+and file runs use the ordinary <code>test --reporter json</code> command.
+In Go mode, <code>textDocument/codeLens</code> offers <strong>Run Test</strong> and <strong>Debug Test</strong>
+above each case. VS Code passes the file and exact case names to the
+compiled test program. Other process modes offer <strong>Run Test File</strong> above
+the first suite. Browser projects have no test actions. CLI name patterns
+remain <a href="https://github.com/type-rb/type-rb/issues/1112">deferred for v0.5</a>.</p>
 <p>With <strong>Editor: Format On Type</strong> enabled for TypeRB, Enter and a leading
 <code>)</code>, <code>]</code> or <code>}</code> ask the server for the current line’s indentation. The reply
 changes only the leading whitespace and uses the editor’s tab or space

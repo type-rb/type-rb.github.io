@@ -82,7 +82,7 @@
 			<main class="docs-main">
 				<article class="markdown-body"><h1 id="testing-typerb-applications">Testing TypeRB applications</h1>
 <p>TypeRB provides a portable test API in <code>trb/std/test</code>. The same test source
-runs through the Go, Ruby, and TypeScript backends.</p>
+runs in Native, Go, Ruby and server-side TypeScript projects.</p>
 <p>Colocate unit tests with the source they exercise below the configured
 <code>sourceDir</code>. For <code>calculator.trb</code>, use <code>calculator_test.trb</code> in the same directory:</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span>calculator.trb</span></span>
@@ -131,23 +131,21 @@ helpers:</p>
 <span class="line"><span style="color:#FF7B72">	end</span></span>
 <span class="line"><span style="color:#FF7B72">end</span></span>
 <span class="line"></span></code></pre>
-<p>Run every project test with:</p>
+<p>Run every test in the project.</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> test</span></span>
 <span class="line"></span></code></pre>
-<p>Select a suite or case by its full display name:</p>
-<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> test</span><span style="color:#79C0FF"> -t</span><span style="color:#A5D6FF"> "Calculator / negative values$"</span></span>
-<span class="line"></span></code></pre>
-<p>Pass files or directories positionally to select their tests. Directories are
-searched recursively, and multiple paths form a union:</p>
+<p>To narrow the run, pass files or directories. TypeRB searches directories
+recursively and combines the selected paths.</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> test</span><span style="color:#A5D6FF"> src/calculator_test.trb</span></span>
 <span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> test</span><span style="color:#A5D6FF"> src/domain</span><span style="color:#A5D6FF"> src/application/orders_test.trb</span></span>
 <span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> test</span><span style="color:#A5D6FF"> src/domain/</span><span style="color:#79C0FF">*</span><span style="color:#A5D6FF">_test.trb</span></span>
 <span class="line"></span></code></pre>
 <p>The last example relies on shell expansion; <code>trb test</code> does not interpret a
 quoted glob. Only selected test files are compiled during a focused run, while
-the complete set of production files remains available.
-Editors combine the file and full name so identically named suites in different
-modules remain independent.</p>
+the complete set of production files remains available.</p>
+<p>The Go companion also supports a regular expression on the full name of a test case.
+For example, to run only the nested case above, use
+<code>trbg test -t &quot;^Calculator / negative values / preserves the sign$&quot;</code>.</p>
 <p>Failures return a nonzero process status and point to the original <code>.trb</code>
 assertion. <code>--reporter json</code> emits one JSON object per line for editors and
 other tools.</p>
@@ -207,11 +205,16 @@ registry, or mock-generation magic. Tests use ordinary constructors,
 interfaces, and explicit fake implementations. Higher-level testing packages
 can build on this portable core without changing the runner protocol.</p>
 <p>The VS Code extension discovers suites through <code>trb lsp</code> and groups them by
-file in Test Explorer. Run a project or a file to execute all its tests.
-Suite and case selections use the compiler's test-name filter when available.
-Go projects can also debug those selections with ordinary <code>.trb</code>
-breakpoints, stepping, and variable inspection through Delve. Test CodeLens
-actions use that same native Testing API and debugger integration.</p>
+file in Test Explorer. Run a project or a file to execute all its tests.</p>
+<p>In a Go project, place the cursor inside a case and choose <strong>TypeRB: Run Test</strong>
+or <strong>TypeRB: Debug Test</strong>. You can also use the actions above the case.
+Test Explorer can run or debug a nested suite by selecting its cases.
+The editor passes the file and exact case names to the compiled Go test
+program, so identical names in other files stay separate. The build checks
+the project's test sources before running the selection.</p>
+<p>In Native, Ruby and server-side TypeScript projects, the Native compiler
+offers <strong>Run Test File</strong> above the first suite. This runs every case in that
+file.</p>
 <p>TypeScript process tests currently require the Bun or Node runtime. Browser
 test execution is staged separately because it needs a browser host rather
 than the process runner used by <code>trb test</code>.</p>
