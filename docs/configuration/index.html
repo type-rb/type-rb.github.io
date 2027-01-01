@@ -95,7 +95,7 @@ and checksum rules.</p>
 <span class="line"><span style="color:#7EE787">  "mode"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"go"</span><span style="color:#E6EDF3">,</span></span>
 <span class="line"><span style="color:#7EE787">  "sourceDir"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"."</span><span style="color:#E6EDF3">,</span></span>
 <span class="line"><span style="color:#7EE787">  "outDir"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"build"</span><span style="color:#E6EDF3">,</span></span>
-<span class="line"><span style="color:#7EE787">  "copyFiles"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">true</span><span style="color:#E6EDF3">,</span></span>
+<span class="line"><span style="color:#7EE787">  "copyFiles"</span><span style="color:#E6EDF3">: [</span><span style="color:#A5D6FF">"public/**"</span><span style="color:#E6EDF3">],</span></span>
 <span class="line"><span style="color:#7EE787">  "packageManagement"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"managed"</span><span style="color:#E6EDF3">,</span></span>
 <span class="line"><span style="color:#7EE787">  "packages"</span><span style="color:#E6EDF3">: {</span></span>
 <span class="line"><span style="color:#7EE787">    "acme/contracts"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"v1.2.3"</span></span>
@@ -129,6 +129,40 @@ create separate projects.</p>
 <span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> init</span><span style="color:#79C0FF"> --mode</span><span style="color:#A5D6FF"> ruby</span><span style="color:#A5D6FF"> ruby-app</span></span>
 <span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> init</span><span style="color:#79C0FF"> --mode</span><span style="color:#A5D6FF"> typescript</span><span style="color:#79C0FF"> --runtime</span><span style="color:#A5D6FF"> bun</span><span style="color:#A5D6FF"> client</span></span>
 <span class="line"></span></code></pre>
+<h2 id="static-project-files">Static project files</h2>
+<p>A Go, Ruby or TypeScript source build copies only files selected by
+<code>copyFiles</code>. Omit the field or use <code>[]</code> to copy nothing.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#A5D6FF">"copyFiles"</span><span style="color:#E6EDF3">: [</span><span style="color:#A5D6FF">"index.html"</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">"public/**"</span><span style="color:#E6EDF3">, </span><span style="color:#A5D6FF">"src/**/*.css"</span><span style="color:#E6EDF3">]</span></span>
+<span class="line"></span></code></pre>
+<p>Paths start at the project root. The output keeps the relative path,
+bytes and permission bits. With <code>outDir</code> set to <code>dist</code>, the example writes
+<code>index.html</code> to <code>dist/index.html</code> and <code>src/main.css</code> to <code>dist/src/main.css</code>.</p>
+<ul>
+<li>Use <code>/</code> between components. A single <code>*</code> matches zero or more characters
+within a component. A complete <code>**</code> component matches zero or more levels.
+<code>src/**/*.css</code> includes both <code>src/main.css</code> and <code>src/theme/dark.css</code>.</li>
+<li>Wildcards do not match a leading dot. Write each hidden component
+explicitly. For example, <code>**</code> skips <code>.env</code>. Adding <code>.env</code> copies that file.</li>
+<li>Name regular files or use a pattern such as <code>public/**</code> for a directory.
+Absolute paths, empty components, <code>.</code>, <code>..</code>, negation, character classes
+and brace expansion are unsupported.</li>
+<li>A pattern that matches no eligible files is an error. A file matched
+several times is copied once. A collision with a generated file or its
+parent path is an error, including during a selected build. TypeScript
+reserves both <code>.ts</code> and <code>.tsx</code> for a module and reserves <code>package.json</code>
+when TypeRB manages packages. Use more specific patterns than <code>**</code>
+in managed projects. Generated manifests such as the Go module file
+and managed TypeScript package manifest do not require a copy pattern.</li>
+<li>Broad patterns skip symbolic links, TypeRB source files, the current
+output tree, <code>.trb</code>, <code>.git</code>, <code>node_modules</code> and directories starting with
+<code>trb-run-</code> or <code>trb-test-</code>. Directly selecting these paths fails.</li>
+</ul>
+<p>Selecting one source still copies every configured asset. A full build
+removes obsolete copies only if their contents and permissions are unchanged.
+A selected build leaves obsolete copies in place. <code>trb build --no-copy</code>
+skips the configured files for one build and follows the same cleanup rules.
+The flag takes no value. <code>--stdout</code> skips copying, and <code>--compile</code> rejects
+<code>--no-copy</code>.</p>
 <h2 id="modes">Modes</h2>
 <p>A project declares one mode: <code>go</code>, <code>ruby</code>, <code>typescript</code>, or <code>trb</code>. The mode
 selects the backend, target toolchain, and package ecosystem. It does not

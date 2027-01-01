@@ -353,26 +353,18 @@ library module without writing the output tree, use
 <code>trb build --stdout src/prices/unit.trb</code>. A library with one source file
 also supports <code>trb build --stdout</code>. An application with a <code>main()</code> needs
 the generated entry and uses a tree build.</p>
-<p>For Go, Ruby and TypeScript source trees, <code>copyFiles</code> defaults to <code>true</code>.
-A build copies regular files from the <strong>project root</strong>, keeping relative
-paths, bytes and permission bits. For example, <code>index.html</code> goes to
-<code>dist/index.html</code> and <code>src/style.css</code> goes to <code>dist/src/style.css</code> with
-<code>outDir: &quot;dist&quot;</code>. Selecting one source still copies the whole file set.
-This includes tests, configuration files and dotfiles such as <code>.env</code>.
-Review the output before publishing it. For generated source only, set
-<code>&quot;copyFiles&quot;: false</code> in the project or use <code>trb build --copy=false</code>.
-Use <code>--copy=true</code> to enable copying for a single build. <code>--stdout</code> does
-not copy files and <code>--compile</code> does not accept <code>--copy</code>.</p>
-<p>Native rejects symlinks in the project-relative path to <code>outDir</code>.
-A full build can replace a copied file with a directory or the reverse
-when all displaced files match their recorded contents and permissions.</p>
-<p>The walk skips the output tree, symlinks, TypeRB sources, Git metadata,
-<code>.trb</code>, <code>node_modules</code>, and directories starting with <code>trb-run-</code> or
-<code>trb-test-</code>. Generated paths take priority. A copied file replaces a
-regular file at its destination. Unlike the reference CLI, Native does
-not clear the entire output directory. A full build removes stale copies
-only when their contents and permissions still match the receipt in
-<code>.trb</code>. A selected build leaves stale copies alone.</p>
+<p>For Go, Ruby and TypeScript source trees, set
+<a href="/docs/configuration/#static-project-files"><code>copyFiles</code></a> to a list such as
+<code>[&quot;index.html&quot;, &quot;public/**&quot;, &quot;src/**/*.css&quot;]</code>. The default is no copies.
+Each pattern must match a file. Wildcards skip hidden names. A selected
+source build includes the entire configured selection. Use <code>--no-copy</code>
+to skip the selection once. A full build, including one with copying
+disabled, removes only obsolete copies whose bytes and permissions still
+match the receipt in <code>.trb</code>. A selected build keeps obsolete copies.</p>
+<p>Native rejects symlinks in the path to <code>outDir</code> and collisions with generated
+files. A full build can exchange a copied file and a directory when all
+displaced files match their receipts. A selected asset replaces a regular
+file at its destination.</p>
 <p>Generated TypeScript uses plain objects with named fields for records.
 Newtypes use the underlying value and nullable values use <code>null</code> for absence.
 An enum without payloads uses its raw value or variant name. Other enums use
