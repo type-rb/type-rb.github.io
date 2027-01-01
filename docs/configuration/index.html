@@ -110,31 +110,43 @@ and checksum rules.</p>
 <span class="line"><span style="color:#E6EDF3">  }</span></span>
 <span class="line"><span style="color:#E6EDF3">}</span></span>
 <span class="line"></span></code></pre>
-<p>Use <code>trb init</code> to create a valid starting config:</p>
-<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> init</span><span style="color:#79C0FF"> --mode</span><span style="color:#A5D6FF"> go</span><span style="color:#79C0FF"> --module</span><span style="color:#A5D6FF"> example.com/my-app</span><span style="color:#A5D6FF"> .</span></span>
-<span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> init</span><span style="color:#79C0FF"> --mode</span><span style="color:#A5D6FF"> ruby</span><span style="color:#A5D6FF"> .</span></span>
-<span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> init</span><span style="color:#79C0FF"> --mode</span><span style="color:#A5D6FF"> typescript</span><span style="color:#A5D6FF"> .</span></span>
+<h2 id="create-a-project">Create a project</h2>
+<p>Run <code>trb init</code> to create the configuration and the selected mode's manifests.
+The Native CLI refuses to overwrite an existing target. Add a <code>main.trb</code> at the
+project root and run <code>trb check</code> from there. Go uses the directory name as
+its default module path. TypeScript defaults to Node and npm. Selecting
+<code>--runtime bun</code> also selects Bun as package manager. For a browser project,
+use <code>--runtime browser</code>.</p>
+<p>For an HTTP application, run <code>trb init --mode trb --template web api</code>.
+The template sets <code>sourceDir</code> to <code>src</code> and creates an entry point, a JSON
+route and request ID and logging middleware. Run <code>trb check</code> in <code>api</code>.
+The Native CLI can build the server in Native and Go modes. Ruby and server
+TypeScript can check the template but still lack the server transport.</p>
+<p>Omit the destination to initialize the current directory. These examples
+create separate projects.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> init</span><span style="color:#79C0FF"> --mode</span><span style="color:#A5D6FF"> trb</span><span style="color:#A5D6FF"> hello</span></span>
+<span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> init</span><span style="color:#79C0FF"> --mode</span><span style="color:#A5D6FF"> go</span><span style="color:#79C0FF"> --module</span><span style="color:#A5D6FF"> example.com/my-app</span><span style="color:#A5D6FF"> my-app</span></span>
+<span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> init</span><span style="color:#79C0FF"> --mode</span><span style="color:#A5D6FF"> ruby</span><span style="color:#A5D6FF"> ruby-app</span></span>
+<span class="line"><span style="color:#FFA657">trb</span><span style="color:#A5D6FF"> init</span><span style="color:#79C0FF"> --mode</span><span style="color:#A5D6FF"> typescript</span><span style="color:#79C0FF"> --runtime</span><span style="color:#A5D6FF"> bun</span><span style="color:#A5D6FF"> client</span></span>
 <span class="line"></span></code></pre>
 <h2 id="modes">Modes</h2>
 <p>A project declares one mode: <code>go</code>, <code>ruby</code>, <code>typescript</code>, or <code>trb</code>. The mode
 selects the backend, target toolchain, and package ecosystem. It does not
 select a grammar variant or loosen portable type checking. Target-specific
 capabilities require an explicit <code>trb/platform/&lt;mode&gt;/*</code> import.</p>
-<p>The <code>trb</code> mode produces machine-code executables with the TypeRB runtime. This
-implementation does not build it. In a <code>trb</code> project, <code>check</code>, <code>fmt</code>, <code>lint</code>,
-<code>lsp</code>, <code>install</code>, <code>update</code>, and <code>web</code> work. <code>build</code>, <code>run</code>, <code>test</code>, <code>repl</code>, the
-<code>jobs</code> commands, and native package management report that the mode is not
-available. A <code>trb</code> project has no host package manifest, and
-<code>trb init --mode trb</code> writes only <code>trbconfig.jsonc</code>.</p>
+<p>The <code>trb</code> mode produces machine-code executables with the TypeRB runtime.
+Use the Native compiler (<code>trb</code>) for this output. The Go companion (<code>trbg</code>)
+can initialize the configuration but cannot produce a Native executable.
+Without a template, <code>trb init --mode trb</code> writes only <code>trbconfig.jsonc</code>.</p>
 <p>Go mode owns <code>go.mod</code>, Ruby mode owns <code>Gemfile</code> and <code>.ruby-version</code>, and
 TypeScript mode owns <code>package.json</code>. These files are deterministic views of
 the native <code>dependencies</code> and <code>devDependencies</code> in <code>trbconfig.jsonc</code>. Edit
-native dependencies through the config or <code>trb add --native</code> and
-<code>trb remove --native</code>, then run <code>trb sync</code>.</p>
+native dependencies through the config or the Go companion commands
+<code>trbg add --native</code> and <code>trbg remove --native</code>, then run <code>trbg sync</code>.</p>
 <p><code>go.version</code> must be Go 1.27 or later. Generated Go uses native generic
 methods introduced in Go 1.27, so projects targeting Go 1.26 are rejected.</p>
 <h2 id="typescript-toolchain">TypeScript toolchain</h2>
-<p>New managed TypeScript projects created by the Go companion use ESM, npm, and TypeScript 7.0.2:</p>
+<p>By default, new managed TypeScript projects use ESM, npm, and TypeScript 7.0.2:</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#E6EDF3">{</span></span>
 <span class="line"><span style="color:#7EE787">  "devDependencies"</span><span style="color:#E6EDF3">: {</span></span>
 <span class="line"><span style="color:#7EE787">    "typescript"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"7.0.2"</span></span>
