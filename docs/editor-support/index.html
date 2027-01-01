@@ -166,6 +166,13 @@ A built-in type such as <code>String</code> has no declaration in this project.
 While you type <code>post.author.na</code>, you can still jump from <code>author</code> to
 <code>record User</code> if the rest of the expression checks. The diagnostic for
 <code>na</code> stays visible until you finish the name.</p>
+<p>To try this inside a string, replace the last <code>puts</code> in the example with
+<code>puts(&quot;📚 #{[post].map { |row| row.author.name }[0]}&quot;)</code>. Delete <code>name</code>,
+leaving the dot after <code>author</code>. <strong>Go to Definition</strong> on <code>row</code> opens
+<code>|row|</code>. <strong>Go to Type Definition</strong> on <code>author</code> opens <code>record User</code>.</p>
+<p>If you keep <code>User</code> in a separate file, put its import at the top of your
+standalone entry. The editor keeps tracking unsaved changes to <code>User</code> while
+you type a trailing dot or leave a string open in the function.</p>
 <h2 id="navigate-to-an-implementation">Navigate to an implementation</h2>
 <p>Place the cursor on <code>Labeler</code> in the interface below and choose <strong>Go to
 Implementation</strong>. The editor opens <code>Plain</code>. Try the same command on
