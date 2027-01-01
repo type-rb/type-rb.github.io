@@ -172,6 +172,7 @@ build may leave a lock that must be inspected before removing it.</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">./trbn</span><span style="color:#A5D6FF"> install</span></span>
 <span class="line"><span style="color:#FFA657">./trbn</span><span style="color:#A5D6FF"> install</span><span style="color:#79C0FF"> --frozen</span><span style="color:#79C0FF"> --offline</span></span>
 <span class="line"><span style="color:#FFA657">./trbn</span><span style="color:#A5D6FF"> check</span><span style="color:#A5D6FF"> examples/main.trb</span></span>
+<span class="line"><span style="color:#FFA657">./trbn</span><span style="color:#A5D6FF"> check</span><span style="color:#79C0FF"> --diagnostic-format</span><span style="color:#A5D6FF"> json</span></span>
 <span class="line"><span style="color:#FFA657">./trbn</span><span style="color:#A5D6FF"> build</span></span>
 <span class="line"><span style="color:#FFA657">./trbn</span><span style="color:#A5D6FF"> build</span><span style="color:#79C0FF"> --stdout</span></span>
 <span class="line"><span style="color:#FFA657">./trbn</span><span style="color:#A5D6FF"> build</span><span style="color:#79C0FF"> --compile</span></span>
@@ -186,6 +187,16 @@ build may leave a lock that must be inspected before removing it.</p>
 <span class="line"><span style="color:#FFA657">./trbn</span><span style="color:#A5D6FF"> web</span><span style="color:#A5D6FF"> openapi</span><span style="color:#79C0FF"> --output</span><span style="color:#A5D6FF"> docs/openapi.json</span></span>
 <span class="line"><span style="color:#FFA657">./trbn</span><span style="color:#A5D6FF"> web</span><span style="color:#A5D6FF"> client</span><span style="color:#79C0FF"> --name</span><span style="color:#A5D6FF"> PublicClient</span><span style="color:#79C0FF"> --output</span><span style="color:#A5D6FF"> generated/api_client.trb</span></span>
 <span class="line"></span></code></pre>
+<p>Use <code>trb check --diagnostic-format json</code> for a project or add a standalone
+file path. All four modes write one schema version 1 report to stdout.
+The exit status is 0 for a successful check and 1 on failure. The default
+<code>--diagnostic-format human</code> keeps the text output. Invalid options use stderr.</p>
+<p>The report contains <code>diagnostics</code> and a <code>summary</code> with error and warning
+counts. Native reports its first error with the same code and message as
+the text diagnostic. Source locations use a point span, a zero-based byte
+offset and the lexer's one-based line and column. A line-only diagnostic uses
+column zero and the line's starting offset. Project errors without a
+source location use <code>TRB4000</code> and omit <code>location</code>.</p>
 <p>In mode <code>trb</code>, <code>build</code> writes QBE source to the configured <code>outDir</code> (default <code>build</code>), named
 <code>&lt;project-name&gt;.ssa</code>. <code>build --compile</code> writes <code>bin/&lt;project-name&gt;</code> by default.
 For standalone files, paths are relative to the entry file's directory and
@@ -1191,8 +1202,16 @@ metadata. Each module must belong to a declared dependency or its subpath.
 Contributions from separate packages can add distinct names to one module.
 Catalogs and optional <code>adapterTests.typescript.config</code> must be regular files
 below the package root. Run <code>trb adapter check [PACKAGE]</code> to validate an adapter
-without installation. These commands never run the adapter test command.
-The JSON report and explicit adapter test runner remain separate work.</p>
+without installation. Neither installation nor checking runs the package's
+test command. The explicit adapter test runner is still unavailable.</p>
+<p>For CI, use <code>trb adapter check --format json [PACKAGE]</code>. The default package
+root is the current directory. The command writes one protocol v2 report to
+stdout and exits with status 0 for success or 1 for validation errors.
+Check <code>summary.validAdapters</code> and <code>diagnostics</code> alongside the counts of
+modules, exports and supporting records. A readable catalog can report counts
+even if a module has no matching dependency. An invalid manifest omits the
+package identity. Invalid command options produce a usage error on stderr.
+Use <code>--format human</code> for the default text output.</p>
 <p>For example, a catalog for a package depending on <code>sample-text</code> can contain</p>
 <pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#E6EDF3">{</span></span>
 <span class="line"><span style="color:#7EE787">  "protocolVersion"</span><span style="color:#E6EDF3">: </span><span style="color:#79C0FF">2</span><span style="color:#E6EDF3">,</span></span>
