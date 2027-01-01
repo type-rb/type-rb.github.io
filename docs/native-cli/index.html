@@ -117,10 +117,20 @@ Digest, HMAC or SecureCompare.</p>
 archive for named zones. Applications do not yet bundle an embedded timezone
 database. Record the chosen data source when distributing an application.</p>
 <h2 id="build-and-run-from-a-checkout">Build and run from a checkout</h2>
-<p>On Darwin arm64, install the Xcode command-line tools. On Linux arm64, install
-a C toolchain, <code>make</code>, <code>curl</code>, <code>xz</code>, and <code>lld</code>. The contributor crypto source
-build also needs Perl; development CI archives can provide it prebuilt. Then run:</p>
-<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">python3</span><span style="color:#A5D6FF"> tools/build-crypto-dependencies.py</span><span style="color:#79C0FF"> --archives</span><span style="color:#A5D6FF"> /path/to/shared-source-cache</span><span style="color:#79C0FF"> --output</span><span style="color:#A5D6FF"> bin/crypto</span></span>
+<p>To try a release already installed on your PATH, use <code>trb repl</code>.
+The relative commands <code>./trb</code> and <code>./trbn</code> build this checkout. They need
+the pinned crypto archives even when the input does not import a crypto
+package. A matching Homebrew installation can supply the archives directly.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#E6EDF3">crypto</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">"$(</span><span style="color:#FFA657">brew</span><span style="color:#79C0FF"> --prefix</span><span style="color:#A5D6FF"> trb)/libexec/crypto"</span></span>
+<span class="line"><span style="color:#FFA657">python3</span><span style="color:#A5D6FF"> tools/crypto_artifacts.py</span><span style="color:#A5D6FF"> verify</span><span style="color:#A5D6FF"> "</span><span style="color:#E6EDF3">$crypto</span><span style="color:#A5D6FF">"</span></span>
+<span class="line"><span style="color:#E6EDF3">TRBN_CRYPTO_LIB_DIR</span><span style="color:#FF7B72">=</span><span style="color:#A5D6FF">"</span><span style="color:#E6EDF3">$crypto</span><span style="color:#A5D6FF">"</span><span style="color:#FFA657"> ./trb</span><span style="color:#A5D6FF"> repl</span></span>
+<span class="line"></span></code></pre>
+<p>If the installed bundle does not match the checkout, build the pinned
+dependencies from source. On Darwin arm64, install the Xcode command-line
+tools. On Linux arm64, install a C toolchain, <code>make</code>, <code>curl</code>, <code>xz</code> and <code>lld</code>.
+The crypto source build also needs Perl. Run the following commands from
+the repository root with a fresh <code>bin/crypto</code> destination.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">python3</span><span style="color:#A5D6FF"> tools/build-crypto-dependencies.py</span><span style="color:#79C0FF"> --archives</span><span style="color:#A5D6FF"> .trb/bootstrap/sources</span><span style="color:#79C0FF"> --output</span><span style="color:#A5D6FF"> bin/crypto</span></span>
 <span class="line"><span style="color:#FFA657">./trbn</span><span style="color:#79C0FF"> --version</span></span>
 <span class="line"><span style="color:#FFA657">./trbn</span><span style="color:#A5D6FF"> run</span></span>
 <span class="line"><span style="color:#FFA657">./trbn</span></span>
@@ -1334,12 +1344,34 @@ to their declarations in project source, including imported files. Editor
 positions and incremental edits use UTF-16 units. Semantic tokens supplement the extension's
 syntax highlighting. Use the document outline, workspace symbol search,
 folding and selection expansion to navigate the current source.</p>
-<p>Hover over a local binding, a record field, or a visible record or function
-to see its checked type or declaration. Completion offers visible functions,
-records and local bindings, including the fields of a local record after a
-dot. Signature help shows the parameters of a direct function or record
-constructor and follows the active argument in a nested call. These operations
-use the current project and its unsaved buffers. Find References, Rename Symbol
+<p>The checkout extension provides <strong>TypeRB: Start REPL</strong>. It starts a new
+terminal in the active project or standalone file's directory. It selects
+<code>trb</code> for native mode and <code>trbg</code> for Go, Ruby and TypeScript projects when
+neither <code>typerb.repl.path</code> nor <code>typerb.server.path</code> is explicitly set.
+<strong>Run</strong> starts a top-level <code>main()</code> for a runnable project or standalone
+file. TypeScript browser projects use their browser toolchain. Source
+breakpoints require Go mode.</p>
+<p>Completion uses the checked type of the expression before the dot. For
+example, in <code>names.map { |name| name.upc }</code> with <code>names: Array&lt;String&gt;</code>,
+accepting <code>upcase</code> inserts <code>upcase()</code> and leaves the closing brace intact.
+It also works after an index or a call such as <code>names[0].strip().</code>.
+Use <code>State::</code> for enum variants and <code>State.</code> for enum class methods.
+With <code>import trb/std/process</code>, typing <code>out: Process::</code> offers <code>Output</code>
+and <code>Error</code>. The editor preserves an existing nullable suffix and uses
+the local name of an aliased import.</p>
+<p>The language server can still complete a member when a later call is
+unfinished or one unrelated line fails to check. It checks a temporary
+copy of the current buffer and keeps the diagnostic on the original text.
+If it cannot determine the receiver type, it leaves the member list empty.</p>
+<p>In a call, completion suggests remaining record fields and named parameters
+once the required positional arguments are present. For example, after the
+path in <code>File.open</code> it offers <code>mode: </code>. It leaves an existing colon or
+argument list in place.
+Hover shows types and method signatures. Signature help follows the active
+argument of a function, record constructor or supported method, including
+nested calls. These operations use unsaved buffers in the current project
+or standalone file.</p>
+<p>Find References, Rename Symbol
 and document highlights use checked bindings and imports. For example,
 renaming a directly imported function updates its declaration, import and
 calls. In configured projects the search includes <code>*_test.trb</code> files and
@@ -1351,8 +1383,7 @@ It refuses the rename if the project has errors, the new name conflicts
 with another declaration or the uses no longer resolve together. Resolve
 diagnostics in test files as well as application files before renaming.
 Clients that support versioned edits also receive the open document versions.</p>
-<p>Implementation lookup and quick fixes remain separate work. The Run code
-lens is available for an eligible Go entry point.</p>
+<p>Implementation lookup and quick fixes remain separate work.</p>
 <p>For a configured project, <code>typerb/discoverTests</code> lists suites and cases
 with their parent identities, file URIs and declaration ranges. Project
 and file runs use the ordinary <code>test --reporter json</code> command. Native
@@ -1449,6 +1480,12 @@ character cell widths, and a cursor-following viewport for long input.
 Resize starts a fresh display region so old terminal reflow cannot corrupt
 cursor placement. Terminal settings are restored before evaluation and exit.</li>
 </ul>
+<p>Try entering <code>name := &quot;Ada&quot;</code> and pressing Tab after <code>name.upc</code>. A single
+match expands to <code>name.upcase()</code>. Press Enter to evaluate it. With
+<code>names := [&quot;Ada&quot;, &quot;Grace&quot;]</code>, try the same operation inside
+<code>names.map { |name| name.upc</code>, then finish the block with <code> }</code>. The editor
+checks the unfinished input without running it, so requesting completion
+after a call such as <code>items.pop().</code> does not remove an item.</p>
 <p>Project history is <code>.trb/repl_history</code>; standalone
 history is <code>~/.cache/trbn/repl_history_trb</code>. <code>TRBN_HISTORY</code> overrides that file.
 History uses the reference REPL's JSON string-array format.</p>
@@ -1459,8 +1496,9 @@ tracking; snapshot/recovery capabilities do not establish ordinary CLI support.
 The ordinary compiler's language and package restrictions still apply.
 Ordinary UTF-8 literals, code-point size/indexing and concatenation work in compiled programs
 and the REPL; invalid source encoding is rejected before token decoding.
-Language-server commands and host-language dependency management remain gaps.
-The editor does not yet provide every readline/vi binding, import-repair and argument-aware completion,
+See <a href="#editing-in-vs-code">Editing in VS Code</a> for the language server.
+Host-language dependency management remains a gap.
+The editor does not yet provide every readline/vi binding, import repair,
 or full Unicode grapheme-cluster segmentation (for example joined emoji).
 Completion follows the executable Native subset. Submissions are bounded to
 64 KiB, including paste; overflow is rejected without evaluating a prefix.
