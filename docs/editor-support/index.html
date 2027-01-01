@@ -134,6 +134,15 @@ prints <code>ADA, GRACE</code>. See the <a href="/docs/native-cli/#editing-in-vs
 for server capabilities and the <a href="/docs/native-cli/#repl">REPL guide</a> for terminal
 editing. Use the Go implementation's <code>trbg repl</code> for projects configured
 for Go, Ruby or TypeScript.</p>
+<h2 id="show-inferred-types">Show inferred types</h2>
+<p>With inlay hints enabled, <code>name := &quot;Ada&quot;</code> shows <code>: String</code> beside <code>name</code>.
+In <code>names.map { |name| name.upcase() }</code> the block parameter also gets a
+hint. The text on disk stays the same. Writing <code>name: String := &quot;Ada&quot;</code>
+makes the type explicit and removes the hint.</p>
+<p>In VS Code, set <strong>Editor › Inlay Hints: Enabled</strong> to <strong>on</strong>. In Neovim,
+run <code>:lua vim.lsp.inlay_hint.enable(true, { bufnr = 0 })</code> for this buffer.
+If an edit changes an imported function's return type, clients that
+support refresh can update the caller's hints before you save.</p>
 <h2 id="navigate-to-the-type-of-a-value">Navigate to the type of a value</h2>
 <p>Open this file and put the cursor on <code>post</code> in the last line of <code>main</code>.
 Choose <strong>Go to Type Definition</strong> to open <code>record Post</code>. Now put the cursor

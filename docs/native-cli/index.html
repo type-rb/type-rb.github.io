@@ -1369,6 +1369,10 @@ positions and incremental edits use UTF-16 units. Semantic tokens
 supplement the extension's syntax highlighting. Use the document outline,
 workspace symbol search, folding and selection expansion to navigate
 the current source.</p>
+<p>Enable <a href="/docs/editor-support/#show-inferred-types">inlay hints</a> to see the
+types inferred for variables, block parameters and pattern bindings.
+For example, after <code>import { User as Author } from people</code>, a value
+constructed with <code>Author.new(...)</code> shows <code>: Author</code>.</p>
 <p>Use <strong>Go to Type Definition</strong> on a variable, parameter, field or call
 result to open its project type. For example, <code>post.author</code> can take you to
 <code>record Post</code> or <code>record User</code>, depending on the selected name. Try the
