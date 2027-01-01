@@ -201,7 +201,7 @@ prerequisite success is not Native qualification.</p>
 <td>Planning, reference language quick checks, documentation and unchanged Darwin/Linux CLI builds; no complete compiler units</td>
 </tr>
 <tr>
-<td>Modified scripts in <code>tools/ci-cli-regressions.json</code> and reviewed ORM adapters with their generated catalog</td>
+<td>Modified scripts in <code>tools/ci-cli-regressions.json</code> and reviewed ORM or JSON adapters with their generated catalog</td>
 <td>Keep the existing quick, compiler unit, CLI, target and memory checks where applicable. On tiered PRs only, defer recovery, CLI cache invalidation and the arm64 regression to main</td>
 </tr>
 <tr>
@@ -245,6 +245,11 @@ changing routing/execution workflows still exercises the full graph.</p>
 successful scripts and their hashes against the current registry and compiler.
 A missing group, a child error or a stale result fails the job. The two
 selection tests exercise compiler discovery and filename-only traversal.
+The string, storage and GC mark checks also bind their results to the core
+compiler and QBE binaries. The JSON and UTF-8 checks use the built CLI.
+Changes to <code>compiler/packages/internal/json.trb</code> require a matching edit to
+<code>compiler/src/project/official/json.trb</code> to qualify. Quick verifies the embedded
+source and the JSON tests exercise it through the standard library.
 The SQLite and MySQL groups exercise the ORM adapters listed in <code>ormInputs</code>.
 Quick also compares their embedded sources with the checked-in catalog.
 Both an adapter and <code>compiler/src/project/official/orm.trb</code> must be modified
