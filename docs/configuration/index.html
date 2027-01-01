@@ -176,7 +176,9 @@ Without a template, <code>trb init --mode trb</code> writes only <code>trbconfig
 TypeScript mode owns <code>package.json</code>. These files are deterministic views of
 the native <code>dependencies</code> and <code>devDependencies</code> in <code>trbconfig.jsonc</code>. Edit
 native dependencies through the config or the Go companion commands
-<code>trbg add --native</code> and <code>trbg remove --native</code>, then run <code>trbg sync</code>.</p>
+<code>trbg add --native</code> and <code>trbg remove --native</code>. For managed TypeScript
+projects, run <code>trb sync</code> to regenerate <code>package.json</code> without installing
+packages. Use <code>trbg sync</code> for Go and Ruby projects.</p>
 <p><code>go.version</code> must be Go 1.27 or later. Generated Go uses native generic
 methods introduced in Go 1.27, so projects targeting Go 1.26 are rejected.</p>
 <h2 id="typescript-toolchain">TypeScript toolchain</h2>
@@ -377,7 +379,7 @@ generated imports are loaded:</p>
 <span class="line"><span style="color:#E6EDF3">  }</span></span>
 <span class="line"><span style="color:#E6EDF3">}</span></span>
 <span class="line"></span></code></pre>
-<p>For a managed Ruby project, <code>trb sync</code> writes the configured version to both
+<p>For a managed Ruby project, <code>trbg sync</code> writes the configured version to both
 <code>Gemfile</code> and <code>.ruby-version</code>. Bundler itself uses the version included with
 that Ruby release.</p>
 <p>The <code>require_relative</code> loader emits explicit relative requires. The <code>zeitwerk</code>

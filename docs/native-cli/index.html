@@ -169,7 +169,8 @@ refreshes and the separate pre-/post-publication verification boundary.
 in build invalidation. A lock serializes concurrent checkout builds; a killed
 build may leave a lock that must be inspected before removing it.</p>
 <h2 id="commands-and-project-configuration">Commands and project configuration</h2>
-<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">./trbn</span><span style="color:#A5D6FF"> install</span></span>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FFA657">./trbn</span><span style="color:#A5D6FF"> sync</span><span style="color:#E6EDF3"> [--config </span><span style="color:#A5D6FF">PATH]</span></span>
+<span class="line"><span style="color:#FFA657">./trbn</span><span style="color:#A5D6FF"> install</span></span>
 <span class="line"><span style="color:#FFA657">./trbn</span><span style="color:#A5D6FF"> install</span><span style="color:#79C0FF"> --frozen</span><span style="color:#79C0FF"> --offline</span></span>
 <span class="line"><span style="color:#FFA657">./trbn</span><span style="color:#A5D6FF"> check</span><span style="color:#A5D6FF"> examples/main.trb</span></span>
 <span class="line"><span style="color:#FFA657">./trbn</span><span style="color:#A5D6FF"> check</span><span style="color:#79C0FF"> --diagnostic-format</span><span style="color:#A5D6FF"> json</span></span>
@@ -1190,7 +1191,14 @@ uses a content-addressed <code>.trb/packages</code> cache. Git must be installed
 <code>PATH</code>; TypeRB passes argument vectors to it without a shell. Git handles normal
 SSH/HTTPS credentials. Password-bearing URLs, URL queries/fragments and
 unsupported version ranges are rejected before acquisition.</p>
-<p>For managed TypeScript projects, <code>trb install</code> merges the
+<p>In a managed TypeScript project, run <code>trb sync</code> to refresh <code>package.json</code>
+without invoking npm or Bun. The command prints the manifest path. It finds
+the configuration from the current directory or accepts <code>--config PATH</code>.
+It reads project and package imports, including tests, and skips the output
+directory. If declared TypeRB packages need a new lock, run <code>trb install</code>
+first. Sync leaves lockfiles and installed packages alone. It rejects
+externally managed projects. Use <code>trbg sync</code> for Go and Ruby manifests.</p>
+<p>Both <code>trb sync</code> and <code>trb install</code> merge the
 <code>nativeDependencies.typescript</code> requirements of direct and transitive TypeRB
 packages with the project's npm dependencies. Matching versions can be shared.
 A conflicting requirement reports the package name and both versions. Existing
