@@ -134,6 +134,29 @@ prints <code>ADA, GRACE</code>. See the <a href="/docs/native-cli/#editing-in-vs
 for server capabilities and the <a href="/docs/native-cli/#repl">REPL guide</a> for terminal
 editing. Use the Go implementation's <code>trbg repl</code> for projects configured
 for Go, Ruby or TypeScript.</p>
+<h2 id="navigate-to-the-type-of-a-value">Navigate to the type of a value</h2>
+<p>Open this file and put the cursor on <code>post</code> in the last line of <code>main</code>.
+Choose <strong>Go to Type Definition</strong> to open <code>record Post</code>. Now put the cursor
+on <code>author</code>. The same command opens <code>record User</code>. <strong>Go to Definition</strong>
+on <code>author</code> instead opens the field inside <code>Post</code>.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">record</span><span style="color:#FFA657"> User</span></span>
+<span class="line"><span style="color:#E6EDF3">  name: </span><span style="color:#79C0FF">String</span></span>
+<span class="line"><span style="color:#FF7B72">end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">record</span><span style="color:#FFA657"> Post</span></span>
+<span class="line"><span style="color:#E6EDF3">  author: </span><span style="color:#FFA657">User</span></span>
+<span class="line"><span style="color:#FF7B72">end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> main</span><span style="color:#E6EDF3">()</span></span>
+<span class="line"><span style="color:#E6EDF3">  post </span><span style="color:#FF7B72">:=</span><span style="color:#FFA657"> Post</span><span style="color:#E6EDF3">.</span><span style="color:#D2A8FF">new</span><span style="color:#E6EDF3">(author: </span><span style="color:#FFA657">User</span><span style="color:#E6EDF3">.</span><span style="color:#D2A8FF">new</span><span style="color:#E6EDF3">(name: </span><span style="color:#A5D6FF">"Ada"</span><span style="color:#E6EDF3">))</span></span>
+<span class="line"><span style="color:#79C0FF">  puts</span><span style="color:#E6EDF3">(post.</span><span style="color:#D2A8FF">author</span><span style="color:#E6EDF3">.</span><span style="color:#D2A8FF">name</span><span style="color:#E6EDF3">)</span></span>
+<span class="line"><span style="color:#FF7B72">end</span></span>
+<span class="line"></span></code></pre>
+<p>The language server follows imports, including aliases, to project sources.
+A built-in type such as <code>String</code> has no declaration in this project.
+While you type <code>post.author.na</code>, you can still jump from <code>author</code> to
+<code>record User</code> if the rest of the expression checks. The diagnostic for
+<code>na</code> stays visible until you finish the name.</p>
 <h2 id="navigate-to-an-implementation">Navigate to an implementation</h2>
 <p>Place the cursor on <code>Labeler</code> in the interface below and choose <strong>Go to
 Implementation</strong>. The editor opens <code>Plain</code>. Try the same command on

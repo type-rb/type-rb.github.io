@@ -1337,8 +1337,19 @@ configurations; opening one with <code>trbn</code> honors its configured mode to
 path of the built <code>bin/trbn</code>. The extension starts <code>trbn lsp --config &lt;trbconfig.jsonc&gt;</code> for a project, or <code>trbn lsp --mode &lt;mode&gt; &lt;file.trb&gt;</code>
 for a standalone file. The language server communicates over standard input
 and output. Each server owns its project or standalone import graph.</p>
+<p>Set the compiler, configuration, standalone mode, TypeScript runtime,
+REPL and debugger separately for each workspace folder. The extension
+reconnects affected language servers when you change the compiler,
+standalone mode, TypeScript runtime or project configuration.
+Unsaved text stays in the editor. After rebuilding the same executable,
+run <strong>TypeRB: Restart Language Servers</strong> to reload it. Existing terminals
+and debug sessions keep running.</p>
 <p>The server checks unsaved edits and publishes the Native checker's first
-diagnostic. Fixing an error or closing the document clears its diagnostic.
+diagnostic on the file that contains the error. An imported file can show
+an error even when its tab is closed. Closing a tab restores the version
+on disk. Fixing the error clears its diagnostic. A standalone file also
+stops reporting errors in a helper when it loses its last import of that
+helper.
 Use <strong>Go to Definition</strong> on a local binding, record field, argument label
 or method to find its declaration. A project import path opens the file
 the compiler selected. For example, the path in
@@ -1347,6 +1358,10 @@ positions and incremental edits use UTF-16 units. Semantic tokens
 supplement the extension's syntax highlighting. Use the document outline,
 workspace symbol search, folding and selection expansion to navigate
 the current source.</p>
+<p>Use <strong>Go to Type Definition</strong> on a variable, parameter, field or call
+result to open its project type. For example, <code>post.author</code> can take you to
+<code>record Post</code> or <code>record User</code>, depending on the selected name. Try the
+<a href="/docs/editor-support/#navigate-to-the-type-of-a-value">editor example</a>.</p>
 <p>The checkout extension provides <strong>TypeRB: Start REPL</strong>. It starts a new
 terminal in the active project or standalone file's directory. It selects
 <code>trb</code> for native mode and <code>trbg</code> for Go, Ruby and TypeScript projects when
@@ -1375,11 +1390,16 @@ If it cannot determine the receiver type, it leaves the member list empty.</p>
 <p>In a call, completion suggests remaining record fields and named parameters
 once the required positional arguments are present. For example, after the
 path in <code>File.open</code> it offers <code>mode: </code>. It leaves an existing colon or
-argument list in place.
-Hover shows types and method signatures. Signature help follows the active
-argument of a function, record constructor or supported method, including
-nested calls. These operations use unsaved buffers in the current project
-or standalone file.</p>
+argument list in place.</p>
+<p>Hover shows types and method signatures. A complete function header can
+still show its signature while you are editing the body. For a direct call
+through an unambiguous named import, <strong>Go to Definition</strong> can find the
+current declaration even when that body contains an error. For example,
+after <code>import { greet as welcome } from helper</code>, the command on
+<code>welcome(&quot;Ada&quot;)</code> opens the declaration of <code>greet</code> in <code>helper.trb</code>.</p>
+<p>Signature help follows the active argument of a function, record
+constructor or supported method, including nested calls. These operations
+use unsaved buffers in the current project or standalone file.</p>
 <p>In a configured project, an open <code>*_test.trb</code> file is checked against
 the production sources. You can complete a local inside <code>expect(...)</code>,
 inspect its type and apply a missing import without fixing other suites
