@@ -48,7 +48,7 @@
 					
 					<section>
 						<h2>Reference</h2>
-						<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">1.0 capabilities</a><a href="/docs/status/">Current status</a><a href="/docs/roadmap/">Roadmap</a>
+						<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">Capabilities and gaps</a>
 					</section>
 					
 				</nav>
@@ -73,7 +73,7 @@
 						
 						<section>
 							<h2>Reference</h2>
-							<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">1.0 capabilities</a><a href="/docs/status/">Current status</a><a href="/docs/roadmap/">Roadmap</a>
+							<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">Capabilities and gaps</a>
 						</section>
 						
 					</nav>
@@ -95,12 +95,14 @@ differential oracle. The completed compiler and runtime owned by this
 repository are written in TypeRB and reproduce themselves without Go in the
 ordinary release/bootstrap path.</p>
 <h2 id="complete-toolchain-goal">Complete toolchain goal</h2>
-<p>The <a href="/docs/mir-consolidation/">MIR consolidation roadmap</a> records the longer goal:
-full TypeRB behavior, Go/Ruby/TypeScript emission and execution, standard-library
-and official-package coverage, and Native output outperforming equivalent Pure
-Go applications in measured runtime, application size and build time. Current
-Native coverage remains partial. Preserve high-level checked semantics for the
-source backends while lowering Native layout/ABI details through its MIR path.</p>
+<p>TypeRB targets production use: full language behavior, Go/Ruby/TypeScript
+emission and execution, standard-library and official-package coverage, and
+Native output that meets the <a href="/docs/performance-policy/#goal-and-scope-of-claims">performance
+goals</a>. A stable command line,
+documented ABI compatibility where exposed, supported release targets and a
+release and security maintenance policy belong to the same goal. Current Native
+coverage remains partial. Preserve high-level checked semantics for the source
+backends while lowering Native layout/ABI details through its MIR path.</p>
 <h2 id="ownership-boundary">Ownership boundary</h2>
 <p>The <a href="https://github.com/type-rb/type-rb">reference TypeRB repository</a> owns:</p>
 <ul>
@@ -355,11 +357,11 @@ operation set retain checks. Integer arithmetic overflow checks remain explicit.
 branches and lexical transfers without a special Array function shape. The
 ordinary direct body emitter and token-bound Array/header analysis are retired;
 independent low-level verifier fixtures are not a second emission route.
-The <a href="/docs/mir-consolidation/">MIR milestone</a> permits measured intermediate cost
+The <a href="/docs/performance-policy/#costs-during-mir-consolidation">performance policy</a> permits measured intermediate cost
 regressions while preserving correctness, recovery and lifetime checks. Daily
 and weekly measurements guide optimization; formal Pure Go comparison follows
 the coherent milestone. Historical strict limits and rejected experiments remain
-in their immutable decisions and results, not as current PR gates.</p>
+in the repository history and results, not as current PR gates.</p>
 <h2 id="backend-adapters">Backend adapters</h2>
 <p>QBE is the current backend and consumes verified, target-neutral MIR.
 Other entries below are possible experiments, not implemented adapters.

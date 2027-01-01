@@ -48,7 +48,7 @@
 					
 					<section>
 						<h2>Reference</h2>
-						<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">1.0 capabilities</a><a href="/docs/status/">Current status</a><a href="/docs/roadmap/">Roadmap</a>
+						<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">Capabilities and gaps</a>
 					</section>
 					
 				</nav>
@@ -73,7 +73,7 @@
 						
 						<section>
 							<h2>Reference</h2>
-							<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">1.0 capabilities</a><a href="/docs/status/">Current status</a><a href="/docs/roadmap/">Roadmap</a>
+							<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">Capabilities and gaps</a>
 						</section>
 						
 					</nav>
@@ -91,7 +91,7 @@ recorded by an experiment when reproducing it.</p>
 <p>The historical documentation is evidence of its own checkpoint, not a second
 current implementation or an instruction to rerun retired controllers against
 current source. Later policies explicitly supersede earlier scheduling and cost
-rules; see <a href="/docs/mir-consolidation/">MIR consolidation</a>, <a href="/docs/ci-validation/">CI validation</a>
+rules; see the <a href="/docs/performance-policy/">performance policy</a>, <a href="/docs/ci-validation/">CI validation</a>
 and <a href="/docs/bootstrap-seed-updates/">seed handoffs</a>.</p>
 <p>A second consolidation removed per-feature coverage narratives, per-update
 reference notes, accepted-slice reports and hand-maintained inventories from the
@@ -99,6 +99,10 @@ current documents. Their last versions are in the
 <a href="https://github.com/type-rb/type-rb-native/tree/04c6ca7263c066fd13e83b3faa09c4e80d707c13/docs">pre-consolidation documentation of 2026-09-24</a>.
 Current documents describe the present contract; PRs and issues record how each
 change was delivered.</p>
+<p>A third consolidation removed the early plans, the separate status and roadmap
+pages, the retired experiment index and the compiler cost-budget decisions 0029
+through 0039. The <a href="https://github.com/type-rb/type-rb/tree/724fa6209bc8981362d64de9384078432e722136/docs">documentation before that change</a>
+keeps their text and links to retired controllers.</p>
 <p>Registered <code>results/</code>, immutable release assets and their identities are unchanged.
 The <a href="/docs/evidence-retention/">retention policy</a> continues to govern measured data.</p>
 </article>

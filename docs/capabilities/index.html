@@ -48,7 +48,7 @@
 					
 					<section>
 						<h2>Reference</h2>
-						<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a class="active" aria-current="page" href="/docs/capabilities/">1.0 capabilities</a><a href="/docs/status/">Current status</a><a href="/docs/roadmap/">Roadmap</a>
+						<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a class="active" aria-current="page" href="/docs/capabilities/">Capabilities and gaps</a>
 					</section>
 					
 				</nav>
@@ -73,7 +73,7 @@
 						
 						<section>
 							<h2>Reference</h2>
-							<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a class="active" aria-current="page" href="/docs/capabilities/">1.0 capabilities</a><a href="/docs/status/">Current status</a><a href="/docs/roadmap/">Roadmap</a>
+							<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a class="active" aria-current="page" href="/docs/capabilities/">Capabilities and gaps</a>
 						</section>
 						
 					</nav>
@@ -84,7 +84,8 @@
 <p>This catalog is a working proposal for the capabilities TypeRB should have by
 1.0. The target is intentionally revisable: items may be split, combined,
 added, removed, or reworded as real projects clarify what the language needs.
-It is not a release promise or a replacement for the <a href="/docs/roadmap/">roadmap</a>.</p>
+It is not a release promise. The <a href="/docs/v0.5-feature-contract/">v0.5 feature contract</a>
+defines the release gate for v0.5.0 separately.</p>
 <p>The map compares that proposed target with publicly documented behavior. Each
 capability has equal weight regardless of implementation effort. Only
 <strong>Available</strong> items count as complete; <strong>Partial</strong> remains visible as a separate
@@ -98,8 +99,23 @@ sufficient public implementation yet.</li>
 <li><strong>Exploring</strong>: the need is visible, but the 1.0 shape still requires design or
 inventory.</li>
 </ul>
-<p>Use <a href="/docs/status/">Current status</a> for a narrative of implemented behavior and the
-<a href="/docs/specification/">language specification</a> for confirmed semantics. Update this
+<p>TypeRB is in alpha. The language, standard library, official packages, generated
+output, commands and protocols may change without compatibility aliases or a
+migration path. A stricter policy begins only when a later stability stage is
+declared.</p>
+<p>An initial beta requires all of the following:</p>
+<ul>
+<li>A representative API and frontend can be built, tested, edited and deployed
+without changing generated code.</li>
+<li>Compiler errors and runtime failures point to TypeRB source.</li>
+<li>Builds and dependency resolution are reproducible in CI.</li>
+<li>The formatter, compiler, test runner and language server are stable enough for
+daily use on a project with several packages.</li>
+<li>Every supported mode has an end-to-end conformance suite and documented access
+to platform-specific features.</li>
+</ul>
+<p>See the <a href="/docs/specification/">language specification</a> for confirmed semantics and
+the linked guides for implemented behavior. Update this
 catalog when merged public behavior changes a capability state or when the
 proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 <section class="capability-catalog" data-capability-catalog>
@@ -261,16 +277,16 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						</div>
 					</details>
 					
-					<details class="capability-item capability-status-partial" data-capability-item data-status="partial" data-scopes="language applications" data-search="language and type system portable semantics shared by go, ruby, typescript, and the evaluator. generics and type inference generic aliases, records, enums, classes, functions, and instance methods exist; broader call-site inference and generic member forms remain.">
+					<details class="capability-item capability-status-partial" data-capability-item data-status="partial" data-scopes="language applications" data-search="language and type system portable semantics shared by go, ruby, typescript, and the evaluator. generics and type inference generic aliases, records, enums, classes, functions, and instance methods exist; inferred type arguments, generic interface methods, and generic class methods remain.">
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">◐</span>
 							<span class="capability-item-title">Generics and type inference</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/specification/">Specification</a>
 							<span class="capability-status-label">Partial</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
 						<div class="capability-detail">
-							<p>Generic aliases, records, enums, classes, functions, and instance methods exist; broader call-site inference and generic member forms remain.</p>
+							<p>Generic aliases, records, enums, classes, functions, and instance methods exist; inferred type arguments, generic interface methods, and generic class methods remain.</p>
 							<div class="capability-detail-meta">
 								<span>A meaningful implementation exists, but the stated 1.0 scope is incomplete.</span>
 								<span class="capability-scope-list"><span class="capability-scope-badge">Language platform</span><span class="capability-scope-badge">Application stack</span></span>
@@ -333,7 +349,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">◐</span>
 							<span class="capability-item-title">Checked numeric and value-type semantics</span>
-							<a class="capability-evidence" href="/docs/status/">Current status</a>
+							<a class="capability-evidence" href="/docs/specification/">Specification</a>
 							<span class="capability-status-label">Partial</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -350,7 +366,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">◐</span>
 							<span class="capability-item-title">Mutation, suspension, and structured concurrency effects</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/specification/">Specification</a>
 							<span class="capability-status-label">Partial</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -367,7 +383,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">○</span>
 							<span class="capability-item-title">Tuples, destructuring, and typed projection</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/specification/">Specification</a>
 							<span class="capability-status-label">Planned</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -384,7 +400,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">?</span>
 							<span class="capability-item-title">Module visibility, initialization, and minimal runtime type information</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/specification/">Specification</a>
 							<span class="capability-status-label">Exploring</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -416,7 +432,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">✓</span>
 							<span class="capability-item-title">Shared parser, checker, formatter, and typed IR</span>
-							<a class="capability-evidence" href="/docs/status/">Current status</a>
+							<a class="capability-evidence" href="/docs/cli/">Command-line reference</a>
 							<span class="capability-status-label">Available</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -433,7 +449,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">✓</span>
 							<span class="capability-item-title">Go, Ruby, and TypeScript generation</span>
-							<a class="capability-evidence" href="/docs/status/">Current status</a>
+							<a class="capability-evidence" href="/docs/configuration/">Configuration</a>
 							<span class="capability-status-label">Available</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -484,7 +500,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">◐</span>
 							<span class="capability-item-title">Incremental analysis and persistent build caching</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/guides/compiler-tooling/">Compiler tooling</a>
 							<span class="capability-status-label">Partial</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -518,7 +534,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">○</span>
 							<span class="capability-item-title">Workspace graph and coordinated development server</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/cli/">Command-line reference</a>
 							<span class="capability-status-label">Planned</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -552,7 +568,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">◐</span>
 							<span class="capability-item-title">Cross-backend conformance, reliability, and performance</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/v0.5-feature-contract/">v0.5 feature contract</a>
 							<span class="capability-status-label">Partial</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -669,7 +685,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">○</span>
 							<span class="capability-item-title">Full URL, regular expression, and UUID values</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/standard-library/">Standard library</a>
 							<span class="capability-status-label">Planned</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -686,7 +702,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">?</span>
 							<span class="capability-item-title">Streams, buffers, and scoped resource ownership</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/standard-library/">Standard library</a>
 							<span class="capability-status-label">Exploring</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -703,7 +719,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">○</span>
 							<span class="capability-item-title">CSV, compression, archives, MIME, and multipart data</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/standard-library/">Standard library</a>
 							<span class="capability-status-label">Planned</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -720,7 +736,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">○</span>
 							<span class="capability-item-title">Additional collections and exact numeric values</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/standard-library/">Standard library</a>
 							<span class="capability-status-label">Planned</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -754,7 +770,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">○</span>
 							<span class="capability-item-title">Typed configuration, internationalization, and locale services</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/standard-library/">Standard library</a>
 							<span class="capability-status-label">Planned</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -871,7 +887,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">○</span>
 							<span class="capability-item-title">Ruby and Go native declaration import</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/guides/packages/">Package guide</a>
 							<span class="capability-status-label">Planned</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -939,7 +955,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">○</span>
 							<span class="capability-item-title">Publishing, provenance, audit, and namespace-stable APIs</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/guides/packages/">Package guide</a>
 							<span class="capability-status-label">Planned</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -1069,7 +1085,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						</div>
 					</details>
 					
-					<details class="capability-item capability-status-partial" data-capability-item data-status="partial" data-scopes="applications workflow" data-search="application platform official and ecosystem capabilities for full-stack services, tools, data, and browser applications. orm models, queries, writes, relations, and transactions typed models, associations, preload, locks, batches, writes, transactions, enums, time, and three database systems work across three modes; advanced queries and production policy remain.">
+					<details class="capability-item capability-status-partial" data-capability-item data-status="partial" data-scopes="applications workflow" data-search="application platform official and ecosystem capabilities for full-stack services, tools, data, and browser applications. orm models, queries, writes, relations, and transactions typed models, associations, preload, locks, batches, writes, transactions, enums, time, and three database systems work across three modes; advanced queries, schema caching, production diagnostics, and compatibility policy remain.">
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">◐</span>
 							<span class="capability-item-title">ORM models, queries, writes, relations, and transactions</span>
@@ -1078,7 +1094,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
 						<div class="capability-detail">
-							<p>Typed models, associations, preload, locks, batches, writes, transactions, enums, time, and three database systems work across three modes; advanced queries and production policy remain.</p>
+							<p>Typed models, associations, preload, locks, batches, writes, transactions, enums, time, and three database systems work across three modes; advanced queries, schema caching, production diagnostics, and compatibility policy remain.</p>
 							<div class="capability-detail-meta">
 								<span>A meaningful implementation exists, but the stated 1.0 scope is incomplete.</span>
 								<span class="capability-scope-list"><span class="capability-scope-badge">Application stack</span><span class="capability-scope-badge">Daily workflow</span></span>
@@ -1103,7 +1119,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						</div>
 					</details>
 					
-					<details class="capability-item capability-status-partial" data-capability-item data-status="partial" data-scopes="applications workflow" data-search="application platform official and ecosystem capabilities for full-stack services, tools, data, and browser applications. background jobs, schedules, retries, and recovery typed jobs, sql queues, scheduling, retry, heartbeat, stale recovery, operations commands, and graceful stop work across supported modes and databases; adapters and production profiles remain.">
+					<details class="capability-item capability-status-partial" data-capability-item data-status="partial" data-scopes="applications workflow" data-search="application platform official and ecosystem capabilities for full-stack services, tools, data, and browser applications. background jobs, schedules, retries, and recovery typed jobs, sql queues, scheduling, retry, heartbeat, stale recovery, operations commands, and graceful stop work across supported modes and databases; recurring schedules, structured payloads, transactional outbox delivery, metrics, and other adapters remain.">
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">◐</span>
 							<span class="capability-item-title">Background Jobs, schedules, retries, and recovery</span>
@@ -1112,7 +1128,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
 						<div class="capability-detail">
-							<p>Typed jobs, SQL queues, scheduling, retry, heartbeat, stale recovery, operations commands, and graceful stop work across supported modes and databases; adapters and production profiles remain.</p>
+							<p>Typed jobs, SQL queues, scheduling, retry, heartbeat, stale recovery, operations commands, and graceful stop work across supported modes and databases; recurring schedules, structured payloads, transactional outbox delivery, metrics, and other adapters remain.</p>
 							<div class="capability-detail-meta">
 								<span>A meaningful implementation exists, but the stated 1.0 scope is incomplete.</span>
 								<span class="capability-scope-list"><span class="capability-scope-badge">Application stack</span><span class="capability-scope-badge">Daily workflow</span></span>
@@ -1124,7 +1140,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">○</span>
 							<span class="capability-item-title">Cache, object storage, uploads, mail, and notifications</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/guides/web/">Web guide</a>
 							<span class="capability-status-label">Planned</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -1175,7 +1191,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">○</span>
 							<span class="capability-item-title">Browser assets, bundling, development, and HMR</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/guides/react/">React guide</a>
 							<span class="capability-status-label">Planned</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -1292,7 +1308,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">○</span>
 							<span class="capability-item-title">TypeRB coverage and scalable CI test operation</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/guides/testing/">Testing guide</a>
 							<span class="capability-status-label">Planned</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -1326,7 +1342,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">◐</span>
 							<span class="capability-item-title">Ecosystem-aware language intelligence</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/editor-support/">Editor support</a>
 							<span class="capability-status-label">Partial</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -1394,7 +1410,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">✓</span>
 							<span class="capability-item-title">REPL, playground, and guided tour</span>
-							<a class="capability-evidence" href="/docs/status/">Current status</a>
+							<a class="capability-evidence" href="/docs/cli/">Command-line reference</a>
 							<span class="capability-status-label">Available</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -1477,7 +1493,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">◐</span>
 							<span class="capability-item-title">Supported operating-system, architecture, and toolchain matrix</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/native-targets/">Native targets</a>
 							<span class="capability-status-label">Partial</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -1494,7 +1510,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">◐</span>
 							<span class="capability-item-title">Signed releases, provenance, and SBOMs</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/native-dependency-policy/">Native dependency policy</a>
 							<span class="capability-status-label">Partial</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -1511,7 +1527,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">○</span>
 							<span class="capability-item-title">Compatibility, deprecation, and migration policy</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/versioning/">Versioning</a>
 							<span class="capability-status-label">Planned</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -1528,7 +1544,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">◐</span>
 							<span class="capability-item-title">Security audit and supply-chain response</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/native-dependency-policy/">Native dependency policy</a>
 							<span class="capability-status-label">Partial</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -1545,7 +1561,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">○</span>
 							<span class="capability-item-title">Deployment, observability, and failure recovery</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/containers/">Containers</a>
 							<span class="capability-status-label">Planned</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>
@@ -1562,7 +1578,7 @@ proposed 1.0 set is reviewed; do not use it to show current task scheduling.</p>
 						<summary>
 							<span class="capability-status-icon" aria-hidden="true">○</span>
 							<span class="capability-item-title">Predictable release cadence and support policy</span>
-							<a class="capability-evidence" href="/docs/roadmap/">Roadmap</a>
+							<a class="capability-evidence" href="/docs/versioning/">Versioning</a>
 							<span class="capability-status-label">Planned</span>
 							<span class="capability-chevron" aria-hidden="true">⌄</span>
 						</summary>

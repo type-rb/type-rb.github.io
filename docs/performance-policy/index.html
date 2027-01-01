@@ -48,7 +48,7 @@
 					
 					<section>
 						<h2>Reference</h2>
-						<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">1.0 capabilities</a><a href="/docs/status/">Current status</a><a href="/docs/roadmap/">Roadmap</a>
+						<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">Capabilities and gaps</a>
 					</section>
 					
 				</nav>
@@ -73,7 +73,7 @@
 						
 						<section>
 							<h2>Reference</h2>
-							<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">1.0 capabilities</a><a href="/docs/status/">Current status</a><a href="/docs/roadmap/">Roadmap</a>
+							<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">Capabilities and gaps</a>
 						</section>
 						
 					</nav>
@@ -86,6 +86,13 @@
 applications, across representative inputs and sustained workloads. Existing
 benchmark wins are useful, source-qualified milestones. They do not establish
 that every program, input size, architecture or metric is faster.</p>
+<p>Native applications should outperform equivalent Pure Go programs in execution
+time, peak memory, executable size and end-to-end build time across
+representative workloads. The intermediate goal is to run faster than the same
+source built through the TypeRB Go backend. These are measured goals for matched
+inputs, outputs, algorithms, concurrency and optimized toolchains. Report them
+per workload, never as a universal claim. Include assembly, linking and every
+required external tool in build and distribution costs.</p>
 <p>Keep three complementary views:</p>
 <ol>
 <li>Small language/runtime workloads diagnose mechanisms and detect regressions.</li>
@@ -209,12 +216,58 @@ failure separately, and retains up to twelve complete compact snapshots. The
 published snapshot remains a fallback after the 90-day raw-artifact retention
 expires; its original date and evidence-expiry limit stay visible. Local diagnostics
 remain separate from hosted observations and are not automatically published.</p>
+<h2 id="costs-during-mir-consolidation">Costs during MIR consolidation</h2>
+<p><a href="https://github.com/type-rb/type-rb/issues/1171">Issue #1171</a> owns the
+remaining MIR consolidation work and its completion conditions. Until it closes,
+PR and main integration use the <code>mir-migration</code> mode described in <a href="/docs/ci-validation/">CI
+validation</a>. Temporary size or speed regressions are recorded
+and do not block. Correctness, memory safety, recovery, reproducibility and
+process checks always block. Use the daily and weekly measurements to find large
+regressions, and measure cohesive checkpoints instead of each small change.
+Green migration CI is not a performance qualification.</p>
+<p>Keep the migration-start source <code>d568d9e712452f66fc9c48d6025bf73b79659661</code>, the
+earlier cumulative baseline <code>ac633935a7f248470c59d22666da14c819a131fa</code> and the
+existing daily and formal controls. Do not reset a baseline to hide growth.
+Closing the milestone requires a full comparison with those baselines and with
+equivalent Pure Go controls. Stable releases and formal benchmark claims need
+that evidence.</p>
+<h2 id="adopting-a-change">Adopting a change</h2>
+<p>Correctness, portable semantics, memory safety, failure ordering, reproducible
+self-hosting and evidence integrity cannot be traded for speed.</p>
+<p>Within authorized work, a change with unmet numerical targets may be merged
+without another confirmation when the evidence supports an overall improvement.
+Judge application runtime, memory, size and build cost together with compiler
+cost, code quality and maintenance. Simpler code can justify little or no speed
+gain. Added complexity needs a useful compensating benefit.</p>
+<ul>
+<li>Before merging, record the benefit, the incremental and cumulative costs and
+every missed or unknown metric in the PR or issue. Required correctness and CI
+must pass.</li>
+<li>Keep the measurement result separate from the adoption decision. Adoption does
+not turn a miss into a pass or change a threshold.</li>
+<li>Changes to enforced limits or product goals need a maintainer decision.</li>
+<li>Show conflicting dimensions individually, without a weighted score.</li>
+</ul>
+<p>A material experiment states its question, exact source revisions, comparisons,
+workloads, repetitions, limits and stop conditions in its issue before measuring.
+Keep failed observations. An unfinished or blocked attempt does not show that an
+idea has no benefit. After two size-only attempts without a runtime measurement,
+measure the benefit, review the trade-off or defer with a reason.</p>
+<h3 id="runtime-memory">Runtime memory</h3>
+<p>New runtime assessments use <code>go-competitive-runtime-rss-v1</code>, implemented by
+<a href="../tools/daily-performance/rss_policy.py"><code>rss_policy.py</code></a>. Peak memory should
+be below the same-source TypeRB Go program and every available equivalent Pure
+Go program. A tie is not an advantage, and a missing required comparator blocks
+the assessment. An increase over the previous or fixed Native baseline that
+exceeds both 10% and 256 KiB needs a recorded trade-off review. An advantage
+smaller than 10% needs a review of the observed spread. The assessor's result
+does not authorize a merge by itself.</p>
 <h2 id="maintenance-loop">Maintenance loop</h2>
 <p>For a reproducible practical slowdown, preserve the reproducer, find the costly
 phase with profiling/generated code, improve the general mechanism, then check
 the original application and relevant sensitivity cases. Retain a compact
 regression case when it adds coverage. Assess speed, memory, build cost and code
-quality together under <a href="/docs/optimization-tradeoffs/">optimization trade-offs</a>.
+quality together as described in <a href="#adopting-a-change">Adopting a change</a>.
 Review corpus relevance and maintenance cost at milestones, not after each
 minor edit. The performance investigation is complete when its evidence and
 remaining gaps are recorded, not when every conceivable benchmark has been won.</p>

@@ -48,7 +48,7 @@
 					
 					<section>
 						<h2>Reference</h2>
-						<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">1.0 capabilities</a><a href="/docs/status/">Current status</a><a href="/docs/roadmap/">Roadmap</a>
+						<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">Capabilities and gaps</a>
 					</section>
 					
 				</nav>
@@ -73,7 +73,7 @@
 						
 						<section>
 							<h2>Reference</h2>
-							<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">1.0 capabilities</a><a href="/docs/status/">Current status</a><a href="/docs/roadmap/">Roadmap</a>
+							<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">Capabilities and gaps</a>
 						</section>
 						
 					</nav>
@@ -87,7 +87,7 @@ including deletions and both sides of renames. Git paths and change statuses are
 streamed with NUL separators; large evidence inventories, unusual filenames and
 unknown paths cannot silently truncate or bypass validation. Git failures reject planning.</p>
 <h2 id="active-mir-integration-mode">Active MIR integration mode</h2>
-<p><a href="/docs/mir-consolidation/">Issue #439</a> establishes an explicit <code>mir-migration</code> mode
+<p><a href="https://github.com/type-rb/type-rb/issues/1171">Issue #1171</a> establishes an explicit <code>mir-migration</code> mode
 for PR/main integration. All applicable correctness, recovery, target identity,
 process, memory-lifetime, sanitizer and cleanup jobs remain required. Compiler
 size is recorded as an observation without a limit, and smoke-time limits write
@@ -97,8 +97,8 @@ malformed measurements fail. Migration changes omit the amd64 repeated formal
 timing series; binary-format, dependency, generation, output and failure checks
 still execute.</p>
 <p>The strict comparative cost contract (the static String compactness workflow,
-the MIR transition size markers and the runtime A/B controller) is retired; see
-<a href="/docs/retired-experiment-tools/">retired experiment controllers</a>. Daily and weekly
+the MIR transition size markers and the runtime A/B controller) is retired; see the
+<a href="/docs/history/">historical records</a>. Daily and weekly
 measurements track compiler and application costs. Green CI must not be
 reported as a performance-qualified result.</p>
 <h2 id="tiered-gate-during-alpha-development">Tiered gate during alpha development</h2>
@@ -380,7 +380,7 @@ PR and main acceptance independently compare the successful checks with
 their own plans. A missing runner follows the same retry rules as other jobs.
 Recovery-artifact consumers stay in the Native job after recovery joins.
 The retired source-era benchmark controllers are no longer rebuilt or tested
-against current source; see <a href="/docs/retired-experiment-tools/">their preserved versions</a>.</p>
+against current source; see the <a href="/docs/history/">historical records</a>.</p>
 </li>
 <li>
 <p><strong>Correctness and CLI.</strong> On ready PRs, the planned Native, target, memory

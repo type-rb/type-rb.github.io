@@ -48,7 +48,7 @@
 					
 					<section>
 						<h2>Reference</h2>
-						<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">1.0 capabilities</a><a href="/docs/status/">Current status</a><a href="/docs/roadmap/">Roadmap</a>
+						<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">Capabilities and gaps</a>
 					</section>
 					
 				</nav>
@@ -73,7 +73,7 @@
 						
 						<section>
 							<h2>Reference</h2>
-							<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">1.0 capabilities</a><a href="/docs/status/">Current status</a><a href="/docs/roadmap/">Roadmap</a>
+							<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">Capabilities and gaps</a>
 						</section>
 						
 					</nav>
@@ -93,8 +93,13 @@ PR, the owning issue and the case registry rather than appending feature
 narratives here. Per-feature notes written before this policy remain in the
 <a href="https://github.com/type-rb/type-rb-native/blob/04c6ca7263c066fd13e83b3faa09c4e80d707c13/docs/native-language-coverage.md">prior version of this document</a>.</p>
 <h2 id="current-development-priority">Current development priority</h2>
-<p>The <a href="/docs/basic-language-completion/">basic-language completion plan</a> groups the
-remaining implementation and verification work into one completion milestone.</p>
+<p><a href="https://github.com/type-rb/type-rb/issues/1172">Issue #1172</a> groups the
+remaining implementation and verification work into one completion milestone.
+Remove a pending inventory entry only after its contract has executable
+coverage. <code>--require-parity</code> must keep failing while known gaps or uncovered
+basic contracts remain. Diagnostic position, failure class and erroneous
+acceptance are observable contracts. Wording and terminal presentation are
+tracked separately.</p>
 <p>Complete useful language families together with their MIR dependencies, instead
 of waiting for individual unsupported programs to be reported. TypeRB at
 <code>TYPE_RB_REVISION</code> remains the semantic authority; no Native-only dialect is
@@ -106,7 +111,7 @@ later phases, with reasons; do not count these phase labels as implemented
 support. Keep raw byte operations explicit where source decoding or terminal
 editing needs them; character indexing and terminal cell widths remain separate
 contracts.</p>
-<p>The <a href="/docs/mir-consolidation/">MIR consolidation milestone</a> coordinates the shared
+<p>The <a href="https://github.com/type-rb/type-rb/issues/1171">MIR consolidation milestone</a> coordinates the shared
 ownership work. Correctness, memory safety, process and reproducibility checks
 remain required. Temporary performance/size regressions are observed during
 integration; detailed qualification occurs at coherent milestones. A feature

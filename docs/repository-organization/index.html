@@ -48,7 +48,7 @@
 					
 					<section>
 						<h2>Reference</h2>
-						<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">1.0 capabilities</a><a href="/docs/status/">Current status</a><a href="/docs/roadmap/">Roadmap</a>
+						<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">Capabilities and gaps</a>
 					</section>
 					
 				</nav>
@@ -73,7 +73,7 @@
 						
 						<section>
 							<h2>Reference</h2>
-							<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">1.0 capabilities</a><a href="/docs/status/">Current status</a><a href="/docs/roadmap/">Roadmap</a>
+							<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">Capabilities and gaps</a>
 						</section>
 						
 					</nav>
@@ -242,7 +242,7 @@ agree. Completed naming and extraction history is available in the
 number. Current recovery driver commands and GC report prefixes describe their
 roles. No stable public protocol or snapshot version is changed by this rename.</p>
 <h2 id="remaining-consolidation">Remaining consolidation</h2>
-<p>The <a href="/docs/mir-consolidation/">MIR milestone</a> owns the remaining structural work.
+<p>The <a href="https://github.com/type-rb/type-rb/issues/1171">MIR milestone</a> owns the remaining structural work.
 Accepted ordinary functions now require verified typed values, operations and
 control flow. The direct emitter and its token Array/header/assignment analyses
 are removed. Numeric expansion, Array-header validity and root plans are selected
@@ -301,7 +301,7 @@ explicit deletion/rename tests. Frozen standalone comparisons and the historical
 portable-entry workflow use their exact old source paths. Initial-root metadata,
 immutable seeds and recorded results retain their authenticated identities.
 These are reproduction inputs, not alternate current implementation owners.</p>
-<p>See <a href="/docs/compiler-project-layout/">compiler layout</a>, <a href="/docs/retired-experiment-tools/">retired controllers</a>
+<p>See <a href="/docs/compiler-project-layout/">compiler layout</a>, <a href="/docs/history/">historical records</a>
 and <a href="/docs/ci-validation/">validation</a> for those boundaries.</p>
 <p><code>compiler/src/backend/qbe/runtime/array_join.trb</code> owns the Array-to-String assembly runtime;
 typed validation and effects remain in the shared String MIR and root planners.</p>

@@ -48,7 +48,7 @@
 					
 					<section>
 						<h2>Reference</h2>
-						<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">1.0 capabilities</a><a href="/docs/status/">Current status</a><a href="/docs/roadmap/">Roadmap</a>
+						<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">Capabilities and gaps</a>
 					</section>
 					
 				</nav>
@@ -73,7 +73,7 @@
 						
 						<section>
 							<h2>Reference</h2>
-							<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">1.0 capabilities</a><a href="/docs/status/">Current status</a><a href="/docs/roadmap/">Roadmap</a>
+							<a href="/docs/specification/">Language specification</a><a href="/docs/standard-library/">Standard library</a><a href="/docs/capabilities/">Capabilities and gaps</a>
 						</section>
 						
 					</nav>
@@ -136,11 +136,9 @@ exact main revision and hosted runners. Manifest validation alone is not an
 attestation check.</p>
 <p>The three earlier published refreshes retain their source-era manifest caps of
 350,000 bytes on Darwin arm64, 317,000 on Linux arm64 and 667,000 combined.
-Current-source ordinary compiler validation uses the revised complete-compiler
-budgets in <a href="https://github.com/type-rb/type-rb/blob/main/docs/decisions/0029-array-assignment-compiler-budget.md">Decision 0029</a>
-and <a href="https://github.com/type-rb/type-rb/blob/main/docs/decisions/0030-record-array-compiler-budget.md">Decision 0030</a>.
-A future refresh must register its own exact source and manifest limits; this
-decision does not republish a seed or alter historical release verification.
+Ordinary validation records compiler size without a ceiling. A future refresh
+must register its own exact source and manifest limits, without changing
+historical release verification.
 Refreshes change no ordinary relative limit, measurement baseline or runtime
 performance claim. The legacy initial-root verifier remains unchanged.</p>
 <h2 id="retention-and-failure-handling">Retention and failure handling</h2>
