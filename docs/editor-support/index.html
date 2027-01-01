@@ -134,6 +134,75 @@ prints <code>ADA, GRACE</code>. See the <a href="/docs/native-cli/#editing-in-vs
 for server capabilities and the <a href="/docs/native-cli/#repl">REPL guide</a> for terminal
 editing. Use the Go implementation's <code>trbg repl</code> for projects configured
 for Go, Ruby or TypeScript.</p>
+<h2 id="navigate-to-an-implementation">Navigate to an implementation</h2>
+<p>Place the cursor on <code>Labeler</code> in the interface below and choose <strong>Go to
+Implementation</strong>. The editor opens <code>Plain</code>. Try the same command on
+<code>label</code> to reach the method body.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">interface</span><span style="color:#FFA657"> Labeler</span></span>
+<span class="line"><span style="color:#D2A8FF">  label</span><span style="color:#E6EDF3">(input: </span><span style="color:#79C0FF">String</span><span style="color:#E6EDF3">): </span><span style="color:#79C0FF">String</span></span>
+<span class="line"><span style="color:#FF7B72">end</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">class</span><span style="color:#FFA657"> Plain</span><span style="color:#FF7B72"> implements</span><span style="color:#FFA657"> Labeler</span></span>
+<span class="line"><span style="color:#FF7B72">  def</span><span style="color:#D2A8FF"> label</span><span style="color:#E6EDF3">(input: </span><span style="color:#79C0FF">String</span><span style="color:#E6EDF3">): </span><span style="color:#79C0FF">String</span></span>
+<span class="line"><span style="color:#FF7B72">    return</span><span style="color:#E6EDF3"> input</span></span>
+<span class="line"><span style="color:#FF7B72">  end</span></span>
+<span class="line"><span style="color:#FF7B72">end</span></span>
+<span class="line"></span></code></pre>
+<p>While you type a member such as <code>row.te</code>, you can still inspect <code>row</code>
+with <strong>Hover</strong>, <strong>Go to Definition</strong> or <strong>Find All References</strong>. The server
+can check a copy of the current buffer with one unfinished expression
+omitted. It keeps earlier members of a chain when it can resolve them.
+References in the omitted part are unavailable until you finish typing.</p>
+<p>Member completion can also work past an earlier error, including a call
+that spans multiple lines. For example, if <code>unknown(name)</code> fails after
+<code>name := &quot;Ada&quot;</code>, you can still complete <code>name.upc</code> on the next line.
+A conflicting declaration or assignment can prevent that suggestion.</p>
+<p>The diagnostic stays visible. Fix the error before you use <strong>Rename Symbol</strong>.
+The editor checks renames against the complete project, including unsaved
+changes and test files.</p>
+<h2 id="complete-a-missing-import">Complete a missing import</h2>
+<p>In a file without a time import, type <code>Date.new(2025, 1, 2).ye</code> inside
+<code>def main()</code> and choose <code>year</code>. The language server supplies both edits
+together. After accepting the suggestion, the program can look like this.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#FF7B72">import</span><span style="color:#E6EDF3"> { </span><span style="color:#FFA657">Date</span><span style="color:#E6EDF3"> } </span><span style="color:#FF7B72">from</span><span style="color:#A5D6FF"> trb/std/time</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#FF7B72">def</span><span style="color:#D2A8FF"> main</span><span style="color:#E6EDF3">()</span></span>
+<span class="line"><span style="color:#79C0FF">  puts</span><span style="color:#E6EDF3">(</span><span style="color:#FFA657">Date</span><span style="color:#E6EDF3">.</span><span style="color:#D2A8FF">new</span><span style="color:#E6EDF3">(</span><span style="color:#79C0FF">2025</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">1</span><span style="color:#E6EDF3">, </span><span style="color:#79C0FF">2</span><span style="color:#E6EDF3">).</span><span style="color:#D2A8FF">year</span><span style="color:#E6EDF3">())</span></span>
+<span class="line"><span style="color:#FF7B72">end</span></span>
+<span class="line"></span></code></pre>
+<p>You can also start from a type annotation. Inside <code>def display(day: Date)</code>,
+completing <code>day.ye</code> supplies <code>year()</code> and imports <code>Date</code>. The same works
+for an element of <code>Array&lt;Date&gt;</code> and for a local assigned <code>Date.new(...)</code>.
+Completing an unrelated <code>String</code> in that function leaves the imports alone.</p>
+<p>When you write the import yourself, try completing <code>import trb/std/pa</code>
+to <code>import trb/std/path</code>, or <code>import { Date } from trb/std/ti</code> to
+<code>import { Date } from trb/std/time</code>. Within the braces, completion offers
+the declarations exported by the given module and omits names already
+imported. Type <code>/</code> in an import path to request the next suggestions in LSP
+clients that support automatic triggers. A division operator leaves that
+menu closed. You can choose a local alias after <code>as</code>.</p>
+<p>In a configured project, the Native server also considers public declarations
+in other project files, including open buffers with unsaved changes. If two
+modules export the same name, import the desired declaration explicitly.
+Use <strong>Go to Definition</strong> on the module path to open its source. For
+example, choosing <code>models</code> in <code>import { Item } from models</code> opens
+<code>models/index.trb</code> when that file defines the module. You can open the
+module before using the imported name, even while a later declaration
+is incomplete.</p>
+<p>If a move leaves both <code>values.trb</code> and <code>values/index.trb</code> in the project,
+the editor hides their conflicting exports until you finish the move.
+You can still complete unrelated names while another open file contains
+an unfinished declaration. The original diagnostic stays visible.</p>
+<p>For an existing alias such as <code>import { Date as Day } from trb/std/time</code>,
+start with <code>Day.new</code>. The editor keeps that spelling and its import.</p>
+<p>When a name is already in the file, use <strong>Quick Fix</strong> on the missing name.
+For example, either part of <code>Process::Output</code> in a parameter type can
+offer <strong>Add import for Process</strong>. The edit changes only the import list.
+In <code>alias Birthday = Date</code>, a missing <code>Date</code> can be imported from the
+alias definition or from a parameter that the compiler flags as an
+unknown <code>Birthday</code>. Names inside <code>#{...}</code> are also eligible. The same
+spelling in the surrounding text is left alone. An unknown nested type
+or an ambiguous declaration has no automatic fix.</p>
 <h2 id="portable-syntax-highlighting">Portable syntax highlighting</h2>
 <p>TypeRB also publishes a canonical TextMate grammar for compatible editors and
 documentation tools. It provides immediate lexical highlighting while

@@ -1339,11 +1339,14 @@ for a standalone file. The language server communicates over standard input
 and output. Each server owns its project or standalone import graph.</p>
 <p>The server checks unsaved edits and publishes the Native checker's first
 diagnostic. Fixing an error or closing the document clears its diagnostic.
-Go to Definition resolves visible record names and direct function calls
-to their declarations in project source, including imported files. Editor
-positions and incremental edits use UTF-16 units. Semantic tokens supplement the extension's
-syntax highlighting. Use the document outline, workspace symbol search,
-folding and selection expansion to navigate the current source.</p>
+Use <strong>Go to Definition</strong> on a local binding, record field, argument label
+or method to find its declaration. A project import path opens the file
+the compiler selected. For example, the path in
+<code>import { Item } from models</code> can open <code>models/index.trb</code>. Editor
+positions and incremental edits use UTF-16 units. Semantic tokens
+supplement the extension's syntax highlighting. Use the document outline,
+workspace symbol search, folding and selection expansion to navigate
+the current source.</p>
 <p>The checkout extension provides <strong>TypeRB: Start REPL</strong>. It starts a new
 terminal in the active project or standalone file's directory. It selects
 <code>trb</code> for native mode and <code>trbg</code> for Go, Ruby and TypeScript projects when
@@ -1358,7 +1361,13 @@ It also works after an index or a call such as <code>names[0].strip().</code>.
 Use <code>State::</code> for enum variants and <code>State.</code> for enum class methods.
 With <code>import trb/std/process</code>, typing <code>out: Process::</code> offers <code>Output</code>
 and <code>Error</code>. The editor preserves an existing nullable suffix and uses
-the local name of an aliased import.</p>
+the local name of an aliased import. When a missing declaration has
+one known source, the editor can add its standard or project import as
+part of <a href="/docs/editor-support/#complete-a-missing-import">accepting completion</a>.
+For a name already written, place the cursor on the unresolved name and
+choose <strong>Quick Fix</strong>. The server checks the proposed import in a temporary
+copy of the current buffer, including changes to other open files. It
+offers the edit for the first reported error when that use resolves.</p>
 <p>The language server can still complete a member when a later call is
 unfinished or one unrelated line fails to check. It checks a temporary
 copy of the current buffer and keeps the diagnostic on the original text.
@@ -1371,24 +1380,43 @@ Hover shows types and method signatures. Signature help follows the active
 argument of a function, record constructor or supported method, including
 nested calls. These operations use unsaved buffers in the current project
 or standalone file.</p>
-<p>Find References, Rename Symbol
-and document highlights use checked bindings and imports. For example,
+<p>In a configured project, an open <code>*_test.trb</code> file is checked against
+the production sources. You can complete a local inside <code>expect(...)</code>,
+inspect its type and apply a missing import without fixing other suites
+first. An error in a test file does not block ordinary source editing.</p>
+<p>Find References, Rename Symbol and document highlights use checked
+bindings and imports. For example,
 renaming a directly imported function updates its declaration, import and
 calls. In configured projects the search includes <code>*_test.trb</code> files and
 unsaved test buffers. Standalone files use the entry file's import graph.
 References include expressions in string interpolation, named arguments,
-record fields on computed receivers and class method calls.</p>
+record fields on computed receivers and class method calls. A rename of
+<code>@name</code> updates <code>self.name</code> and <code>person.name</code> while preserving the <code>@</code> on
+the field. An initializer parameter named <code>name</code> keeps its own references.
+Field and method references follow the checked declaration. For portable
+accessors, use a private backing field such as <code>@_name</code> with <code>name()</code>
+while <a href="/docs/specification/">field and method collisions</a> remain unsettled.</p>
 <p>The server checks the proposed edits against a copy of the current buffers.
 It refuses the rename if the project has errors, the new name conflicts
 with another declaration or the uses no longer resolve together. Resolve
 diagnostics in test files as well as application files before renaming.
-Clients that support versioned edits also receive the open document versions.</p>
-<p>Implementation lookup and quick fixes remain separate work.</p>
+For renames and import quick fixes, clients that support versioned edits
+receive the open document versions. This lets the editor reject stale edits
+when a buffer changes before the user accepts the suggestion.</p>
+<p>Use <strong>Go to Implementation</strong> on an interface to find classes that
+declare <code>implements</code> for that interface. On an interface method or a
+call through the interface, the editor shows the corresponding method
+in each class. A local import alias still leads to the original contract.</p>
 <p>For a configured project, <code>typerb/discoverTests</code> lists suites and cases
 with their parent identities, file URIs and declaration ranges. Project
 and file runs use the ordinary <code>test --reporter json</code> command. Native
 supports file and directory selection. Test-name selection is
 <a href="https://github.com/type-rb/type-rb-native/issues/643">deferred for v0.5</a>.</p>
+<p>With <strong>Editor: Format On Type</strong> enabled for TypeRB, Enter and a leading
+<code>)</code>, <code>]</code> or <code>}</code> ask the server for the current line’s indentation. The reply
+changes only the leading whitespace and uses the editor’s tab or space
+settings. For example, a multiline function declaration indents its
+parameters one level further than the function body.</p>
 <p>Format Document applies the same formatter as <code>trbn fmt</code> to the editor
 buffer. An incomplete expression or an already formatted document produces
 no edit. Saving a document or changing a watched source on disk refreshes
@@ -1406,8 +1434,11 @@ preserving comments, quoted text and escapes. It verifies the formatted syntax
 and normalized token stream before accepting a result. It does not execute
 input, resolve imported modules, or require expressions to type-check.
 Unsupported or incomplete input is rejected before that file is written; in the
-editor it remains unchanged for normal diagnostics. File indentation uses tabs;
-the REPL uses two spaces.</p>
+editor it remains unchanged for normal diagnostics. File indentation uses tabs.
+The REPL displays two spaces per level, including a <code>catch</code> body and a
+continued expression. A trailing <code>if</code> on <code>return</code>, <code>break</code> or <code>next</code> needs no
+extra <code>end</code>. You can continue a parenthesized expression or an index on
+the next line and complete a method immediately after the closing delimiter.</p>
 <p>Full reference formatting remains incomplete: project-aware import
 canonicalization, native-language islands, percent and heredoc literals and
 spellings not accepted by the Native parser still need qualification. In
@@ -1464,19 +1495,24 @@ diagnostic severity have distinct roles. <code>NO_COLOR=1</code> disables colors
 <li>A single editable multiline buffer, two-space indentation on Enter, and
 canonical spacing when the complete submission is accepted (for example,
 <code>s:=123</code> becomes <code>s := 123</code>). Up/Down move between
-buffer lines and then through history at the first/last line.</li>
+buffer lines and then through history at the first/last line. Returning
+to the draft restores the original insertion point.</li>
 <li>Bracketed paste, retained as one submission until Enter. Pasted control
 sequences are not interpreted as editing commands.</li>
 <li>Tab completion of session/project names, record fields and supported methods,
 filtered at type positions. Tab/Shift-Tab cycle ambiguous candidates with a
 type/signature description; Enter accepts a selected candidate before a
 subsequent Enter submits the buffer.</li>
-<li>Ctrl-R reverse history search; another Ctrl-R finds an older match. Enter
-accepts the match for editing, and Ctrl-G restores the draft.</li>
+<li>Ctrl-R searches history in reverse. Press it again for an older match.
+Enter accepts the match for editing. Ctrl-G restores the draft and cursor.</li>
 <li>Left/Right, Home/End, Delete/Backspace, Ctrl-A/E/B/F/P/N, Ctrl-K/U/W to kill
 text, Ctrl-L to clear the screen, Ctrl-Y to yank it, and Ctrl-_ to undo up to 64 edits.</li>
-<li>UTF-8 codepoint movement and deletion, combining-mark attachment, wide
-character cell widths, and a cursor-following viewport for long input.
+<li>Left/Right, Backspace and Delete handle an extended grapheme cluster as
+a unit, including combining marks, flags and joined emoji. For example,
+Backspace removes all of <code>👩‍💻</code> at once. In the program itself,
+<code>&quot;👩‍💻&quot;.size()</code> still counts three code points. The viewport follows
+the cursor and accounts for wide characters. The terminal retains incomplete
+UTF-8 characters between reads, including during bracketed paste.
 Resize starts a fresh display region so old terminal reflow cannot corrupt
 cursor placement. Terminal settings are restored before evaluation and exit.</li>
 </ul>
@@ -1486,6 +1522,25 @@ match expands to <code>name.upcase()</code>. Press Enter to evaluate it. With
 <code>names.map { |name| name.upc</code>, then finish the block with <code> }</code>. The editor
 checks the unfinished input without running it, so requesting completion
 after a call such as <code>items.pop().</code> does not remove an item.</p>
+<p>Tab leaves quoted text alone and offers code inside <code>#{...}</code> in a
+double-quoted string. A multiline literal stays together as one submission
+even when the compiler rejects it. Press Ctrl-C to discard unfinished input.</p>
+<p>In an instance method, try Tab after
+<code>@na</code> to complete the declared field <code>@name</code>. You can complete calls
+with or without <code>self.</code>. Private members are available on <code>self</code> and
+stay out of the suggestions for other receivers.</p>
+<p>To try a standard package, type <code>Diges</code> in a fresh prompt and press Tab.
+The candidate shows <code>import trb/std/digest</code>. Escape, Backspace or Delete
+dismisses the selection and keeps the typed prefix. Press Enter once to put
+the import in the buffer, then again to submit it. You can also press <code>.</code>
+while the candidate is selected to keep writing <code>Digest.</code> below the import.
+For functions that take arguments, <code>(</code> continues the call. When writing an
+explicit import, try pressing Tab after <code>import { Date } from trb/std/ti</code>.
+It completes the path in place.</p>
+<p>Inside a longer expression such as <code>year := Date.new(2025, 1, 2).ye</code>, Tab
+can insert <code>year()</code> and the missing import together. Ctrl-_ undoes both
+edits. Enter submits the edited input. A failed check leaves the earlier
+session intact. The <code>:type</code> command only completes names already in scope.</p>
 <p>Project history is <code>.trb/repl_history</code>; standalone
 history is <code>~/.cache/trbn/repl_history_trb</code>. <code>TRBN_HISTORY</code> overrides that file.
 History uses the reference REPL's JSON string-array format.</p>
@@ -1498,8 +1553,9 @@ Ordinary UTF-8 literals, code-point size/indexing and concatenation work in comp
 and the REPL; invalid source encoding is rejected before token decoding.
 See <a href="#editing-in-vs-code">Editing in VS Code</a> for the language server.
 Host-language dependency management remains a gap.
-The editor does not yet provide every readline/vi binding, import repair,
-or full Unicode grapheme-cluster segmentation (for example joined emoji).
+The editor supports a subset of readline bindings. Import suggestions cover
+portable standard modules and project files. Choose an explicit source for
+ambiguous names. Emoji width can vary with the terminal and font.
 Completion follows the executable Native subset. Submissions are bounded to
 64 KiB, including paste; overflow is rejected without evaluating a prefix.
 The evaluator has a 256-call depth bound and retains reachable session values.

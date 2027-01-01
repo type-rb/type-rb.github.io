@@ -558,6 +558,15 @@ reverse search. Ctrl-B/F moves by
 character, Ctrl-A/E by line, Alt-B/F by word, and Ctrl-P/N moves vertically or
 through history. Ctrl-C cancels current input or evaluation without exiting;
 Ctrl-D exits.</p>
+<p>Try Tab in a branch while you are still writing the rest of a <code>case</code>.
+For example, enter these lines and press Tab after <code>upc</code> to insert <code>upcase()</code>.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span>def label(value: Integer | String): String</span></span>
+<span class="line"><span>  case value</span></span>
+<span class="line"><span>  when String(text)</span></span>
+<span class="line"><span>    return text.upc</span></span>
+<span class="line"><span></span></span></code></pre>
+<p>Continue with <code>when Integer(count)</code>, <code>return count.to_s()</code>, and two lines
+of <code>end</code>. Then <code>label(&quot;Ada&quot;)</code> returns <code>&quot;ADA&quot;</code> and <code>label(42)</code> returns <code>&quot;42&quot;</code>.</p>
 <p>The REPL imposes no fixed iteration-count limit on Range or <code>while</code> loops.
 Range <code>each</code> reads values incrementally, and <code>each_slice</code> materializes only the
 current batch. Explicit <code>to_a()</code> still needs memory for the resulting Array;
@@ -606,7 +615,18 @@ server serves that complete project instead and standalone mode or runtime
 overrides are rejected.</p>
 <p>The language server provides project-wide live diagnostics, completion, checked
 hover information, signature help, document formatting, and quick fixes backed
-by structured compiler suggestions. It applies ordered incremental edits using
+by structured compiler suggestions. Hover over a function parameter to see its
+written type, or over a block, pattern, or catch binding to see its inferred
+type before its first use. The discard <code>_</code> has no hover entry. Completion also
+works in the first arm of an unfinished <code>case</code>, as in the <a href="#repl">REPL</a>.
+Missing alternatives still produce diagnostics.</p>
+<p>For an enum with a variant <code>Named(id: Integer, *, text: T)</code>, type
+<code>when Entry::Named(id, te</code> and complete the field as <code>text: </code>. If the
+selector has type <code>Entry&lt;String&gt;</code>, the editor shows <code>text: String</code>.
+In <code>when Entry::Named(id, text: text)</code>, renaming the first <code>text</code>
+updates that field in the enum, its constructors and matching patterns.
+Renaming the second updates the binding and its uses in this branch.</p>
+<p>The server applies ordered incremental edits using
 UTF-16 LSP positions at the protocol boundary, then gives the compiler a
 complete UTF-8 source snapshot. Dependency-level recompilation remains a
 performance follow-up. Definition, reference, document highlight, and rename
