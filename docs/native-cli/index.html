@@ -655,6 +655,9 @@ workers. The map waits for started work to settle. A host function that
 ignores cancellation can therefore delay completion. A returned <code>Result</code>
 is an ordinary element, including an <code>Err</code>. Generated mapping code uses
 <code>AbortSignal.any</code> to isolate calls that share a parent signal.</p>
+<p>The <a href="/docs/native-deadlines/#typescript-timeout-middleware">Web timeout middleware</a>
+propagates the earliest deadline into browser requests and map workers.
+Only the middleware that owns the expired deadline returns HTTP 504.</p>
 <h3 id="mysql-models-in-generated-go">MySQL models in generated Go</h3>
 <p>The <a href="../tools/fixtures/mysql-reports/trbconfig.jsonc">reports project</a> uses
 a committed MySQL schema lock. Set <code>mode</code> to <code>go</code>, select <code>mysql</code> in both
