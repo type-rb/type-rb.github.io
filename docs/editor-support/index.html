@@ -134,6 +134,20 @@ prints <code>ADA, GRACE</code>. See the <a href="/docs/native-cli/#editing-in-vs
 for server capabilities and the <a href="/docs/native-cli/#repl">REPL guide</a> for terminal
 editing. Use the Go implementation's <code>trbg repl</code> for projects configured
 for Go, Ruby or TypeScript.</p>
+<p>With <code>name := &quot;Ada&quot;</code> in scope, try completion on each <code>name</code> in
+<code>{name: name}</code>. The first one spells a literal key. Only the second reads
+the variable. In <code>{name =&gt; 1}</code> the key is an expression and can also
+complete. For a Symbol, try <code>tag := :name.upc</code> and press Tab in the REPL.
+The completed expression returns <code>&quot;NAME&quot;</code>.</p>
+<p>VS Code can also suggest words found in the file, including in literal
+text. To disable those suggestions for TypeRB in one workspace, add this
+to its <code>settings.json</code> or merge the setting into an existing <code>[trb]</code> block.</p>
+<pre class="shiki github-dark-default" style="background-color:#0d1117;color:#e6edf3" tabindex="0"><code><span class="line"><span style="color:#E6EDF3">{</span></span>
+<span class="line"><span style="color:#7EE787">  "[trb]"</span><span style="color:#E6EDF3">: {</span></span>
+<span class="line"><span style="color:#7EE787">    "editor.wordBasedSuggestions"</span><span style="color:#E6EDF3">: </span><span style="color:#A5D6FF">"off"</span></span>
+<span class="line"><span style="color:#E6EDF3">  }</span></span>
+<span class="line"><span style="color:#E6EDF3">}</span></span>
+<span class="line"></span></code></pre>
 <h2 id="show-inferred-types">Show inferred types</h2>
 <p>With inlay hints enabled, <code>name := &quot;Ada&quot;</code> shows <code>: String</code> beside <code>name</code>.
 In <code>names.map { |name| name.upcase() }</code> the block parameter also gets a
@@ -192,10 +206,11 @@ with <strong>Hover</strong>, <strong>Go to Definition</strong> or <strong>Find A
 can check a copy of the current buffer with one unfinished expression
 omitted. It keeps earlier members of a chain when it can resolve them.
 References in the omitted part are unavailable until you finish typing.</p>
-<p>Member completion can also work past an earlier error, including a call
-that spans multiple lines. For example, if <code>unknown(name)</code> fails after
-<code>name := &quot;Ada&quot;</code>, you can still complete <code>name.upc</code> on the next line.
-A conflicting declaration or assignment can prevent that suggestion.</p>
+<p>Completion can also work past an earlier error, including a call that
+spans multiple lines. For example, if <code>unknown(name)</code> fails after
+<code>name := &quot;Ada&quot;</code>, you can still complete <code>nam</code> in <code>puts(nam)</code> or <code>upc</code> in
+<code>name.upc</code> on the next line. A conflicting declaration or assignment can
+prevent that suggestion.</p>
 <p>The diagnostic stays visible. Fix the error before you use <strong>Rename Symbol</strong>.
 The editor checks renames against the complete project, including unsaved
 changes and test files.</p>
