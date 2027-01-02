@@ -1,5 +1,5 @@
-223048f4f1ce758e414b21a058ce8ca97ee83b65
+df15b589c710ac605f402b7d8a87fe9185db9661
 go version go1.27.5 linux/amd64
-c6f44f7e2335a081740c595a34d72eef3267abeb17ec7d5b795cee5e6fa3b870  .site-generator/go.mod
-5e807543c1b8f78e2753cf1ba6876190e1e11d052c768b01573e318d79f9ea7b  .site-generator/go.sum
-daac8514d89ea2186e27f71e5386c5e161cd1d2da625a1510739c46b81256be8  /home/runner/work/_temp/trb-site
+6dbc50b1cf4651c056c4bde804b4a0ef33c5359d5051f7a4dad77b23279e41cf  .site-generator/go.mod
+3ac2fd5241c08dd018b49899c21739512101a808de4037a6e9cbf48462ef87f3  .site-generator/go.sum
+bb09ed71a414f9fb953201ad73dcb531ccf96f3d23f3048323cb643474a44165  /home/runner/work/_temp/trb-site

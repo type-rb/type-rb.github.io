@@ -215,8 +215,8 @@ them with <code>tools/oidc_artifacts.py</code> and <code>tools/crypto_artifacts.
 also retains its OpenSSL notice. Darwin links Security, CoreFoundation and
 SystemConfiguration frameworks and platform libc++. Linux links platform
 libstdc++ and thread/dynamic-loader support. The artifact
-CI matrix covers Darwin/Linux arm64/amd64; it is separate from ordinary compiler
-host support and does not fill the darwin-amd64 compiler gap. Immutable release
+CI matrix covers Darwin arm64 and Linux arm64/amd64. Ordinary compiler
+validation runs separately. Immutable release
 publication and advisory/update ownership remain in <a href="https://github.com/type-rb/type-rb-native/issues/1257">#1257</a>.</p>
 <h2 id="lifetime-and-validation">Lifetime and validation</h2>
 <p>Foreign callbacks operate on native buffers without invoking managed code.

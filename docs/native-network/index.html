@@ -176,11 +176,10 @@ older development binaries; the current compiler emits static calls.</p>
 </tr>
 </tbody>
 </table>
-<p>The CI qualification matrix builds and links archives on Darwin/Linux arm64/amd64,
+<p>The CI qualification matrix builds and links archives on Darwin arm64 and both Linux architectures,
 including a fresh installation and isolated execution. Application socket/lifetime
 and compiler verification remain separate authorities on the registered Native
-targets; archive ABI success alone does not establish a darwin-amd64 compiler or
-seed. CI bundles retain source archives, notices and build receipts. They are
+targets. CI bundles retain source archives, notices and build receipts. They are
 qualification artifacts with finite retention, not immutable release assets.
 Before supported release distribution, #1257 still requires immutable publication,
 source mirrors, advisory/update ownership and deadlines, plus the remaining TLS/DB

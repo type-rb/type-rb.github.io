@@ -171,12 +171,12 @@ cooperative locking remain separate coverage work.</p>
 it adds no separate filesystem library. See the <a href="https://type-rb.github.io/dependencies/">dependency register</a>.</p>
 <h2 id="validation-boundary">Validation boundary</h2>
 <p><code>tools/native-filesystem-abi-test.py</code> checks constants, layouts and the actual
-header-selected <code>fstat</code>, <code>stat</code>, <code>lstat</code> and <code>readdir</code> symbols on the four
-Darwin/Linux release host combinations. Header qualification is separate from
+header-selected <code>fstat</code>, <code>stat</code>, <code>lstat</code> and <code>readdir</code> symbols on all three
+release hosts. Header qualification is separate from
 executing <code>tools/native-filesystem-test.py</code>, which exercises compiled programs
 and retained REPL sessions. The ordinary CLI CI matrix runs those semantic checks
-on Darwin arm64 and Linux arm64; this does not establish an ordinary Darwin amd64
-bootstrap or complete four-host release qualification.</p>
+on Darwin arm64 and Linux arm64. Complete release qualification also requires
+Linux amd64.</p>
 <p><code>tools/native-filesystem-check-test.py</code> checks escaping-resource and unverified
 call rejection. It requires scoped-resource diagnostics for direct and transitive
 calls, including <code>concurrent_map</code> reached through ordinary helpers, parameter
