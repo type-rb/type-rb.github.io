@@ -139,6 +139,12 @@ for Go, Ruby or TypeScript.</p>
 the variable. In <code>{name =&gt; 1}</code> the key is an expression and can also
 complete. For a Symbol, try <code>tag := :name.upc</code> and press Tab in the REPL.
 The completed expression returns <code>&quot;NAME&quot;</code>.</p>
+<p>If you leave <code>puts(</code> open and start <code>result := name.upc</code> on the next
+line, both the editor and the REPL can still suggest <code>upcase()</code>.
+The completion edits only <code>upc</code>. In the editor, the hint for
+<code>result := name.replace_all(&quot;a&quot;,</code> shows the second parameter. Fix the
+unfinished call before running the code, or press Ctrl+C to discard the
+input in the REPL.</p>
 <p>VS Code can also suggest words found in the file, including in literal
 text. To disable those suggestions for TypeRB in one workspace, add this
 to its <code>settings.json</code> or merge the setting into an existing <code>[trb]</code> block.</p>
