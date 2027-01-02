@@ -100,6 +100,9 @@ same operation:</p>
 <span class="line"></span></code></pre>
 <p>Both <code>puts</code> and <code>IO.puts</code> print an absent value as <code>nil</code>, including inside
 arrays (for example, <code>[1, nil]</code>). JSON encoding uses <code>null</code>.</p>
+<p>Inside arrays, Strings print as double-quoted TypeRB literals. For example,
+a literal <code>#{name}</code> prints as <code>&quot;\#{name}&quot;</code>. Printing a String directly
+keeps its text unchanged.</p>
 <h2 id="scalars-and-strings">Scalars and strings</h2>
 <p>Portable built-in types expose import-free receiver methods. They do not also
 provide public static mirrors, so each operation has one ordinary spelling:</p>
@@ -975,7 +978,10 @@ Schema information remains in typed IR. Generated code does not reflect over
 target objects.</p>
 <p><code>JSON.parse</code> accepts strict JSON. <code>JSONC.parse</code> additionally accepts line and
 block comments. Both reject trailing commas. Parse, stringify, encode, decode,
-and accessors return typed errors with JSON Pointer paths where applicable.</p>
+and accessors return typed errors with JSON Pointer paths where applicable.
+Syntax errors take precedence. For duplicate keys only the last value counts.
+Conversion visits children depth first in array index order and UTF-16 object
+key order, then escapes path segments for the first error.</p>
 <p><code>JSON.decode&lt;Float&gt;</code> accepts both <code>100000000000000000000</code> and <code>1e20</code>.
 Inexact numbers round to the nearest binary64 value, with ties to even.
 Overflow such as <code>1e400</code> returns a decode error. The same rule applies to

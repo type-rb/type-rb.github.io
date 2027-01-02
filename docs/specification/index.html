@@ -369,6 +369,12 @@ Escape decoding never starts another interpolation pass. Undefined escapes,
 including <code>\{</code> and <code>\q</code>, are compile-time errors in every mode, both in plain
 Strings and in literal segments surrounding interpolation. REPL evaluation
 follows the same rule.</li>
+<li>In printed arrays, including nested arrays, <code>puts</code> and <code>IO.puts</code> display
+each String as a double-quoted TypeRB literal. Use <code>\&quot;</code>, <code>\\</code>, <code>\n</code>, <code>\t</code>,
+<code>\r</code> and <code>\#{</code>. Use four-digit <code>\uXXXX</code> escapes with lowercase hexadecimal
+digits for all remaining C0 and C1 controls, DEL, U+00A0, U+200B, U+FEFF,
+U+2028 and U+2029. Other characters, including Japanese text, emoji, <code>#$</code>
+and <code>#@</code>, remain literal. Direct String output and JSON use their own rules.</li>
 <li>Portable Symbol spellings such as <code>:ready</code>, <code>:&quot;a b&quot;</code>, and <code>:'a b'</code> produce <code>String</code>
 values. Keyword names stay literal: <code>:if</code> is the String <code>&quot;if&quot;</code> and does not
 open a conditional or extend REPL input. A double-quoted Symbol uses the same
@@ -1328,8 +1334,13 @@ side effects and failing operations in the unselected branch do not run.</li>
 a parameter) applies to the final value of each branch of a conditional,
 <code>if</code>, or <code>case</code>. This gives <code>nil</code> a nullable context and <code>[]</code> its element
 type. An explicit <code>Any</code> accepts branches of different types, as in
-<code>item: Any := ready ? 1 : &quot;pending&quot;</code>. Without an expected type,
-incompatible branches remain an error.</li>
+<code>item: Any := ready ? 1 : &quot;pending&quot;</code>. With an expected <code>Any</code>, a conditional
+operator, <code>if</code> or <code>case</code> expression preserves the selected branch's type.
+This includes elements in an <code>Array&lt;Any&gt;</code> literal and values in a
+<code>Hash&lt;String, Any&gt;</code> literal. For example, when <code>ready</code> is true,
+<code>item: Any := ready ? 1 : 0.5</code> holds the Integer <code>1</code>. With an expected
+<code>Float</code> or an inferred type, the same expression gives the Float <code>1.0</code>.
+Without an expected type, incompatible branches remain an error.</li>
 <li>Its branch types use the same safe common-type rule as a value-producing
 <code>if</code>. The compiler does not choose <code>Any</code> or synthesize a union merely to
 combine incompatible alternatives.</li>
@@ -1581,6 +1592,13 @@ other decoders apply only their explicitly declared missing-field behavior.</li>
 <li>The canonical annotated spelling is
 <code>name: Type = expression @attribute(...)</code>.</li>
 </ul>
+<p><strong>JSON conversion order.</strong> <code>JSON.parse</code>, <code>JSONC.parse</code> and <code>JSON.decode&lt;T&gt;</code>
+validate the complete document's syntax first. For duplicate object names,
+only the last value participates in conversion. Report the first conversion
+error in depth-first order, visiting array elements by increasing index and
+object members by ascending unsigned UTF-16 code units of the decoded name.
+Apply JSON Pointer escaping after ordering. For example, <code>/a/0/10</code> precedes
+<code>/a/0/2</code> and <code>/a/1</code>. This rule does not specify Hash iteration order.</p>
 <p><strong>JSON number decoding.</strong> Wherever the checked schema for <code>JSON.decode&lt;T&gt;</code>
 expects a <code>Float</code>, a JSON number may exceed the portable <code>Integer</code> range
 even if it has no fractional part. The decoder rounds an inexact value to
@@ -1595,7 +1613,7 @@ the portable range remains a decode error. The same range check applies to
 and property ordering rules of <a href="https://www.rfc-editor.org/rfc/rfc8785.html#section-3.2">RFC 8785, section 3.2</a>.
 They emit compact JSON and recursively sort object members by the unsigned
 UTF-16 code units of the unescaped wire name after <code>@json</code> renaming. They
-preserve array order. This ordering applies only to JSON output.</p>
+preserve array order.</p>
 <p>String keys and values escape quotation marks, backslashes and U+0000
 through U+001F. Other characters, including <code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code>, U+2028 and U+2029,
 remain literal. Integers retain their exact decimal value. Finite Floats
